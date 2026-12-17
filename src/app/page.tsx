@@ -34,7 +34,7 @@ import {
 import { TVK_WINGS_LIST } from '@/data/wings';
 import { ActivityItem, AnnouncementItem } from '@/types';
 import TempleModal from '@/components/TempleModal';
-import HeroOrbitalShowcase from '@/components/HeroOrbitalShowcase';
+import HeroEditorialShowcase from '@/components/HeroEditorialShowcase';
 
 export default function HomePage() {
   const { t, language } = useLanguage();
@@ -90,11 +90,10 @@ export default function HomePage() {
     <div className="space-y-0 pb-0 overflow-x-hidden">
       
       {/* =========================================================================
-          SECTION 1: ORBITAL CURVED HERO CAROUSEL
+          SECTION 1: EDITORIAL ARCHITECTURAL HERO & 3-CARD BENTO DOCK
          ========================================================================= */}
-      <HeroOrbitalShowcase
+      <HeroEditorialShowcase
         registeredCount={registeredCount}
-        isModalOpen={isTempleModalOpen}
         onOpenTempleModal={() => {
           setTempleModalTab('vaidyanathar');
           setIsTempleModalOpen(true);

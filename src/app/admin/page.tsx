@@ -38,7 +38,8 @@ import {
   FileText,
   Image as ImageIcon,
   Globe,
-  HeartHandshake
+  HeartHandshake,
+  MessageSquare
 } from 'lucide-react';
 import { useLanguage } from '@/components/LanguageContext';
 import { 
@@ -63,9 +64,42 @@ import {
 } from '@/data/storage';
 import { Application, ApplicationStatus, AnnouncementItem, AdminUser, Complaint, ComplaintStatus, ActivityItem } from '@/types';
 import { StatusBadge } from '@/components/StatusBadge';
+import { MemberIdCard } from '@/components/MemberIdCard';
 import { INITIAL_ADMIN_USERS } from '@/data/mockData';
 import { TVK_WINGS_LIST } from '@/data/wings';
 import { VELLAKOVIL_EAST_PANCHAYATS } from '@/data/panchayats';
+
+function buildSmsHref(phone: string, body: string): string {
+  const digits = phone.replace(/\D/g, '').slice(-10);
+  const target = digits.length === 10 ? `+91${digits}` : digits || phone;
+  return `sms:${target}?body=${encodeURIComponent(body)}`;
+}
+
+function buildMemberSmsBody(app: Application): string {
+  const statusText =
+    app.status === 'approved'
+      ? 'Approved (ஒப்புதல் அளிக்கப்பட்டது)'
+      : app.status === 'rejected'
+      ? 'Rejected (நிராகரிக்கப்பட்டது)'
+      : app.status === 'under_review'
+      ? 'Under Review (பரிசீலனையில் உள்ளது)'
+      : 'Submitted (பதிவு செய்யப்பட்டது)';
+
+  return `Vanakkam ${app.fullName}, Welcome to TVK Vellakovil East Union! Ref: ${app.referenceNumber}, Wing: ${app.selectedWingNameTa} (${app.selectedWingNameEn}). Status: ${statusText}.`;
+}
+
+function buildComplaintSmsBody(cmp: Complaint): string {
+  const statusMap: Record<ComplaintStatus, string> = {
+    submitted: 'Submitted (பதிவு செய்யப்பட்டது)',
+    under_review: 'Under Review (பரிசீலனையில்)',
+    field_inspection: 'Field Inspection (கள ஆய்வு)',
+    action_taken: 'Action Forwarded (நடவடிக்கை எடுக்கப்பட்டது)',
+    resolved: 'Resolved (தீர்வு காணப்பட்டது)',
+  };
+
+  const noteSuffix = cmp.adminNotes ? ` Note: ${cmp.adminNotes}` : '';
+  return `Vanakkam ${cmp.name}, update on your TVK Vellakovil East complaint (${cmp.referenceNumber}): Status is now ${statusMap[cmp.status]}.${noteSuffix}`;
+}
 
 export default function AdminDashboardPage() {
   const router = useRouter();
@@ -89,6 +123,7 @@ export default function AdminDashboardPage() {
   const [isEditingApp, setIsEditingApp] = useState(false);
   const [appEditData, setAppEditData] = useState({
     fullName: '',
+    fullNameTa: '',
     mobile: '',
     selectedWingId: '',
     panchayatOrWard: '',
@@ -229,6 +264,7 @@ export default function AdminDashboardPage() {
     setUpdatingAppSuccess(false);
     setAppEditData({
       fullName: app.fullName,
+      fullNameTa: app.fullNameTa || '',
       mobile: app.mobile,
       selectedWingId: app.selectedWingId,
       panchayatOrWard: app.panchayatOrWard,
@@ -249,6 +285,7 @@ export default function AdminDashboardPage() {
 
     const updated = updateApplication(selectedApp.id, {
       fullName: appEditData.fullName.trim(),
+      fullNameTa: appEditData.fullNameTa.trim() || undefined,
       mobile: appEditData.mobile.trim(),
       selectedWingId: wing.id,
       selectedWingNameTa: wing.nameTa,
@@ -1041,7 +1078,17 @@ export default function AdminDashboardPage() {
                             <StatusBadge status={app.status} size="sm" showTamil={false} />
                           </td>
 
-                          <td className="p-4 text-right space-x-1.5">
+                          <td className="p-4 text-right space-x-1.5 whitespace-nowrap">
+                            <a
+                              href={buildSmsHref(app.mobile, buildMemberSmsBody(app))}
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-800 font-bold text-xs border border-emerald-200 transition btn-tvk cursor-pointer"
+                              title={t('SMS அனுப்பு', 'Send SMS')}
+                            >
+                              <MessageSquare size={12} />
+                              <span>{t('SMS', 'SMS')}</span>
+                            </a>
+
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -1355,7 +1402,17 @@ export default function AdminDashboardPage() {
                             )}
                           </td>
 
-                          <td className="p-4 text-right space-x-1.5">
+                          <td className="p-4 text-right space-x-1.5 whitespace-nowrap">
+                            <a
+                              href={buildSmsHref(cmp.phone, buildComplaintSmsBody(cmp))}
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-800 font-bold text-xs border border-emerald-200 transition btn-tvk cursor-pointer"
+                              title={t('SMS அனுப்பு', 'Send SMS')}
+                            >
+                              <MessageSquare size={12} />
+                              <span>{t('SMS', 'SMS')}</span>
+                            </a>
+
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -1708,13 +1765,26 @@ export default function AdminDashboardPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-charcoal mb-1">
-                        {t('உறுப்பினர் பெயர் (Full Name)', 'Member Name')} *
+                        {t('உறுப்பினர் பெயர் - ஆங்கிலம் (English Name)', 'Member Name (English)')} *
                       </label>
                       <input
                         type="text"
                         value={appEditData.fullName}
                         onChange={(e) => setAppEditData({ ...appEditData, fullName: e.target.value })}
                         className="w-full px-3 py-2 rounded-xl border border-borderGrey text-xs font-semibold text-charcoal outline-none focus:border-tvkRed-700"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-charcoal mb-1">
+                        {t('உறுப்பினர் பெயர் - தமிழ் (ID அட்டைக்கு)', 'Member Name (Tamil - for ID Card)')}
+                      </label>
+                      <input
+                        type="text"
+                        value={appEditData.fullNameTa}
+                        onChange={(e) => setAppEditData({ ...appEditData, fullNameTa: e.target.value })}
+                        placeholder="எ.கா. தரணிதரன் S"
+                        className="w-full px-3 py-2 rounded-xl border border-borderGrey text-xs font-semibold font-tamil text-charcoal outline-none focus:border-tvkRed-700"
                       />
                     </div>
 
@@ -1984,7 +2054,20 @@ export default function AdminDashboardPage() {
                         <XCircle size={14} />
                         <span>{t('நிராகரி (Reject)', 'Reject')}</span>
                       </button>
+
+                      <a
+                        href={buildSmsHref(selectedApp.mobile, buildMemberSmsBody(selectedApp))}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition btn-tvk cursor-pointer"
+                      >
+                        <MessageSquare size={14} />
+                        <span>{t('SMS அனுப்பு (Send SMS)', 'Send SMS')}</span>
+                      </a>
                     </div>
+                  </div>
+
+                  {/* Union ID Card Preview & Download */}
+                  <div className="pt-2 border-t border-borderGrey">
+                    <MemberIdCard member={selectedApp} compact />
                   </div>
                 </>
               )}
@@ -2464,15 +2547,25 @@ export default function AdminDashboardPage() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-4 border-t border-borderGrey">
-                  <button
-                    type="button"
-                    onClick={() => window.print()}
-                    className="px-4 py-2 rounded-xl bg-softBg hover:bg-borderGrey text-charcoal font-bold text-xs flex items-center gap-1.5 border border-borderGrey cursor-pointer btn-tvk"
-                  >
-                    <Printer size={14} />
-                    <span>{t('அச்சிடுக', 'Print Sheet')}</span>
-                  </button>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-borderGrey">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => window.print()}
+                      className="px-4 py-2 rounded-xl bg-softBg hover:bg-borderGrey text-charcoal font-bold text-xs flex items-center gap-1.5 border border-borderGrey cursor-pointer btn-tvk"
+                    >
+                      <Printer size={14} />
+                      <span>{t('அச்சிடுக', 'Print Sheet')}</span>
+                    </button>
+
+                    <a
+                      href={buildSmsHref(selectedComplaint.phone, buildComplaintSmsBody(selectedComplaint))}
+                      className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm cursor-pointer btn-tvk"
+                    >
+                      <MessageSquare size={14} />
+                      <span>{t('புகார்தாரருக்கு SMS அனுப்பு', 'Send SMS to Complainant')}</span>
+                    </a>
+                  </div>
 
                   <button
                     type="button"

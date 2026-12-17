@@ -5,9 +5,11 @@ export interface Application {
   referenceNumber: string; // e.g. TVK-VKV-2026-0012
   isTvkMember: boolean; // "Do you want to join as TVK member?"
   fullName: string;
+  fullNameTa?: string; // Tamil name printed on Union ID Card
   age?: number;
   dob?: string;
   gender?: 'male' | 'female' | 'transgender';
+  bloodGroup?: string;
   place?: string;
   occupation?: string;
   guardianName?: string; // Father / Husband / Guardian Name

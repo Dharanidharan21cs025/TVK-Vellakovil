@@ -59,17 +59,18 @@ export default function RaiseComplaintPage() {
     }
   }, []);
 
-  // Cascading Panchayat State (Strictly 2 Official Panchayats)
-  const [selectedPanchayatId, setSelectedPanchayatId] = useState<string>('velampalayam');
-  const [selectedWardNumber, setSelectedWardNumber] = useState<number>(1);
-  const [selectedVillage, setSelectedVillage] = useState<string>('முருகம் பாளையம்');
+  // Cascading Panchayat State (Starts empty with "Select" placeholder)
+  const [selectedPanchayatId, setSelectedPanchayatId] = useState<string>('');
+  const [selectedWardNumber, setSelectedWardNumber] = useState<number>(0);
+  const [selectedVillage, setSelectedVillage] = useState<string>('');
 
   // Form State
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     location: '',
-    category: 'roads' as Complaint['category'],
+    category: '' as '' | Complaint['category'],
+    customCategory: '',
     description: '',
     declarationAgreed: false,
   });
@@ -79,23 +80,31 @@ export default function RaiseComplaintPage() {
   const [submittedComplaint, setSubmittedComplaint] = useState<Complaint | null>(null);
 
   // Active Panchayat & Ward data from official list
-  const currentPanchayat = VELLAKOVIL_EAST_PANCHAYATS.find(p => p.id === selectedPanchayatId) || VELLAKOVIL_EAST_PANCHAYATS[0];
-  const currentWard = currentPanchayat.wards.find(w => w.wardNumber === selectedWardNumber) || currentPanchayat.wards[0];
+  const currentPanchayat = VELLAKOVIL_EAST_PANCHAYATS.find(p => p.id === selectedPanchayatId);
+  const currentWard = currentPanchayat?.wards.find(w => w.wardNumber === selectedWardNumber);
 
   const handlePanchayatChange = (panchayatId: string) => {
     setSelectedPanchayatId(panchayatId);
-    const p = VELLAKOVIL_EAST_PANCHAYATS.find(item => item.id === panchayatId) || VELLAKOVIL_EAST_PANCHAYATS[0];
-    setSelectedWardNumber(1);
-    const firstWard = p.wards[0];
-    const firstVillage = language === 'ta' ? firstWard.villagesTa[0] : (firstWard.villagesEn[0] || firstWard.villagesTa[0]);
-    setSelectedVillage(firstVillage);
+    setSelectedWardNumber(0);
+    setSelectedVillage('');
+    setErrors(prev => {
+      const next = { ...prev };
+      delete next.panchayat;
+      delete next.ward;
+      delete next.village;
+      return next;
+    });
   };
 
   const handleWardChange = (wardNum: number) => {
     setSelectedWardNumber(wardNum);
-    const ward = currentPanchayat.wards.find(w => w.wardNumber === wardNum) || currentPanchayat.wards[0];
-    const firstVillage = language === 'ta' ? ward.villagesTa[0] : (ward.villagesEn[0] || ward.villagesTa[0]);
-    setSelectedVillage(firstVillage);
+    setSelectedVillage('');
+    setErrors(prev => {
+      const next = { ...prev };
+      delete next.ward;
+      delete next.village;
+      return next;
+    });
   };
 
   // Track State
@@ -212,6 +221,21 @@ export default function RaiseComplaintPage() {
     if (!cleanPhone || cleanPhone.length !== 10) {
       errs.phone = t('10 இலக்க மொபைல் எண் தேவை', 'Valid 10-digit phone number is required');
     }
+    if (!formData.category) {
+      errs.category = t('பிரச்சினை வகையைத் தேர்வு செய்க', 'Please select Issue Category');
+    }
+    if (formData.category === 'general' && !formData.customCategory.trim()) {
+      errs.customCategory = t('தங்களின் பிரச்சினை வகையைத் தட்டச்சு செய்க', 'Please specify your issue category');
+    }
+    if (!selectedPanchayatId) {
+      errs.panchayat = t('ஊராட்சியைத் தேர்வு செய்க', 'Please select Panchayat');
+    }
+    if (!selectedWardNumber) {
+      errs.ward = t('வார்டு எண்ணைத் தேர்வு செய்க', 'Please select Ward');
+    }
+    if (!selectedVillage) {
+      errs.village = t('குக்கிராமத்தைத் தேர்வு செய்க', 'Please select Village / Hamlet');
+    }
     if (!formData.location.trim()) {
       errs.location = t('தெரு அல்லது அடையாள இடத்தை உள்ளிடவும்', 'Specific location/street is required');
     }
@@ -233,7 +257,8 @@ export default function RaiseComplaintPage() {
     setTimeout(() => {
       const refNumber = pendingRefNumber || generateComplaintReferenceNumber();
       const catObj = categoryOptions.find(c => c.value === formData.category) || categoryOptions[0];
-      const panchayatName = language === 'ta' ? currentPanchayat.nameTa : currentPanchayat.nameEn;
+      const panchayatObj = currentPanchayat || VELLAKOVIL_EAST_PANCHAYATS[0];
+      const panchayatName = language === 'ta' ? panchayatObj.nameTa : panchayatObj.nameEn;
       const panchayatSummary = `${panchayatName} • ${language === 'ta' ? `வார்டு ${selectedWardNumber}` : `Ward ${selectedWardNumber}`} • ${selectedVillage}`;
 
       const newComplaint: Complaint = {
@@ -242,13 +267,17 @@ export default function RaiseComplaintPage() {
         name: formData.name.trim(),
         phone: formData.phone.trim(),
         panchayat: panchayatSummary,
-        panchayatId: currentPanchayat.id,
+        panchayatId: panchayatObj.id,
         wardNumber: selectedWardNumber,
         villageHamlet: selectedVillage,
         location: formData.location.trim(),
-        category: formData.category,
-        categoryLabelTa: catObj.labelTa,
-        categoryLabelEn: catObj.labelEn,
+        category: (formData.category || 'roads') as Complaint['category'],
+        categoryLabelTa: formData.category === 'general' && formData.customCategory.trim()
+          ? formData.customCategory.trim()
+          : catObj.labelTa,
+        categoryLabelEn: formData.category === 'general' && formData.customCategory.trim()
+          ? formData.customCategory.trim()
+          : catObj.labelEn,
         description: formData.description.trim(),
         status: 'submitted',
         submissionDate: new Date().toISOString(),
@@ -473,14 +502,15 @@ export default function RaiseComplaintPage() {
               onClick={() => {
                 setSubmittedComplaint(null);
                 setPendingRefNumber(generateComplaintReferenceNumber());
-                setSelectedPanchayatId('velampalayam');
-                setSelectedWardNumber(1);
-                setSelectedVillage('முருகம் பாளையம்');
+                setSelectedPanchayatId('');
+                setSelectedWardNumber(0);
+                setSelectedVillage('');
                 setFormData({
                   name: '',
                   phone: '',
                   location: '',
-                  category: 'roads',
+                  category: '',
+                  customCategory: '',
                   description: '',
                   declarationAgreed: false,
                 });
@@ -678,14 +708,41 @@ export default function RaiseComplaintPage() {
                 name="category"
                 value={formData.category}
                 onChange={handleInputChange}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-borderGrey text-xs font-semibold text-charcoal bg-white outline-none focus:border-tvkRed-700 shadow-sm"
+                className={`w-full px-3.5 py-2.5 rounded-xl border text-xs font-semibold bg-white outline-none shadow-sm ${
+                  errors.category ? 'border-red-500' : 'border-borderGrey focus:border-tvkRed-700'
+                } ${!formData.category ? 'text-slate-400' : 'text-charcoal'}`}
               >
+                <option value="" disabled hidden>
+                  {t('தேர்வு செய்க (Select)', 'Select')}
+                </option>
                 {categoryOptions.map((c) => (
-                  <option key={c.value} value={c.value}>
+                  <option key={c.value} value={c.value} className="text-charcoal">
                     {language === 'ta' ? c.labelTa : c.labelEn}
                   </option>
                 ))}
               </select>
+              {errors.category && <p className="text-[11px] text-red-600 mt-1">{errors.category}</p>}
+
+              {formData.category === 'general' && (
+                <div className="mt-2.5">
+                  <label className="block text-[11px] font-bold text-tvkRed-800 mb-1">
+                    {t('மற்ற பிரச்சினை வகையை தட்டச்சு செய்க *', 'Specify Your Issue Category *')}
+                  </label>
+                  <input
+                    type="text"
+                    name="customCategory"
+                    value={formData.customCategory}
+                    onChange={handleInputChange}
+                    placeholder={t('எ.கா. சமுதாய நலக்கூடம் / தெரு நாய் தொல்லை', 'e.g. Community hall repair / Public sanitation')}
+                    className={`w-full px-3.5 py-2.5 rounded-xl border text-xs text-charcoal bg-white outline-none shadow-sm ${
+                      errors.customCategory ? 'border-red-500' : 'border-tvkRed-300 focus:border-tvkRed-700'
+                    }`}
+                  />
+                  {errors.customCategory && (
+                    <p className="text-[11px] text-red-600 mt-1">{errors.customCategory}</p>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Cascading Panchayat, Ward, and Hamlet Selection */}
@@ -704,58 +761,87 @@ export default function RaiseComplaintPage() {
                 {/* Panchayat */}
                 <div>
                   <label className="block text-[11px] font-bold text-charcoal mb-1">
-                    {t('ஊராட்சி:', 'Panchayat:')}
+                    {t('ஊராட்சி:', 'Panchayat:')} *
                   </label>
                   <select
                     value={selectedPanchayatId}
                     onChange={(e) => handlePanchayatChange(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-borderGrey bg-white text-xs font-semibold text-charcoal outline-none focus:border-tvkRed-700 shadow-sm"
+                    className={`w-full px-3 py-2.5 rounded-xl border bg-white text-xs font-semibold outline-none shadow-sm ${
+                      errors.panchayat ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
+                    } ${!selectedPanchayatId ? 'text-slate-400' : 'text-charcoal'}`}
                   >
+                    <option value="" disabled hidden>
+                      {t('தேர்வு செய்க (Select)', 'Select')}
+                    </option>
                     {VELLAKOVIL_EAST_PANCHAYATS.map((p) => (
-                      <option key={p.id} value={p.id}>
+                      <option key={p.id} value={p.id} className="text-charcoal">
                         {language === 'ta' ? p.nameTa : p.nameEn} ({p.code})
                       </option>
                     ))}
                   </select>
+                  {errors.panchayat && <p className="text-[11px] text-red-600 mt-1">{errors.panchayat}</p>}
                 </div>
 
                 {/* Ward */}
                 <div>
                   <label className="block text-[11px] font-bold text-charcoal mb-1">
-                    {t('வார்டு எண்:', 'Ward Number:')}
+                    {t('வார்டு எண்:', 'Ward Number:')} *
                   </label>
                   <select
-                    value={selectedWardNumber}
+                    value={selectedWardNumber || ''}
                     onChange={(e) => handleWardChange(Number(e.target.value))}
-                    className="w-full px-3 py-2.5 rounded-xl border border-borderGrey bg-white text-xs font-semibold text-charcoal outline-none focus:border-tvkRed-700 shadow-sm"
+                    disabled={!currentPanchayat}
+                    className={`w-full px-3 py-2.5 rounded-xl border bg-white text-xs font-semibold outline-none shadow-sm disabled:bg-slate-50 disabled:cursor-not-allowed ${
+                      errors.ward ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
+                    } ${!selectedWardNumber ? 'text-slate-400' : 'text-charcoal'}`}
                   >
-                    {currentPanchayat.wards.map((w) => (
-                      <option key={w.wardNumber} value={w.wardNumber}>
+                    <option value="" disabled hidden>
+                      {t('தேர்வு செய்க (Select)', 'Select')}
+                    </option>
+                    {(currentPanchayat?.wards || []).map((w) => (
+                      <option key={w.wardNumber} value={w.wardNumber} className="text-charcoal">
                         {language === 'ta' ? `வார்டு ${w.wardNumber}` : `Ward ${w.wardNumber}`}
                       </option>
                     ))}
                   </select>
+                  {errors.ward && <p className="text-[11px] text-red-600 mt-1">{errors.ward}</p>}
                 </div>
 
                 {/* Village / Hamlet */}
                 <div>
                   <label className="block text-[11px] font-bold text-charcoal mb-1">
-                    {t('குக்கிராமம் / பகுதி:', 'Hamlet / Village:')}
+                    {t('குக்கிராமம் / பகுதி:', 'Hamlet / Village:')} *
                   </label>
                   <select
                     value={selectedVillage}
-                    onChange={(e) => setSelectedVillage(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-borderGrey bg-white text-xs font-semibold text-charcoal outline-none focus:border-tvkRed-700 shadow-sm"
+                    onChange={(e) => {
+                      setSelectedVillage(e.target.value);
+                      if (errors.village) {
+                        setErrors(prev => {
+                          const next = { ...prev };
+                          delete next.village;
+                          return next;
+                        });
+                      }
+                    }}
+                    disabled={!currentWard}
+                    className={`w-full px-3 py-2.5 rounded-xl border bg-white text-xs font-semibold outline-none shadow-sm disabled:bg-slate-50 disabled:cursor-not-allowed ${
+                      errors.village ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
+                    } ${!selectedVillage ? 'text-slate-400' : 'text-charcoal'}`}
                   >
-                    {currentWard.villagesTa.map((vTa, idx) => {
-                      const displayLabel = language === 'ta' ? vTa : (currentWard.villagesEn[idx] || vTa);
+                    <option value="" disabled hidden>
+                      {t('தேர்வு செய்க (Select)', 'Select')}
+                    </option>
+                    {(currentWard?.villagesTa || []).map((vTa, idx) => {
+                      const displayLabel = language === 'ta' ? vTa : (currentWard?.villagesEn[idx] || vTa);
                       return (
-                        <option key={vTa} value={displayLabel}>
+                        <option key={vTa} value={displayLabel} className="text-charcoal">
                           {displayLabel}
                         </option>
                       );
                     })}
                   </select>
+                  {errors.village && <p className="text-[11px] text-red-600 mt-1">{errors.village}</p>}
                 </div>
               </div>
             </div>

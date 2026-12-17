@@ -78,6 +78,13 @@ export function findApplicationByRefAndPhone(refNumber: string, phone: string): 
   });
 }
 
+export function findApplicationByRef(refNumber: string): Application | undefined {
+  const current = getStoredApplications();
+  const cleanRef = refNumber.trim().toUpperCase();
+  if (!cleanRef) return undefined;
+  return current.find(app => app.referenceNumber.trim().toUpperCase() === cleanRef);
+}
+
 // REAL LIVE REGISTRATION COUNT (No false inflated numbers)
 export function getRegisteredMembersCount(): number {
   const apps = getStoredApplications();

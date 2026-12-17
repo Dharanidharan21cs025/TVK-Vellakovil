@@ -20,6 +20,7 @@ import { useLanguage } from '@/components/LanguageContext';
 import { findApplicationByRefAndPhone } from '@/data/storage';
 import { Application } from '@/types';
 import { StatusBadge } from '@/components/StatusBadge';
+import { MemberIdCard } from '@/components/MemberIdCard';
 
 export default function ApplicationStatusPage() {
   const { t, language } = useLanguage();
@@ -190,7 +191,9 @@ export default function ApplicationStatusPage() {
               <User size={16} className="text-slateText shrink-0 mt-0.5" />
               <div>
                 <span className="text-slateText block text-xs">{t('பெயர்:', 'Name:')}</span>
-                <span className="font-bold text-charcoal">{result.fullName}</span>
+                <span className="font-bold text-charcoal">
+                  {result.fullNameTa ? `${result.fullNameTa} (${result.fullName})` : result.fullName}
+                </span>
               </div>
             </div>
 
@@ -251,7 +254,12 @@ export default function ApplicationStatusPage() {
             </div>
           </div>
 
-          <div className="pt-2 flex justify-end">
+          {/* Downloadable & Printable Front/Back Union ID Card */}
+          <div className="pt-4 border-t border-borderGrey">
+            <MemberIdCard member={result} />
+          </div>
+
+          <div className="pt-2 flex justify-end no-print">
             <button
               onClick={() => window.print()}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-borderGrey hover:bg-softBg text-xs font-bold text-charcoal transition"

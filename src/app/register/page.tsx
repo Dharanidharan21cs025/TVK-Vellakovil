@@ -37,19 +37,23 @@ import {
 } from '@/data/storage';
 import { Application } from '@/types';
 import { compressUploadedFile } from '@/utils/compressor';
+import { MemberIdCard } from '@/components/MemberIdCard';
 
 export default function RegisterMemberPage() {
   const { t, language } = useLanguage();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const photoInputRef = useRef<HTMLInputElement>(null);
   
   // Form Fields in strictly requested order:
   // 1. Name, 2. Age, 3. DOB, 4. Gender, 5. Place, 6. Occupation, 7. Father's/Husband/Guardian Name,
   // 8. Panchayat, 9. Ward, 10. Village, 11. Select Wing
   const [formData, setFormData] = useState({
     fullName: '',
+    fullNameTa: '',
     age: '',
     dob: '',
-    gender: 'male' as 'male' | 'female' | 'transgender',
+    gender: '' as '' | 'male' | 'female' | 'transgender',
+    bloodGroup: '',
     place: '',
     occupation: '',
     guardianName: '',
@@ -57,13 +61,13 @@ export default function RegisterMemberPage() {
     address: '',
   });
 
-  // Cascading Panchayat State (Strictly 2 Official Panchayats)
-  const [selectedPanchayatId, setSelectedPanchayatId] = useState<string>('velampalayam');
-  const [selectedWardNumber, setSelectedWardNumber] = useState<number>(1);
-  const [selectedVillage, setSelectedVillage] = useState<string>('முருகம் பாளையம்');
+  // Cascading Panchayat State (Starts empty with "Select" placeholder)
+  const [selectedPanchayatId, setSelectedPanchayatId] = useState<string>('');
+  const [selectedWardNumber, setSelectedWardNumber] = useState<number>(0);
+  const [selectedVillage, setSelectedVillage] = useState<string>('');
 
-  // Selected Wing (Default: Women's wing or first main wing)
-  const [selectedWingId, setSelectedWingId] = useState('youth-wing');
+  // Selected Wing (Starts empty with "Select" placeholder)
+  const [selectedWingId, setSelectedWingId] = useState('');
 
   // Uploaded TVK Card File state
   const [cardFileUrl, setCardFileUrl] = useState<string | null>(null);
@@ -77,6 +81,12 @@ export default function RegisterMemberPage() {
     savedPercent: number;
   } | null>(null);
 
+  // Uploaded Passport Photo state (for Member ID Card)
+  const [photoFileUrl, setPhotoFileUrl] = useState<string | null>(null);
+  const [photoFileName, setPhotoFileName] = useState<string>('');
+  const [photoFileSize, setPhotoFileSize] = useState<string>('');
+  const [isCompressingPhoto, setIsCompressingPhoto] = useState(false);
+
   // Help Modal State
   const [showHelpModal, setShowHelpModal] = useState(false);
 
@@ -84,28 +94,36 @@ export default function RegisterMemberPage() {
   const [submittedApp, setSubmittedApp] = useState<Application | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const currentSelectedWing = TVK_WINGS_LIST.find(w => w.id === selectedWingId) || TVK_WINGS_LIST[0];
+  const currentSelectedWing = TVK_WINGS_LIST.find(w => w.id === selectedWingId);
 
   // Active Panchayat & Ward data from official list
-  const currentPanchayat = VELLAKOVIL_EAST_PANCHAYATS.find(p => p.id === selectedPanchayatId) || VELLAKOVIL_EAST_PANCHAYATS[0];
-  const currentWard = currentPanchayat.wards.find(w => w.wardNumber === selectedWardNumber) || currentPanchayat.wards[0];
+  const currentPanchayat = VELLAKOVIL_EAST_PANCHAYATS.find(p => p.id === selectedPanchayatId);
+  const currentWard = currentPanchayat?.wards.find(w => w.wardNumber === selectedWardNumber);
 
-  // When panchayat changes, update ward & village
+  // When panchayat changes, reset ward & village to "Select"
   const handlePanchayatChange = (panchayatId: string) => {
     setSelectedPanchayatId(panchayatId);
-    const p = VELLAKOVIL_EAST_PANCHAYATS.find(item => item.id === panchayatId) || VELLAKOVIL_EAST_PANCHAYATS[0];
-    setSelectedWardNumber(1);
-    const firstWard = p.wards[0];
-    const firstVillage = language === 'ta' ? firstWard.villagesTa[0] : (firstWard.villagesEn[0] || firstWard.villagesTa[0]);
-    setSelectedVillage(firstVillage);
+    setSelectedWardNumber(0);
+    setSelectedVillage('');
+    setErrors(prev => {
+      const next = { ...prev };
+      delete next.panchayat;
+      delete next.ward;
+      delete next.village;
+      return next;
+    });
   };
 
-  // When ward changes, update village
+  // When ward changes, reset village to "Select"
   const handleWardChange = (wardNum: number) => {
     setSelectedWardNumber(wardNum);
-    const ward = currentPanchayat.wards.find(w => w.wardNumber === wardNum) || currentPanchayat.wards[0];
-    const firstVillage = language === 'ta' ? ward.villagesTa[0] : (ward.villagesEn[0] || ward.villagesTa[0]);
-    setSelectedVillage(firstVillage);
+    setSelectedVillage('');
+    setErrors(prev => {
+      const next = { ...prev };
+      delete next.ward;
+      delete next.village;
+      return next;
+    });
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -189,16 +207,79 @@ export default function RegisterMemberPage() {
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
+  // Handle Passport-Size Photo Upload for Member ID Card
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      setErrors(prev => ({
+        ...prev,
+        photoFile: t('புகைப்படம் (JPG, PNG, WEBP) மட்டும் பதிவேற்றவும்', 'Please upload an image file (JPG, PNG, WEBP)'),
+      }));
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      setErrors(prev => ({
+        ...prev,
+        photoFile: t('புகைப்பட அளவு 10MBக்குள் இருக்க வேண்டும்', 'Photo size must be under 10MB'),
+      }));
+      return;
+    }
+
+    setIsCompressingPhoto(true);
+    setPhotoFileName(file.name);
+
+    try {
+      const result = await compressUploadedFile(file, 0.25, 800);
+      setPhotoFileUrl(result.dataUrl);
+      setPhotoFileSize(result.compressedSizeFormatted);
+      setErrors(prev => {
+        const next = { ...prev };
+        delete next.photoFile;
+        return next;
+      });
+    } catch {
+      const reader = new FileReader();
+      reader.onload = () => {
+        setPhotoFileUrl(reader.result as string);
+        setPhotoFileSize(`${(file.size / 1024).toFixed(0)} KB`);
+      };
+      reader.readAsDataURL(file);
+    } finally {
+      setIsCompressingPhoto(false);
+    }
+  };
+
+  const handleRemovePhoto = () => {
+    setPhotoFileUrl(null);
+    setPhotoFileName('');
+    setPhotoFileSize('');
+    if (photoInputRef.current) photoInputRef.current.value = '';
+  };
+
   const validate = () => {
     const errs: Record<string, string> = {};
     if (!formData.fullName.trim()) {
-      errs.fullName = t('பெயரை உள்ளிடவும்', 'Full Name is required');
+      errs.fullName = t('ஆங்கிலத்தில் பெயரை உள்ளிடவும்', 'Full Name in English is required');
+    }
+    if (!formData.fullNameTa.trim()) {
+      errs.fullNameTa = t('தமிழில் பெயரை உள்ளிடவும் (ID அட்டைக்கு கட்டாயம்)', 'Full Name in Tamil is required (for ID card)');
+    } else if (!/[\u0B80-\u0BFF]/.test(formData.fullNameTa)) {
+      errs.fullNameTa = t('பெயரை தமிழ் எழுத்துக்களில் உள்ளிடவும் (எ.கா: தரணிதரன் S)', 'Please enter name in Tamil script (e.g. தரணிதரன் S)');
     }
     if (!formData.age || Number(formData.age) < 18 || Number(formData.age) > 105) {
       errs.age = t('சரியான வயதை உள்ளிடவும் (18+)', 'Valid age is required (18+)');
     }
     if (!formData.dob) {
       errs.dob = t('பிறந்த தேதியை உள்ளிடவும்', 'Date of birth is required');
+    }
+    if (!formData.gender) {
+      errs.gender = t('பாலினத்தைத் தேர்வு செய்க', 'Please select Gender');
+    }
+    if (!formData.bloodGroup) {
+      errs.bloodGroup = t('இரத்த வகையைத் தேர்வு செய்க', 'Please select Blood Group');
     }
     if (!formData.place.trim()) {
       errs.place = t('ஊர் / குடியிருப்பு பகுதியை உள்ளிடவும்', 'Place / area is required');
@@ -213,8 +294,26 @@ export default function RegisterMemberPage() {
     if (!cleanPhone || cleanPhone.length !== 10) {
       errs.mobile = t('10 இலக்க மொபைல் எண் தேவை', 'Valid 10-digit mobile required');
     }
+    if (!selectedPanchayatId) {
+      errs.panchayat = t('ஊராட்சியைத் தேர்வு செய்க', 'Please select Panchayat');
+    }
+    if (!selectedWardNumber) {
+      errs.ward = t('வார்டு எண்ணைத் தேர்வு செய்க', 'Please select Ward');
+    }
+    if (!selectedVillage) {
+      errs.village = t('குக்கிராமத்தைத் தேர்வு செய்க', 'Please select Village / Hamlet');
+    }
+    if (!selectedWingId) {
+      errs.wing = t('அணியைத் தேர்வு செய்க', 'Please select a Wing');
+    }
     if (!formData.address.trim()) {
       errs.address = t('தெரு / கதவு எண் முகவரியை உள்ளிடவும்', 'Street / Door number address is required');
+    }
+    if (!photoFileUrl) {
+      errs.photoFile = t(
+        'அடையாள அட்டைக்கு பாஸ்போர்ட் அளவு புகைப்படத்தைப் பதிவேற்றவும்',
+        'Passport-size photo is required for your ID card'
+      );
     }
     // TVK Membership Card File upload is strictly MANDATORY
     if (!cardFileUrl) {
@@ -234,8 +333,9 @@ export default function RegisterMemberPage() {
 
     setTimeout(() => {
       const refNumber = generateReferenceNumber();
-      const wing = currentSelectedWing;
-      const panchayatName = language === 'ta' ? currentPanchayat.nameTa : currentPanchayat.nameEn;
+      const wing = currentSelectedWing || TVK_WINGS_LIST[0];
+      const panchayatObj = currentPanchayat || VELLAKOVIL_EAST_PANCHAYATS[0];
+      const panchayatName = language === 'ta' ? panchayatObj.nameTa : panchayatObj.nameEn;
       const panchayatSummary = `${panchayatName} • ${language === 'ta' ? `வார்டு ${selectedWardNumber}` : `Ward ${selectedWardNumber}`} • ${selectedVillage}`;
 
       const newApp: Application = {
@@ -246,20 +346,24 @@ export default function RegisterMemberPage() {
         selectedWingNameTa: wing.nameTa,
         selectedWingNameEn: wing.nameEn,
         fullName: formData.fullName.trim(),
+        fullNameTa: formData.fullNameTa.trim(),
         age: Number(formData.age) || undefined,
         dob: formData.dob || undefined,
-        gender: formData.gender,
+        gender: (formData.gender || 'male') as 'male' | 'female' | 'transgender',
+        bloodGroup: formData.bloodGroup || undefined,
         place: formData.place.trim(),
         occupation: formData.occupation.trim(),
         guardianName: formData.guardianName.trim(),
         mobile: formData.mobile.trim(),
         address: formData.address.trim(),
         panchayatOrWard: panchayatSummary,
-        panchayatId: currentPanchayat.id,
+        panchayatId: panchayatObj.id,
         wardNumber: selectedWardNumber,
         villageHamlet: selectedVillage,
         tvkCardFileUrl: cardFileUrl || undefined,
         tvkCardFileName: cardFileName || 'tvk_membership_card.png',
+        photoFileUrl: photoFileUrl || undefined,
+        photoFileName: photoFileName || 'member_photo.jpg',
         status: 'approved',
         consentAgreed: true,
         submissionDate: new Date().toISOString(),
@@ -313,6 +417,11 @@ export default function RegisterMemberPage() {
             </p>
           </div>
 
+          {/* Printable & Downloadable Front + Back Union ID Card */}
+          <div className="pt-2">
+            <MemberIdCard member={submittedApp} />
+          </div>
+
           {/* Uploaded Card Preview */}
           {submittedApp.tvkCardFileUrl && (
             <div className="p-4 rounded-2xl bg-softBg border border-borderGrey space-y-2 text-left">
@@ -331,8 +440,10 @@ export default function RegisterMemberPage() {
 
           <div className="text-left text-xs space-y-2 border border-borderGrey rounded-2xl p-5 bg-softBg/60">
             <div className="flex justify-between border-b border-borderGrey pb-1.5">
-              <span className="text-slateText">{t('பெயர்:', 'Name:')}</span>
-              <span className="font-bold text-charcoal">{submittedApp.fullName}</span>
+              <span className="text-slateText">{t('பெயர் (தமிழ் / ஆங்கிலம்):', 'Name (Tamil / English):')}</span>
+              <span className="font-bold text-charcoal text-right">
+                {submittedApp.fullNameTa ? `${submittedApp.fullNameTa} (${submittedApp.fullName})` : submittedApp.fullName}
+              </span>
             </div>
             <div className="flex justify-between border-b border-borderGrey pb-1.5">
               <span className="text-slateText">{t('வயது & பிறந்த தேதி:', 'Age & DOB:')}</span>
@@ -461,10 +572,10 @@ export default function RegisterMemberPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             
-            {/* 1. NAME */}
-            <div className="sm:col-span-2">
+            {/* 1. NAME (BOTH ENGLISH & TAMIL) */}
+            <div>
               <label className="block text-xs font-bold text-charcoal mb-1">
-                {t('1. முழுப் பெயர் (Name)', '1. Full Name')} *
+                {t('1A. முழுப் பெயர் - ஆங்கிலத்தில் (Name in English)', '1A. Full Name (in English)')} *
               </label>
               <div className="relative">
                 <User size={15} className="absolute left-3 top-3 text-slateText" />
@@ -473,13 +584,33 @@ export default function RegisterMemberPage() {
                   name="fullName"
                   value={formData.fullName}
                   onChange={handleInputChange}
-                  placeholder={t('எ.கா. மு. கார்த்திகேயன்', 'e.g. M. Karthikeyan')}
+                  placeholder={t('e.g. Dharanidharan S', 'e.g. Dharanidharan S')}
                   className={`w-full pl-9 pr-3.5 py-2.5 rounded-xl border text-xs text-charcoal outline-none transition ${
                     errors.fullName ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
                   }`}
                 />
               </div>
               {errors.fullName && <p className="text-[11px] text-red-600 mt-1">{errors.fullName}</p>}
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-charcoal mb-1">
+                {t('1B. முழுப் பெயர் - தமிழில் (ID அட்டைக்காக)', '1B. Full Name (in Tamil - for ID Card)')} *
+              </label>
+              <div className="relative">
+                <User size={15} className="absolute left-3 top-3 text-tvkRed-700" />
+                <input
+                  type="text"
+                  name="fullNameTa"
+                  value={formData.fullNameTa}
+                  onChange={handleInputChange}
+                  placeholder={t('எ.கா. தரணிதரன் S', 'e.g. தரணிதரன் S')}
+                  className={`w-full pl-9 pr-3.5 py-2.5 rounded-xl border text-xs text-charcoal font-tamil outline-none transition ${
+                    errors.fullNameTa ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
+                  }`}
+                />
+              </div>
+              {errors.fullNameTa && <p className="text-[11px] text-red-600 mt-1">{errors.fullNameTa}</p>}
             </div>
 
             {/* 2. AGE */}
@@ -530,12 +661,43 @@ export default function RegisterMemberPage() {
                 name="gender"
                 value={formData.gender}
                 onChange={handleInputChange}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-borderGrey text-xs font-semibold text-charcoal bg-white outline-none focus:border-tvkRed-700 shadow-sm"
+                className={`w-full px-3.5 py-2.5 rounded-xl border text-xs font-semibold bg-white outline-none shadow-sm ${
+                  errors.gender ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
+                } ${!formData.gender ? 'text-slate-400' : 'text-charcoal'}`}
               >
-                <option value="male">{t('ஆண் (Male)', 'Male')}</option>
-                <option value="female">{t('பெண் (Female)', 'Female')}</option>
-                <option value="transgender">{t('மூன்றாம் பாலினத்தவர் (Transgender)', 'Transgender')}</option>
+                <option value="" disabled hidden>
+                  {t('தேர்வு செய்க (Select)', 'Select')}
+                </option>
+                <option value="male" className="text-charcoal">{t('ஆண் (Male)', 'Male')}</option>
+                <option value="female" className="text-charcoal">{t('பெண் (Female)', 'Female')}</option>
+                <option value="transgender" className="text-charcoal">{t('மூன்றாம் பாலினத்தவர் (Transgender)', 'Transgender')}</option>
               </select>
+              {errors.gender && <p className="text-[11px] text-red-600 mt-1">{errors.gender}</p>}
+            </div>
+
+            {/* BLOOD GROUP (For ID Card) */}
+            <div>
+              <label className="block text-xs font-bold text-charcoal mb-1">
+                {t('இரத்த வகை (Blood Group)', 'Blood Group')} *
+              </label>
+              <select
+                name="bloodGroup"
+                value={formData.bloodGroup}
+                onChange={handleInputChange}
+                className={`w-full px-3.5 py-2.5 rounded-xl border text-xs font-semibold bg-white outline-none shadow-sm ${
+                  errors.bloodGroup ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
+                } ${!formData.bloodGroup ? 'text-slate-400' : 'text-charcoal'}`}
+              >
+                <option value="" disabled hidden>
+                  {t('தேர்வு செய்க (Select)', 'Select')}
+                </option>
+                {['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'].map((bg) => (
+                  <option key={bg} value={bg} className="text-charcoal">
+                    {bg}
+                  </option>
+                ))}
+              </select>
+              {errors.bloodGroup && <p className="text-[11px] text-red-600 mt-1">{errors.bloodGroup}</p>}
             </div>
 
             {/* 5. PLACE */}
@@ -624,14 +786,20 @@ export default function RegisterMemberPage() {
                 <select
                   value={selectedPanchayatId}
                   onChange={(e) => handlePanchayatChange(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl border border-borderGrey bg-white text-xs font-semibold text-charcoal outline-none focus:border-tvkRed-700 shadow-sm"
+                  className={`w-full px-3 py-2.5 rounded-xl border bg-white text-xs font-semibold outline-none shadow-sm ${
+                    errors.panchayat ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
+                  } ${!selectedPanchayatId ? 'text-slate-400' : 'text-charcoal'}`}
                 >
+                  <option value="" disabled hidden>
+                    {t('தேர்வு செய்க (Select)', 'Select')}
+                  </option>
                   {VELLAKOVIL_EAST_PANCHAYATS.map((p) => (
-                    <option key={p.id} value={p.id}>
+                    <option key={p.id} value={p.id} className="text-charcoal">
                       {language === 'ta' ? p.nameTa : p.nameEn} ({p.code})
                     </option>
                   ))}
                 </select>
+                {errors.panchayat && <p className="text-[11px] text-red-600 mt-1">{errors.panchayat}</p>}
               </div>
 
               {/* 9. Ward Dropdown (1 to 12) */}
@@ -640,16 +808,23 @@ export default function RegisterMemberPage() {
                   {t('9. வார்டு எண் (Ward):', '9. Ward Number:')} *
                 </label>
                 <select
-                  value={selectedWardNumber}
+                  value={selectedWardNumber || ''}
                   onChange={(e) => handleWardChange(Number(e.target.value))}
-                  className="w-full px-3 py-2.5 rounded-xl border border-borderGrey bg-white text-xs font-semibold text-charcoal outline-none focus:border-tvkRed-700 shadow-sm"
+                  disabled={!currentPanchayat}
+                  className={`w-full px-3 py-2.5 rounded-xl border bg-white text-xs font-semibold outline-none shadow-sm disabled:bg-slate-50 disabled:cursor-not-allowed ${
+                    errors.ward ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
+                  } ${!selectedWardNumber ? 'text-slate-400' : 'text-charcoal'}`}
                 >
-                  {currentPanchayat.wards.map((w) => (
-                    <option key={w.wardNumber} value={w.wardNumber}>
+                  <option value="" disabled hidden>
+                    {t('தேர்வு செய்க (Select)', 'Select')}
+                  </option>
+                  {(currentPanchayat?.wards || []).map((w) => (
+                    <option key={w.wardNumber} value={w.wardNumber} className="text-charcoal">
                       {language === 'ta' ? `வார்டு ${w.wardNumber}` : `Ward ${w.wardNumber}`}
                     </option>
                   ))}
                 </select>
+                {errors.ward && <p className="text-[11px] text-red-600 mt-1">{errors.ward}</p>}
               </div>
 
               {/* 10. Village / Hamlet */}
@@ -659,18 +834,34 @@ export default function RegisterMemberPage() {
                 </label>
                 <select
                   value={selectedVillage}
-                  onChange={(e) => setSelectedVillage(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl border border-borderGrey bg-white text-xs font-semibold text-charcoal outline-none focus:border-tvkRed-700 shadow-sm"
+                  onChange={(e) => {
+                    setSelectedVillage(e.target.value);
+                    if (errors.village) {
+                      setErrors(prev => {
+                        const next = { ...prev };
+                        delete next.village;
+                        return next;
+                      });
+                    }
+                  }}
+                  disabled={!currentWard}
+                  className={`w-full px-3 py-2.5 rounded-xl border bg-white text-xs font-semibold outline-none shadow-sm disabled:bg-slate-50 disabled:cursor-not-allowed ${
+                    errors.village ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
+                  } ${!selectedVillage ? 'text-slate-400' : 'text-charcoal'}`}
                 >
-                  {currentWard.villagesTa.map((vTa, idx) => {
-                    const displayLabel = language === 'ta' ? vTa : (currentWard.villagesEn[idx] || vTa);
+                  <option value="" disabled hidden>
+                    {t('தேர்வு செய்க (Select)', 'Select')}
+                  </option>
+                  {(currentWard?.villagesTa || []).map((vTa, idx) => {
+                    const displayLabel = language === 'ta' ? vTa : (currentWard?.villagesEn[idx] || vTa);
                     return (
-                      <option key={vTa} value={displayLabel}>
+                      <option key={vTa} value={displayLabel} className="text-charcoal">
                         {displayLabel}
                       </option>
                     );
                   })}
                 </select>
+                {errors.village && <p className="text-[11px] text-red-600 mt-1">{errors.village}</p>}
               </div>
             </div>
           </div>
@@ -683,24 +874,41 @@ export default function RegisterMemberPage() {
 
             <select
               value={selectedWingId}
-              onChange={(e) => setSelectedWingId(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-borderGrey text-sm font-semibold text-charcoal bg-white outline-none focus:border-tvkRed-700 shadow-sm transition"
+              onChange={(e) => {
+                setSelectedWingId(e.target.value);
+                if (errors.wing) {
+                  setErrors(prev => {
+                    const next = { ...prev };
+                    delete next.wing;
+                    return next;
+                  });
+                }
+              }}
+              className={`w-full px-4 py-3 rounded-xl border text-sm font-semibold bg-white outline-none shadow-sm transition ${
+                errors.wing ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
+              } ${!selectedWingId ? 'text-slate-400' : 'text-charcoal'}`}
             >
+              <option value="" disabled hidden>
+                {t('தேர்வு செய்க (Select)', 'Select')}
+              </option>
               {TVK_WINGS_LIST.map((w) => (
-                <option key={w.id} value={w.id}>
+                <option key={w.id} value={w.id} className="text-charcoal">
                   #{w.number} {language === 'ta' ? w.nameTa : w.nameEn}
                 </option>
               ))}
             </select>
+            {errors.wing && <p className="text-[11px] text-red-600 mt-1">{errors.wing}</p>}
 
-            <div className="p-3.5 rounded-xl bg-softBg border border-borderGrey text-xs">
-              <span className="font-bold text-tvkRed-700 mr-1.5">
-                #{currentSelectedWing.number} {language === 'ta' ? currentSelectedWing.nameTa : currentSelectedWing.nameEn}:
-              </span>
-              <span className="text-slate-600">
-                {language === 'ta' ? currentSelectedWing.descriptionTa : currentSelectedWing.descriptionEn}
-              </span>
-            </div>
+            {currentSelectedWing && (
+              <div className="p-3.5 rounded-xl bg-softBg border border-borderGrey text-xs">
+                <span className="font-bold text-tvkRed-700 mr-1.5">
+                  #{currentSelectedWing.number} {language === 'ta' ? currentSelectedWing.nameTa : currentSelectedWing.nameEn}:
+                </span>
+                <span className="text-slate-600">
+                  {language === 'ta' ? currentSelectedWing.descriptionTa : currentSelectedWing.descriptionEn}
+                </span>
+              </div>
+            )}
           </div>
 
           {/* ADDITIONAL CONTACT & ADDRESS DETAILS */}
@@ -744,6 +952,105 @@ export default function RegisterMemberPage() {
             </div>
           </div>
 
+        </div>
+
+        {/* MANDATORY PASSPORT-SIZE PHOTO UPLOAD (FOR UNION ID CARD) */}
+        <div className="space-y-4 pt-4 border-t border-borderGrey bg-softBg/70 p-5 sm:p-6 rounded-3xl border border-borderGrey">
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <div className="flex items-center gap-2">
+              <User size={18} className="text-tvkRed-700" />
+              <label className="text-xs sm:text-sm font-extrabold text-charcoal uppercase tracking-wide">
+                {t('பாஸ்போர்ட் அளவு புகைப்படம் (அடையாள அட்டைக்கு கட்டாயம்) *', 'Passport Size Photo (Mandatory for ID Card) *')}
+              </label>
+            </div>
+            <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-tvkRed-50 text-tvkRed-700 border border-tvkRed-200">
+              {t('ID அட்டை புகைப்படம்', 'ID Card Photo')}
+            </span>
+          </div>
+
+          <p className="text-xs text-slate-600 leading-relaxed">
+            {t(
+              'உங்களின் ஒன்றிய அடையாள அட்டையில் (ID Card) அச்சிடுவதற்காக தெளிவான பாஸ்போர்ட் அளவு புகைப்படத்தை (JPG / PNG) பதிவேற்றவும்.',
+              'Upload a clear passport-size portrait photo (JPG / PNG). This photo will be printed on your downloadable Union ID Card.'
+            )}
+          </p>
+
+          <input
+            ref={photoInputRef}
+            type="file"
+            accept="image/png, image/jpeg, image/jpg, image/webp"
+            onChange={handlePhotoUpload}
+            className="hidden"
+          />
+
+          {!photoFileUrl ? (
+            <div
+              onClick={() => photoInputRef.current?.click()}
+              className={`border-2 border-dashed rounded-2xl p-5 text-center cursor-pointer transition-all bg-white hover:bg-tvkYellow-50/40 ${
+                errors.photoFile ? 'border-red-500 bg-red-50/30' : 'border-borderGrey hover:border-tvkRed-600'
+              }`}
+            >
+              {isCompressingPhoto ? (
+                <div className="flex flex-col items-center gap-2 py-3">
+                  <RefreshCw size={24} className="animate-spin text-tvkRed-700" />
+                  <span className="text-xs font-bold text-charcoal">
+                    {t('புகைப்படம் தயாராகிறது...', 'Optimizing photo...')}
+                  </span>
+                </div>
+              ) : (
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                  <div className="w-16 h-20 rounded-xl bg-tvkRed-50 border-2 border-dashed border-tvkRed-300 flex items-center justify-center text-tvkRed-700 shrink-0">
+                    <User size={28} />
+                  </div>
+                  <div className="text-center sm:text-left space-y-1.5">
+                    <p className="text-xs sm:text-sm font-extrabold text-charcoal">
+                      {t('பாஸ்போர்ட் அளவு புகைப்படத்தைப் பதிவேற்ற கிளிக் செய்க', 'Click to Upload Passport Size Photo')}
+                    </p>
+                    <p className="text-[11px] text-slateText">
+                      {t('JPG, PNG அல்லது WEBP (தெளிவான முகம் தெரியும் படம்)', 'JPG, PNG or WEBP (Clear front-facing photo)')}
+                    </p>
+                    <button
+                      type="button"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-tvkRed-700 text-white font-bold text-xs shadow-sm hover:bg-tvkRed-800 transition"
+                    >
+                      <UploadCloud size={14} />
+                      <span>{t('புகைப்படத்தைத் தேர்வு செய்க', 'Choose Photo')}</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="bg-white rounded-2xl border-2 border-emerald-500 p-4 flex items-center justify-between gap-3 animate-scaleUp">
+              <div className="flex items-center gap-3 min-w-0">
+                <img
+                  src={photoFileUrl}
+                  alt="Passport Photo Preview"
+                  className="w-16 h-16 rounded-xl object-cover border-2 border-tvkYellow-400 shrink-0 shadow-sm"
+                />
+                <div className="text-xs min-w-0">
+                  <p className="font-bold text-emerald-700 flex items-center gap-1">
+                    <FileCheck size={14} />
+                    <span>{t('புகைப்படம் பதிவேற்றப்பட்டது', 'Passport Photo Ready')}</span>
+                  </p>
+                  <p className="text-charcoal font-medium truncate">{photoFileName}</p>
+                  <p className="text-[11px] text-slateText font-mono">{photoFileSize}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={handleRemovePhoto}
+                className="p-1.5 rounded-lg text-red-600 hover:bg-red-50 transition cursor-pointer shrink-0"
+                title="Remove photo"
+              >
+                <Trash2 size={16} />
+              </button>
+            </div>
+          )}
+
+          {errors.photoFile && (
+            <p className="text-[11px] text-red-600 font-bold">{errors.photoFile}</p>
+          )}
         </div>
 
         {/* MANDATORY TVK MEMBERSHIP CARD UPLOAD */}
