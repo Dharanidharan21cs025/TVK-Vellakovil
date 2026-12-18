@@ -1,170 +1,278 @@
-'use client';
+﻿'use client';
+
+import { BackButton } from '@/components/ui/BackButton';
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { 
-  ShieldCheck, 
-  Lock, 
-  User, 
-  ArrowRight, 
-  AlertCircle, 
-  Sparkles,
-  ArrowLeft 
+import {
+  ShieldCheck,
+  Lock,
+  User,
+  ArrowRight,
+  AlertCircle,
+  ArrowLeft,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import { useLanguage } from '@/components/LanguageContext';
-import { INITIAL_ADMIN_USERS } from '@/data/mockData';
+import { SiteLogo } from '@/components/ui/SiteLogo';
+import { getSiteMedia } from '@/services/mediaService';
 import { AdminUser } from '@/types';
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const { t } = useLanguage();
+  const { t, language, setLanguage } = useLanguage();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [loginImages, setLoginImages] = useState<string[]>([
+    '/images/thalapathy-vijay-hero.jpg',
+    '/images/thalapathy-vijay-official.jpg',
+    '/images/thalapathy-vijay-portrait.jpg',
+  ]);
 
   useEffect(() => {
     const session = localStorage.getItem('vkv_admin_session');
     if (session) {
       router.push('/admin');
     }
+    const media = getSiteMedia();
+    if (media.loginImages && media.loginImages.length > 0) {
+      setLoginImages(media.loginImages);
+    }
   }, [router]);
 
-  const handleLogin = (e?: React.FormEvent, presetUser?: AdminUser) => {
-    if (e) e.preventDefault();
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % loginImages.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [loginImages.length]);
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
     setError('');
 
-    let userToAuth: AdminUser | undefined;
+    const cleanUser = username.trim().toLowerCase();
+    const cleanPass = password.trim();
 
-    if (presetUser) {
-      userToAuth = presetUser;
-    } else {
-      userToAuth = INITIAL_ADMIN_USERS.find(
-        u => u.username.toLowerCase() === username.trim().toLowerCase()
+    if (cleanUser !== 'admin' || cleanPass !== 'admin123') {
+      setError(
+        t(
+          'பயனர் பெயர் அல்லது கடவுச்சொல் தவறானது',
+          'Invalid username or password'
+        )
       );
-      if (!userToAuth && username.trim().length > 0) {
-        userToAuth = {
-          id: 'admin-custom',
-          username: username.trim(),
-          name: username.trim(),
-          role: 'reviewer',
-          titleTa: 'சரிபார்ப்பு அலுவலர்',
-          titleEn: 'Reviewer Officer',
-        };
-      }
-    }
-
-    if (!userToAuth) {
-      setError(t('பயனர் பெயர் தவறானது', 'Invalid username or credentials'));
       return;
     }
 
-    localStorage.setItem('vkv_admin_session', JSON.stringify({
-      user: userToAuth,
-      loginTime: new Date().toISOString(),
-    }));
+    const adminUser: AdminUser = {
+      id: 'admin-1',
+      username: 'admin',
+      name: t('ஒன்றிய நிர்வாகி', 'Union Administrator'),
+      role: 'super_admin',
+      titleTa: 'வெள்ளக்கோவில் கிழக்கு ஒன்றிய நிர்வாகி',
+      titleEn: 'Vellakovil East Union Admin',
+    };
+
+    localStorage.setItem(
+      'vkv_admin_session',
+      JSON.stringify({
+        user: adminUser,
+        loginTime: new Date().toISOString(),
+      })
+    );
 
     router.push('/admin');
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
-      <div className="max-w-md w-full bg-white rounded-3xl border border-borderGrey shadow-card p-8 space-y-6">
-        
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-xs text-slateText hover:text-charcoal transition"
-        >
-          <ArrowLeft size={14} />
-          <span>{t('முகப்பு பக்கத்திற்கு திரும்புக', 'Back to Public Portal')}</span>
-        </Link>
+    <div className="min-h-screen bg-zinc-50 flex items-center justify-center p-4 sm:p-6 lg:p-10">
+      <div className="max-w-5xl w-full bg-white rounded-xl shadow-cardHover overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[580px]">
+        {/* Left Side: Animated TVK Visual Showcase */}
+        <div className="lg:col-span-6 relative min-h-[260px] lg:min-h-full overflow-hidden bg-tvkRed-900">
+          {loginImages.map((img, idx) => (
+            <img
+              key={`${img}-${idx}`}
+              src={img}
+              alt="Tamizhaga Vettri Kazhagam"
+              className={`absolute inset-0 w-full h-full object-cover object-top transition-[color,background-color,opacity,transform] duration-1000 ease-out ${
+                idx === slideIdx ? 'opacity-100 scale-105' : 'opacity-0 scale-100'
+              }`}
+            />
+          ))}
 
-        <div className="text-center space-y-2">
-          <div className="w-14 h-14 rounded-2xl bg-tvkRed-700 text-tvkYellow-300 flex items-center justify-center mx-auto shadow-md border-2 border-tvkYellow-400">
-            <ShieldCheck size={28} />
+          {/* Maroon & Dark Gradient Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-tvkRed-950/95 via-tvkRed-900/45 to-black/20" />
+
+          {/* Top Badge */}
+          <div className="absolute top-6 left-6 right-6 flex items-center justify-between z-10">
+            <div className="flex items-center gap-3">
+              <SiteLogo size="md" />
+              <div className="text-white">
+                <p className="text-sm font-semibold leading-tight">
+                  {t('தமிழக வெற்றிக் கழகம்', 'Tamizhaga Vettri Kazhagam')}
+                </p>
+                <p className="text-xs text-tvkYellow-400 font-medium">
+                  {t('வெள்ளக்கோவில் கிழக்கு ஒன்றியம்', 'Vellakovil East Union')}
+                </p>
+              </div>
+            </div>
           </div>
-          <h1 className="text-2xl font-extrabold text-charcoal font-tamil">
-            {t('நிர்வாக பலகை உள்நுழைவு', 'Admin Portal Sign In')}
-          </h1>
-          <p className="text-xs text-slateText">
-            {t('தமிழக வெற்றிக் கழகம் • வெள்ளக்கோவில் கிழக்கு ஒன்றியம்', 'Tamizhaga Vettri Kazhagam • Vellakovil East')}
+
+          {/* Bottom Caption & Slide Indicators */}
+          <div className="absolute bottom-6 left-6 right-6 z-10 space-y-4 text-white">
+            <div className="space-y-1.5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-tvkYellow-400 text-tvkRed-950 text-xs font-semibold">
+                <ShieldCheck size={13} />
+                {t('ஒன்றிய நிர்வாகத் தளம்', 'Union Secretariat Portal')}
+              </span>
+              <h2 className="text-xl sm:text-2xl font-semibold leading-snug">
+                {t(
+                  'பிறப்பொக்கும் எல்லா உயிர்க்கும் — மக்கள் சேவை நிர்வாகம்',
+                  'All Are Born Equal — Civic Governance Hub'
+                )}
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-2">
+              {loginImages.map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setSlideIdx(idx)}
+                  aria-label={`Slide ${idx + 1}`}
+                  className={`h-1.5 rounded-xl transition-[color,background-color,opacity,transform] cursor-pointer ${
+                    idx === slideIdx ? 'w-7 bg-tvkYellow-400' : 'w-2 bg-white/40'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Right Side: Clean Login Form */}
+        <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-between bg-white">
+          <div className="flex items-center justify-between gap-3">
+            <BackButton />
+
+            {/* Single-language Switcher */}
+            <div className="flex items-center bg-zinc-100 p-1 rounded-xl text-xs">
+              <button
+                type="button"
+                onClick={() => setLanguage('en')}
+                className={`px-3 py-1 rounded-xl font-medium transition cursor-pointer ${
+                  language === 'en' ? 'bg-tvkRed-700 text-white' : 'text-zinc-600'
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLanguage('ta')}
+                className={`px-3 py-1 rounded-xl font-medium transition cursor-pointer font-tamil ${
+                  language === 'ta' ? 'bg-tvkRed-700 text-white' : 'text-zinc-600'
+                }`}
+              >
+                தமிழ்
+              </button>
+            </div>
+          </div>
+
+          <div className="my-auto py-8 space-y-6">
+            <div className="space-y-2">
+              <h1
+                className={`text-2xl sm:text-3xl font-semibold text-zinc-900 ${
+                  language === 'ta' ? 'font-tamil' : 'font-english'
+                }`}
+              >
+                {t('நிர்வாகி உள்நுழைவு', 'Admin Sign In')}
+              </h1>
+              <p className="text-sm text-zinc-500">
+                {t(
+                  'உறுப்பினர்கள், புகார்கள், அறிவிப்புகள் மற்றும் இணையதளப் படங்களை நிர்வகிக்க உள்நுழையவும்.',
+                  'Sign in to manage members, complaints, announcements, and website images.'
+                )}
+              </p>
+            </div>
+
+            {error && (
+              <div className="p-3.5 rounded-xl bg-tvkRed-50 text-tvkRed-800 text-xs font-medium flex items-center gap-2.5 animate-fadeIn">
+                <AlertCircle size={16} className="shrink-0 text-tvkRed-700" />
+                <span>{error}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleLogin} className="space-y-5">
+              <div>
+                <label htmlFor="login-username" className="block text-xs font-medium text-zinc-700 mb-2">
+                  {t('பயனர் பெயர்', 'Username')}
+                </label>
+                <div className="relative">
+                  <User
+                    size={16}
+                    className="text-zinc-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                  />
+                  <input
+                    type="text"
+                    required
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    autoComplete="username"
+                    id="login-username"
+                    className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-zinc-50 focus:bg-white text-sm text-zinc-900 placeholder:text-zinc-400 outline-none shadow-subtle focus:shadow-card transition"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="login-password" className="block text-xs font-medium text-zinc-700 mb-2">
+                  {t('கடவுச்சொல்', 'Password')}
+                </label>
+                <div className="relative">
+                  <Lock
+                    size={16}
+                    className="text-zinc-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                  />
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    autoComplete="current-password"
+                    id="login-password"
+                    className="w-full pl-11 pr-12 py-3.5 rounded-xl bg-zinc-50 focus:bg-white text-sm text-zinc-900 placeholder:text-zinc-400 outline-none shadow-subtle focus:shadow-card transition"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-zinc-400 hover:text-tvkRed-700 transition cursor-pointer"
+                  >
+                    {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full py-4 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-medium text-sm shadow-redGlow flex items-center justify-center gap-2 transition cursor-pointer btn-tvk"
+              >
+                <span>{t('உள்நுழைக', 'Sign In')}</span>
+                <ArrowRight size={16} className="text-tvkYellow-400" />
+              </button>
+            </form>
+
+          </div>
+
+          <p className="text-xs text-zinc-400 text-center">
+            © {new Date().getFullYear()}{' '}
+            {t('தமிழக வெற்றிக் கழகம் — வெள்ளக்கோவில் கிழக்கு', 'TVK — Vellakovil East Union')}
           </p>
         </div>
-
-        {/* Quick Demo Role Presets */}
-        <div className="p-4 rounded-2xl bg-tvkYellow-50 border border-tvkYellow-300 space-y-2.5">
-          <span className="text-xs font-bold text-tvkRed-900 block flex items-center gap-1.5">
-            <Sparkles size={14} className="text-tvkRed-700" />
-            {t('முன்மாதிரி விரைவு உள்நுழைவு:', 'Quick Access Role Sign In:')}
-          </span>
-          <div className="grid grid-cols-1 gap-2 text-xs">
-            {INITIAL_ADMIN_USERS.map((u) => (
-              <button
-                key={u.id}
-                type="button"
-                onClick={() => handleLogin(undefined, u)}
-                className="w-full px-3 py-2 rounded-xl bg-white hover:bg-tvkRed-700 hover:text-white border border-borderGrey text-charcoal font-bold text-left transition flex items-center justify-between group"
-              >
-                <div>
-                  <span className="block">{u.name}</span>
-                  <span className="text-[11px] opacity-75 font-normal">{u.titleTa} ({u.role})</span>
-                </div>
-                <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Manual Login Form */}
-        <form onSubmit={(e) => handleLogin(e)} className="space-y-4 pt-2">
-          <div>
-            <label className="block text-xs font-bold text-charcoal mb-1">
-              {t('பயனர் பெயர் (Username)', 'Username')}
-            </label>
-            <div className="relative">
-              <User size={16} className="absolute left-3.5 top-3.5 text-slateText" />
-              <input
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="secretary / superadmin"
-                className="w-full pl-10 pr-4 py-3 rounded-xl border border-borderGrey focus:border-tvkRed-700 text-sm text-charcoal outline-none focus:ring-2 focus:ring-tvkRed-500/20"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-charcoal mb-1">
-              {t('கடவுச்சொல் (Password)', 'Password')}
-            </label>
-            <div className="relative">
-              <Lock size={16} className="absolute left-3.5 top-3.5 text-slateText" />
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full pl-10 pr-4 py-3 rounded-xl border border-borderGrey focus:border-tvkRed-700 text-sm text-charcoal outline-none focus:ring-2 focus:ring-tvkRed-500/20"
-              />
-            </div>
-          </div>
-
-          {error && (
-            <div className="p-3 rounded-xl bg-red-50 text-status-error text-xs flex items-center gap-2">
-              <AlertCircle size={14} />
-              <span>{error}</span>
-            </div>
-          )}
-
-          <button
-            type="submit"
-            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-bold text-sm shadow-md transition border border-tvkYellow-400"
-          >
-            <ShieldCheck size={16} />
-            <span>{t('உள்நுழைக (Sign In)', 'Sign In')}</span>
-          </button>
-        </form>
-
       </div>
     </div>
   );

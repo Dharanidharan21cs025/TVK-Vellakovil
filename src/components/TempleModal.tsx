@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import { 
@@ -51,26 +51,26 @@ export default function TempleModal({ isOpen, onClose, defaultTab = 'vaidyanatha
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto animate-fade-in">
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-black/80 backdrop-blur-none transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
 
       {/* Modal Dialog Container */}
       <div 
-        className="relative z-10 w-full max-w-4xl bg-[#1A0404] text-white rounded-3xl border-2 border-tvkYellow-400 shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col"
+        className="relative z-10 w-full max-w-4xl bg-[#1A0404] text-white rounded-xl shadow-card shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col"
         role="dialog"
         aria-modal="true"
       >
         {/* Top Header Bar */}
-        <div className="relative bg-gradient-to-r from-[#2A0505] via-[#3D0808] to-[#200404] p-5 sm:p-6 border-b border-tvkYellow-400/40 shrink-0">
+        <div className="relative bg-gradient-to-r from-[#2A0505] via-[#3D0808] to-[#200404] p-5 sm:p-6  shrink-0">
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-1.5 text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tvkYellow-400/20 border border-tvkYellow-400/50 text-[11px] font-mono font-bold text-tvkYellow-300">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-tvkYellow-400/20 shadow-subtle text-[11px] font-mono font-semibold text-tvkYellow-300">
                 <Sparkles size={13} className="text-tvkYellow-400" />
                 <span>{t('வெள்ளக்கோவில் கிழக்கு ஒன்றிய ஆன்மீகப் பெருமிதம்', 'VELLAKOVIL EAST SACRED HERITAGE')}</span>
               </div>
-              <h2 className={`text-xl sm:text-2xl md:text-3xl font-serif font-bold text-white tracking-tight ${language === 'ta' ? 'font-tamil' : ''}`}>
+              <h2 className={`text-xl sm:text-2xl md:text-3xl font-serif font-semibold text-white tracking-tight ${language === 'ta' ? 'font-tamil' : ''}`}>
                 {t('மயிலரங்கம் & மங்களப்பட்டி திருக்கோயில்கள் வரலாறு', 'Mayilarangam & Mangalapatti Temples Heritage')}
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
@@ -86,7 +86,7 @@ export default function TempleModal({ isOpen, onClose, defaultTab = 'vaidyanatha
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition hover:scale-105 shrink-0 cursor-pointer"
+              className="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 shadow-subtle flex items-center justify-center text-white transition hover:scale-105 shrink-0 cursor-pointer"
             >
               <X size={20} />
             </button>
@@ -97,10 +97,10 @@ export default function TempleModal({ isOpen, onClose, defaultTab = 'vaidyanatha
             <button
               type="button"
               onClick={() => setActiveTab('vaidyanathar')}
-              className={`px-4 py-2 rounded-full text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
+              className={`px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2 cursor-pointer ${
                 activeTab === 'vaidyanathar'
                   ? 'bg-tvkYellow-400 text-tvkRed-950 shadow-md scale-102'
-                  : 'bg-white/10 text-white/80 hover:bg-white/15 border border-white/10'
+                  : 'bg-white/10 text-white/80 hover:bg-white/15 shadow-subtle'
               }`}
             >
               <span>🏛️ {t('மயிலரங்கம் வைத்தியநாதர் கோயில்', 'Mayilarangam Vaidyanathar')}</span>
@@ -109,10 +109,10 @@ export default function TempleModal({ isOpen, onClose, defaultTab = 'vaidyanatha
             <button
               type="button"
               onClick={() => setActiveTab('pandeeswaran')}
-              className={`px-4 py-2 rounded-full text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
+              className={`px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2 cursor-pointer ${
                 activeTab === 'pandeeswaran'
                   ? 'bg-tvkYellow-400 text-tvkRed-950 shadow-md scale-102'
-                  : 'bg-white/10 text-white/80 hover:bg-white/15 border border-white/10'
+                  : 'bg-white/10 text-white/80 hover:bg-white/15 shadow-subtle'
               }`}
             >
               <span>🛕 {t('மங்களப்பட்டி பாண்டீஸ்வரன் கோயில்', 'Mangalapatti Pandeeswaran')}</span>
@@ -121,10 +121,10 @@ export default function TempleModal({ isOpen, onClose, defaultTab = 'vaidyanatha
             <button
               type="button"
               onClick={() => setActiveTab('both')}
-              className={`px-4 py-2 rounded-full text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
+              className={`px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2 cursor-pointer ${
                 activeTab === 'both'
                   ? 'bg-tvkYellow-400 text-tvkRed-950 shadow-md scale-102'
-                  : 'bg-white/10 text-white/80 hover:bg-white/15 border border-white/10'
+                  : 'bg-white/10 text-white/80 hover:bg-white/15 shadow-subtle'
               }`}
             >
               <span>📜 {t('இரண்டு கோயில்கள் ஒப்பீட்டு பார்வை', 'Both Temples Overview')}</span>
@@ -139,25 +139,25 @@ export default function TempleModal({ isOpen, onClose, defaultTab = 'vaidyanatha
               TAB 1: MAYILARANGAM VAIDYANATHAR TEMPLE
              ========================================================= */}
           {(activeTab === 'vaidyanathar' || activeTab === 'both') && (
-            <div className="bg-[#260505] rounded-3xl border border-white/15 p-5 sm:p-7 space-y-6 shadow-xl">
+            <div className="bg-[#260505] rounded-xl shadow-subtle p-5 sm:p-7 space-y-6 shadow-xl">
               
               {/* Photo & Title Banner */}
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                <div className="md:col-span-5 relative h-56 rounded-2xl overflow-hidden border border-white/20 bg-black">
+                <div className="md:col-span-5 relative h-56 rounded-xl overflow-hidden shadow-subtle bg-black">
                   <img
                     src="/images/tamilnadu-temple-gopuram.jpg"
                     alt="Mayilarangam Vaidyanathar Temple Gopuram"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-3 right-3 text-xs font-mono text-tvkYellow-300 font-bold">
+                  <div className="absolute bottom-3 left-3 right-3 text-xs font-mono text-tvkYellow-300 font-semibold">
                     800+ {t('ஆண்டுகள் பழமையான சோழர்/கொங்கு கலைப்படைப்பு', 'Years Chola/Kongu Heritage')}
                   </div>
                 </div>
 
                 <div className="md:col-span-7 space-y-3">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-md bg-tvkYellow-400 text-tvkRed-950 font-bold text-[10px] font-mono uppercase">
+                    <span className="px-2.5 py-1 rounded-md bg-tvkYellow-400 text-tvkRed-950 font-semibold text-[10px] font-mono uppercase">
                       {t('நோய் தீர்க்கும் திருத்தலம்', 'DIVINE HEALING SHRINE')}
                     </span>
                     <span className="text-xs text-slate-300 font-mono flex items-center gap-1">
@@ -166,7 +166,7 @@ export default function TempleModal({ isOpen, onClose, defaultTab = 'vaidyanatha
                     </span>
                   </div>
 
-                  <h3 className={`text-2xl sm:text-3xl font-serif font-bold text-white ${language === 'ta' ? 'font-tamil' : ''}`}>
+                  <h3 className={`text-2xl sm:text-3xl font-serif font-semibold text-white ${language === 'ta' ? 'font-tamil' : ''}`}>
                     {t('அருள்மிகு வைத்தியநாத சுவாமி திருக்கோயில், மயிலரங்கம்', 'Sri Vaidyanathar Swamy Temple, Mayilarangam')}
                   </h3>
 
@@ -183,11 +183,11 @@ export default function TempleModal({ isOpen, onClose, defaultTab = 'vaidyanatha
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                 
                 {/* Deity Box */}
-                <div className="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-1">
+                <div className="p-4 rounded-xl bg-black/40 shadow-subtle space-y-1">
                   <span className="text-[10px] font-mono uppercase text-tvkYellow-300 block">
                     {t('மூலவர் & அம்பாள்', 'PRESIDING DEITIES')}
                   </span>
-                  <p className="font-bold text-sm text-white">
+                  <p className="font-semibold text-sm text-white">
                     {t('ஸ்ரீ வைத்தியநாதர் & தையல்நாயகி அம்பாள்', 'Sri Vaidyanathar & Goddess Thaiyalnayagi')}
                   </p>
                   <p className="text-[11px] text-slate-300">
@@ -196,12 +196,12 @@ export default function TempleModal({ isOpen, onClose, defaultTab = 'vaidyanatha
                 </div>
 
                 {/* Timings */}
-                <div className="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-1">
+                <div className="p-4 rounded-xl bg-black/40 shadow-subtle space-y-1">
                   <span className="text-[10px] font-mono uppercase text-tvkYellow-300 block flex items-center gap-1">
                     <Clock size={12} />
                     {t('தரிசன நேரம்', 'DARSHAN TIMINGS')}
                   </span>
-                  <p className="font-bold text-sm text-white">
+                  <p className="font-semibold text-sm text-white">
                     06:30 AM - 11:30 AM
                   </p>
                   <p className="text-[11px] text-slate-300">
@@ -210,12 +210,12 @@ export default function TempleModal({ isOpen, onClose, defaultTab = 'vaidyanatha
                 </div>
 
                 {/* Special Days */}
-                <div className="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-1">
+                <div className="p-4 rounded-xl bg-black/40 shadow-subtle space-y-1">
                   <span className="text-[10px] font-mono uppercase text-tvkYellow-300 block flex items-center gap-1">
                     <Calendar size={12} />
                     {t('முக்கிய விழாக்கள்', 'MAJOR FESTIVALS')}
                   </span>
-                  <p className="font-bold text-sm text-white">
+                  <p className="font-semibold text-sm text-white">
                     {t('மகா சிவராத்திரி & பிரதோஷம்', 'Maha Shivaratri & Pradosham')}
                   </p>
                   <p className="text-[11px] text-slate-300">
@@ -226,8 +226,8 @@ export default function TempleModal({ isOpen, onClose, defaultTab = 'vaidyanatha
               </div>
 
               {/* Deep Spiritual Significance */}
-              <div className="space-y-3 border-t border-white/10 pt-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
-                <h4 className="font-bold text-sm text-tvkYellow-300 flex items-center gap-2">
+              <div className="space-y-3  pt-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                <h4 className="font-semibold text-sm text-tvkYellow-300 flex items-center gap-2">
                   <ShieldCheck size={16} />
                   <span>{t('ஆன்மீக மகிமையும் வழிபாட்டு சிறப்பும்:', 'Spiritual Significance & Traditions:')}</span>
                 </h4>
@@ -260,25 +260,25 @@ export default function TempleModal({ isOpen, onClose, defaultTab = 'vaidyanatha
               TAB 2: MANGALAPATTI PANDEESWARAN TEMPLE
              ========================================================= */}
           {(activeTab === 'pandeeswaran' || activeTab === 'both') && (
-            <div className="bg-[#260505] rounded-3xl border border-white/15 p-5 sm:p-7 space-y-6 shadow-xl">
+            <div className="bg-[#260505] rounded-xl shadow-subtle p-5 sm:p-7 space-y-6 shadow-xl">
               
               {/* Photo & Title Banner */}
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                <div className="md:col-span-5 relative h-56 rounded-2xl overflow-hidden border border-white/20 bg-black">
+                <div className="md:col-span-5 relative h-56 rounded-xl overflow-hidden shadow-subtle bg-black">
                   <img
                     src="/images/banner-temple.png"
                     alt="Mangalapatti Pandeeswaran Temple Sunset"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-3 right-3 text-xs font-mono text-tvkYellow-300 font-bold">
+                  <div className="absolute bottom-3 left-3 right-3 text-xs font-mono text-tvkYellow-300 font-semibold">
                     {t('கிராமிய பண்பாட்டு ஒற்றுமை மையம்', 'Gramiya Cultural Unity Landmark')}
                   </div>
                 </div>
 
                 <div className="md:col-span-7 space-y-3">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-md bg-amber-400 text-amber-950 font-bold text-[10px] font-mono uppercase">
+                    <span className="px-2.5 py-1 rounded-md bg-amber-400 text-amber-950 font-semibold text-[10px] font-mono uppercase">
                       {t('பாரம்பரிய காவல் தெய்வம்', 'GUARDIAN SPIRITUAL EMBLEM')}
                     </span>
                     <span className="text-xs text-slate-300 font-mono flex items-center gap-1">
@@ -287,7 +287,7 @@ export default function TempleModal({ isOpen, onClose, defaultTab = 'vaidyanatha
                     </span>
                   </div>
 
-                  <h3 className={`text-2xl sm:text-3xl font-serif font-bold text-white ${language === 'ta' ? 'font-tamil' : ''}`}>
+                  <h3 className={`text-2xl sm:text-3xl font-serif font-semibold text-white ${language === 'ta' ? 'font-tamil' : ''}`}>
                     {t('அருள்மிகு பாண்டீஸ்வரன் திருக்கோயில், மங்களப்பட்டி', 'Sri Pandeeswaran Swamy Temple, Mangalapatti')}
                   </h3>
 
@@ -304,11 +304,11 @@ export default function TempleModal({ isOpen, onClose, defaultTab = 'vaidyanatha
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                 
                 {/* Deity Box */}
-                <div className="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-1">
+                <div className="p-4 rounded-xl bg-black/40 shadow-subtle space-y-1">
                   <span className="text-[10px] font-mono uppercase text-tvkYellow-300 block">
                     {t('மூலவர் திருப்பெயர்', 'PRESIDING DEITY')}
                   </span>
-                  <p className="font-bold text-sm text-white">
+                  <p className="font-semibold text-sm text-white">
                     {t('அருள்மிகு பாண்டீஸ்வரர்', 'Sri Pandeeswaran Swamy')}
                   </p>
                   <p className="text-[11px] text-slate-300">
@@ -317,12 +317,12 @@ export default function TempleModal({ isOpen, onClose, defaultTab = 'vaidyanatha
                 </div>
 
                 {/* Timings */}
-                <div className="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-1">
+                <div className="p-4 rounded-xl bg-black/40 shadow-subtle space-y-1">
                   <span className="text-[10px] font-mono uppercase text-tvkYellow-300 block flex items-center gap-1">
                     <Clock size={12} />
                     {t('தரிசன நேரம்', 'DARSHAN TIMINGS')}
                   </span>
-                  <p className="font-bold text-sm text-white">
+                  <p className="font-semibold text-sm text-white">
                     07:00 AM - 11:00 AM
                   </p>
                   <p className="text-[11px] text-slate-300">
@@ -331,12 +331,12 @@ export default function TempleModal({ isOpen, onClose, defaultTab = 'vaidyanatha
                 </div>
 
                 {/* Special Days */}
-                <div className="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-1">
+                <div className="p-4 rounded-xl bg-black/40 shadow-subtle space-y-1">
                   <span className="text-[10px] font-mono uppercase text-tvkYellow-300 block flex items-center gap-1">
                     <Calendar size={12} />
                     {t('ஊர்த் திருவிழாக்கள்', 'VILLAGE FESTIVALS')}
                   </span>
-                  <p className="font-bold text-sm text-white">
+                  <p className="font-semibold text-sm text-white">
                     {t('ஆண்டு கிராம திருவிழா & பொங்கல்', 'Annual Thiruvizha & Pongal')}
                   </p>
                   <p className="text-[11px] text-slate-300">
@@ -347,8 +347,8 @@ export default function TempleModal({ isOpen, onClose, defaultTab = 'vaidyanatha
               </div>
 
               {/* Community & Cultural Unity */}
-              <div className="space-y-3 border-t border-white/10 pt-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
-                <h4 className="font-bold text-sm text-tvkYellow-300 flex items-center gap-2">
+              <div className="space-y-3  pt-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                <h4 className="font-semibold text-sm text-tvkYellow-300 flex items-center gap-2">
                   <HeartHandshake size={16} />
                   <span>{t('கிராமிய ஒற்றுமையும் கலாச்சார சங்கமமும்:', 'Cultural Harmony & Rural Bonding:')}</span>
                 </h4>
@@ -378,9 +378,9 @@ export default function TempleModal({ isOpen, onClose, defaultTab = 'vaidyanatha
           )}
 
           {/* Location & Guide Box */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-black/50 border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-4 sm:p-5 rounded-xl bg-black/50 shadow-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="text-[11px] font-mono text-tvkYellow-300 font-bold block">
+              <span className="text-[11px] font-mono text-tvkYellow-300 font-semibold block">
                 {t('வழித்தடம் & போக்குவரத்து வழிகாட்டல்', 'TRAVEL & ROUTE ASSISTANCE')}
               </span>
               <p className="text-xs text-slate-300">
@@ -394,7 +394,7 @@ export default function TempleModal({ isOpen, onClose, defaultTab = 'vaidyanatha
             <button
               type="button"
               onClick={onClose}
-              className="px-6 py-2.5 rounded-full bg-tvkYellow-400 hover:bg-tvkYellow-500 text-tvkRed-950 font-extrabold text-xs transition shadow-md shrink-0 cursor-pointer text-center"
+              className="px-6 py-2.5 rounded-xl bg-tvkYellow-400 hover:bg-tvkYellow-500 text-tvkRed-950 font-semibold text-xs transition shadow-md shrink-0 cursor-pointer text-center"
             >
               {t('சரி, சாளரத்தை மூடுக', 'Close Details Window')}
             </button>

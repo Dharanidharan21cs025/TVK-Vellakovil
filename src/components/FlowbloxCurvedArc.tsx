@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -115,8 +115,8 @@ export const FlowbloxCurvedArc: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
         
         {/* Top Eyebrow Tag */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFE9DF] text-charcoal text-xs font-bold font-mono border border-[#DDD5C7] shadow-sm">
-          <span className="w-2 h-2 rounded-full bg-tvkRed-600 animate-pulse"></span>
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-[#EFE9DF] text-charcoal text-xs font-semibold font-mono border border-[#DDD5C7] shadow-sm">
+          <span className="w-2 h-2 rounded-xl bg-tvkRed-600 animate-pulse"></span>
           <span>
             {t(
               'வெள்ளக்கோவில் கிழக்கு ஒன்றியம் • காங்கேயம் சட்டமன்றத் தொகுதி',
@@ -126,7 +126,7 @@ export const FlowbloxCurvedArc: React.FC = () => {
         </div>
 
         {/* Centered Grand Headline (Matching Reference Flowblox Typography) */}
-        <h1 className={`text-3xl sm:text-5xl lg:text-6xl font-black text-charcoal tracking-tight leading-[1.15] max-w-4xl mx-auto ${
+        <h1 className={`text-3xl sm:text-5xl lg:text-6xl font-semibold text-charcoal tracking-tight leading-[1.15] max-w-4xl mx-auto ${
           language === 'ta' ? 'font-tamil' : 'font-english'
         }`}>
           <span>{t('மக்களுக்கான நல்லாட்சி,', 'Streamline Our Community,')}</span>
@@ -146,17 +146,17 @@ export const FlowbloxCurvedArc: React.FC = () => {
         <div className="pt-2 flex flex-wrap justify-center items-center gap-3">
           <Link
             href="/register"
-            className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-charcoal hover:bg-tvkRed-800 text-white font-bold text-xs sm:text-sm shadow-xl transition-all duration-200 border-2 border-tvkYellow-400 group cursor-pointer"
+            className="inline-flex items-center gap-2.5 px-7 py-3 rounded-xl bg-charcoal hover:bg-tvkRed-800 text-white font-semibold text-xs sm:text-sm shadow-xl transition-[color,background-color,opacity,transform] duration-200 shadow-card group cursor-pointer"
           >
             <span>{t('உறுப்பினர் சேர்க்கை', 'Join TVK Today')}</span>
-            <span className="w-5 h-5 rounded-full bg-tvkYellow-400 text-charcoal flex items-center justify-center group-hover:translate-x-1 transition-transform">
+            <span className="w-5 h-5 rounded-xl bg-tvkYellow-400 text-charcoal flex items-center justify-center group-hover:translate-x-1 transition-transform">
               <ArrowRight size={12} className="stroke-[3]" />
             </span>
           </Link>
 
           <Link
             href="/complaint"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-softBg text-charcoal font-bold text-xs sm:text-sm shadow-md transition-all duration-200 border border-borderGrey"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-softBg text-charcoal font-semibold text-xs sm:text-sm shadow-md transition-[color,background-color,opacity,transform] duration-200 shadow-subtle"
           >
             <span>{t('புகார் பதிவு (Grievances)', 'Raise Grievance')}</span>
           </Link>
@@ -179,7 +179,7 @@ export const FlowbloxCurvedArc: React.FC = () => {
                 <div
                   key={c.id}
                   onClick={() => setActiveCardIndex(idx)}
-                  className="group relative cursor-pointer transition-all duration-500 ease-out"
+                  className="group relative cursor-pointer transition-[color,background-color,opacity,transform] duration-500 ease-out"
                   style={{
                     transform: `perspective(1200px) rotateY(${c.rotateY}deg) translateY(${c.translateY}px) scale(${c.scale})`,
                     transformOrigin: 'center bottom',
@@ -187,7 +187,7 @@ export const FlowbloxCurvedArc: React.FC = () => {
                   }}
                 >
                   {/* Card Container */}
-                  <div className="w-40 sm:w-52 md:w-60 h-64 sm:h-80 md:h-96 rounded-3xl overflow-hidden shadow-2xl border-2 border-white/80 bg-black relative group-hover:border-tvkYellow-400 transition-all duration-300">
+                  <div className="w-40 sm:w-52 md:w-60 h-64 sm:h-80 md:h-96 rounded-xl overflow-hidden shadow-2xl shadow-card bg-black relative group-hover:shadow-cardHover transition-[color,background-color,opacity,transform] duration-300">
                     <img
                       src={c.imageUrl}
                       alt={language === 'ta' ? c.titleTa : c.titleEn}
@@ -199,17 +199,17 @@ export const FlowbloxCurvedArc: React.FC = () => {
 
                     {/* Top Pill Tag */}
                     <div className="absolute top-3 left-3">
-                      <span className="px-2.5 py-0.5 rounded-full bg-black/60 text-tvkYellow-300 text-[10px] font-mono font-bold backdrop-blur-md border border-white/20">
+                      <span className="px-2.5 py-0.5 rounded-xl bg-black/60 text-tvkYellow-300 text-[10px] font-mono font-semibold backdrop-blur-none shadow-subtle">
                         {language === 'ta' ? c.tagTa : c.tagEn}
                       </span>
                     </div>
 
                     {/* Bottom Inset Text */}
                     <div className="absolute bottom-3.5 left-3.5 right-3.5 text-white space-y-0.5 text-left">
-                      <p className="text-[10px] text-tvkYellow-400 font-bold uppercase font-mono tracking-wider">
+                      <p className="text-[10px] text-tvkYellow-400 font-semibold uppercase font-mono tracking-wider">
                         {language === 'ta' ? c.subtitleTa : c.subtitleEn}
                       </p>
-                      <h3 className={`font-extrabold text-xs sm:text-sm leading-tight text-white line-clamp-2 ${
+                      <h3 className={`font-semibold text-xs sm:text-sm leading-tight text-white line-clamp-2 ${
                         language === 'ta' ? 'font-tamil' : 'font-english'
                       }`}>
                         {language === 'ta' ? c.titleTa : c.titleEn}
@@ -227,7 +227,7 @@ export const FlowbloxCurvedArc: React.FC = () => {
           
           {/* Column 1 */}
           <div className="space-y-1.5">
-            <h3 className={`font-extrabold text-base text-charcoal ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
+            <h3 className={`font-semibold text-base text-charcoal ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
               {t('ஆன்மீக & பண்பாட்டுப் பெருமை', 'Spiritual & Heritage Pride')}
             </h3>
             <p className="text-xs text-slateText leading-relaxed">
@@ -240,7 +240,7 @@ export const FlowbloxCurvedArc: React.FC = () => {
 
           {/* Column 2 */}
           <div className="space-y-1.5">
-            <h3 className={`font-extrabold text-base text-charcoal ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
+            <h3 className={`font-semibold text-base text-charcoal ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
               {t('வேளாண் & உழவர் வாழ்வாதாரம்', 'Farmers Welfare & Agriculture')}
             </h3>
             <p className="text-xs text-slateText leading-relaxed">
@@ -253,7 +253,7 @@ export const FlowbloxCurvedArc: React.FC = () => {
 
           {/* Column 3 */}
           <div className="space-y-1.5">
-            <h3 className={`font-extrabold text-base text-charcoal ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
+            <h3 className={`font-semibold text-base text-charcoal ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
               {t('28 அணிகளின் கள மக்கள் சேவை', 'Grassroots Civic Redressal')}
             </h3>
             <p className="text-xs text-slateText leading-relaxed">

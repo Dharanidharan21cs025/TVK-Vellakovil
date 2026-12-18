@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
@@ -262,13 +262,13 @@ export function MemberIdCard({ member, compact = false }: MemberIdCardProps) {
   return (
     <div className="space-y-4">
       {/* Header Info */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-tvkYellow-50 border border-tvkYellow-300 rounded-2xl p-3.5 text-left no-print">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-tvkYellow-50 shadow-subtle rounded-xl p-3.5 text-left no-print">
         <div className="flex items-center gap-2.5">
           <div className="w-9 h-9 rounded-xl bg-tvkRed-700 text-tvkYellow-300 flex items-center justify-center shrink-0">
             <CheckCircle2 size={18} />
           </div>
           <div>
-            <p className="text-xs font-extrabold text-tvkRed-950">
+            <p className="text-xs font-semibold text-tvkRed-950">
               {t(
                 'உங்கள் ஒன்றிய அடையாள அட்டை தயாராக உள்ளது!',
                 'Your Union ID Card is Ready!'
@@ -290,7 +290,7 @@ export function MemberIdCard({ member, compact = false }: MemberIdCardProps) {
         className={`grid grid-cols-1 ${compact ? 'lg:grid-cols-2' : 'md:grid-cols-2'} gap-5 justify-items-center`}
       >
         {/* FRONT CARD (Exact Design Template + Dynamic Overlay) */}
-        <div className="relative w-full max-w-[330px] aspect-[908/1416] rounded-[20px] shadow-xl overflow-hidden select-none bg-white border border-slate-200">
+        <div className="relative w-full max-w-[330px] aspect-[908/1416] rounded-xl shadow-xl overflow-hidden select-none bg-white shadow-subtle">
           <img
             src="/images/id-card-front-template.png"
             alt="TVK ID Card Front"
@@ -328,7 +328,7 @@ export function MemberIdCard({ member, compact = false }: MemberIdCardProps) {
               height: '5.5%',
             }}
           >
-            <span className="font-tamil font-extrabold text-[#7F0000] text-sm sm:text-base leading-tight truncate">
+            <span className="font-tamil font-semibold text-[#7F0000] text-sm sm:text-base leading-tight truncate">
               {tamilName}
             </span>
           </div>
@@ -338,7 +338,7 @@ export function MemberIdCard({ member, compact = false }: MemberIdCardProps) {
             className="absolute flex items-center"
             style={{ left: '54.2%', top: '65.7%', height: '3.6%' }}
           >
-            <span className="font-bold text-slate-900 text-xs sm:text-sm">
+            <span className="font-semibold text-slate-900 text-xs sm:text-sm">
               {member.age || '—'}
             </span>
           </div>
@@ -348,7 +348,7 @@ export function MemberIdCard({ member, compact = false }: MemberIdCardProps) {
             className="absolute flex items-center"
             style={{ left: '54.2%', top: '70.3%', height: '3.6%' }}
           >
-            <span className="font-bold text-slate-900 text-xs sm:text-sm">
+            <span className="font-semibold text-slate-900 text-xs sm:text-sm">
               {member.bloodGroup || '—'}
             </span>
           </div>
@@ -358,7 +358,7 @@ export function MemberIdCard({ member, compact = false }: MemberIdCardProps) {
             className="absolute flex items-center"
             style={{ left: '53.3%', top: '75.0%', right: '5.5%', height: '4.2%' }}
           >
-            <span className="px-2.5 py-0.5 rounded-full bg-[#991B1B] text-white font-tamil font-bold text-[10px] sm:text-[11px] leading-tight truncate max-w-full shadow-sm">
+            <span className="px-2.5 py-0.5 rounded-xl bg-[#991B1B] text-white font-tamil font-semibold text-[10px] sm:text-[11px] leading-tight truncate max-w-full shadow-sm">
               {member.selectedWingNameTa}
             </span>
           </div>
@@ -377,17 +377,17 @@ export function MemberIdCard({ member, compact = false }: MemberIdCardProps) {
 
           {/* Member Number Yellow Pill */}
           <div
-            className="absolute rounded-full bg-[#FACC15] flex items-center justify-center px-2 shadow-sm"
+            className="absolute rounded-xl bg-[#FACC15] flex items-center justify-center px-2 shadow-sm"
             style={{ left: '48.6%', top: '86.7%', width: '40.2%', height: '5.1%' }}
           >
-            <span className="font-mono font-extrabold text-[#450A0A] text-[10px] sm:text-[11px] tracking-tight truncate">
+            <span className="font-mono font-semibold text-[#450A0A] text-[10px] sm:text-[11px] tracking-tight truncate">
               {member.referenceNumber}
             </span>
           </div>
         </div>
 
         {/* BACK CARD (Exact Design Template) */}
-        <div className="relative w-full max-w-[330px] aspect-[912/1416] rounded-[20px] shadow-xl overflow-hidden select-none bg-white border border-slate-200">
+        <div className="relative w-full max-w-[330px] aspect-[912/1416] rounded-xl shadow-xl overflow-hidden select-none bg-white shadow-subtle">
           <img
             src="/images/id-card-back-template.png"
             alt="TVK ID Card Back"
@@ -402,7 +402,7 @@ export function MemberIdCard({ member, compact = false }: MemberIdCardProps) {
           type="button"
           onClick={handleDownloadPdf}
           disabled={downloadingPdf}
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-bold text-xs sm:text-sm shadow-md border border-tvkYellow-400 transition cursor-pointer btn-tvk disabled:opacity-60"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-semibold text-xs sm:text-sm shadow-md shadow-subtle transition cursor-pointer btn-tvk disabled:opacity-60"
         >
           <FileDown size={16} />
           <span>
@@ -415,7 +415,7 @@ export function MemberIdCard({ member, compact = false }: MemberIdCardProps) {
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-white hover:bg-softBg text-charcoal font-bold text-xs border border-borderGrey transition cursor-pointer btn-tvk"
+          className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-white hover:bg-softBg text-charcoal font-semibold text-xs shadow-subtle transition cursor-pointer btn-tvk"
         >
           <Printer size={14} />
           <span>{t('அச்சிடு', 'Print')}</span>

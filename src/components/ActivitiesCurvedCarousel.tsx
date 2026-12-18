@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useRef } from 'react';
 import Link from 'next/link';
@@ -24,18 +24,18 @@ export const ActivitiesCurvedCarousel: React.FC<ActivitiesCurvedCarouselProps> =
   };
 
   return (
-    <section className="py-12 sm:py-16 bg-white/50 border-y border-borderGrey">
+    <section className="py-12 sm:py-16 bg-white/50 ">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         {/* Header Row: Title on Left, Controls & View All on Right */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tvkRed-50 border border-tvkRed-200 text-tvkRed-800 text-xs font-bold font-mono">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-tvkRed-50 shadow-subtle text-tvkRed-800 text-xs font-semibold font-mono">
               <HeartHandshake size={14} className="text-tvkRed-700" />
               <span>{t('களப்பணிகள் & நற்பணிகள்', 'GRASSROOTS CIVIC ACTION')}</span>
             </div>
             
-            <h2 className={`text-xl sm:text-2xl lg:text-3xl font-extrabold text-charcoal tracking-tight ${
+            <h2 className={`text-xl sm:text-2xl lg:text-3xl font-semibold text-charcoal tracking-tight ${
               language === 'ta' ? 'font-tamil' : 'font-english'
             }`}>
               {t('வெள்ளக்கோவில் கிழக்கு ஒன்றிய களப்பணிகள்', 'Recent Ground Activities & Relief')}
@@ -51,7 +51,7 @@ export const ActivitiesCurvedCarousel: React.FC<ActivitiesCurvedCarouselProps> =
 
           {/* Navigation Controls and View All Link */}
           <div className="flex items-center gap-3 shrink-0">
-            <div className="flex items-center gap-1.5 bg-white border border-borderGrey rounded-2xl p-1 shadow-sm">
+            <div className="flex items-center gap-1.5 bg-white shadow-subtle rounded-xl p-1 shadow-sm">
               <button
                 onClick={() => handleScroll('left')}
                 aria-label="Previous activities"
@@ -70,7 +70,7 @@ export const ActivitiesCurvedCarousel: React.FC<ActivitiesCurvedCarouselProps> =
 
             <Link
               href="/activities"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-2xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-bold text-xs shadow-sm transition border border-tvkYellow-400 group"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-semibold text-xs shadow-sm transition shadow-subtle group"
             >
               <span>{t('அனைத்து களப்பணிகள்', 'All Activities')}</span>
               <ArrowRight size={13} className="text-tvkYellow-300 group-hover:translate-x-1 transition-transform" />
@@ -87,7 +87,7 @@ export const ActivitiesCurvedCarousel: React.FC<ActivitiesCurvedCarouselProps> =
           {displayItems.map((act) => (
             <div
               key={act.id}
-              className="w-[290px] sm:w-[350px] shrink-0 bg-white rounded-3xl border border-borderGrey hover:border-tvkRed-600 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between group"
+              className="w-[290px] sm:w-[350px] shrink-0 bg-white rounded-xl shadow-subtle hover:shadow-cardHover shadow-sm hover:shadow-xl transition-[color,background-color,opacity,transform] duration-300 overflow-hidden flex flex-col justify-between group"
               style={{ scrollSnapAlign: 'start' }}
             >
               {/* Card Image Area */}
@@ -106,7 +106,7 @@ export const ActivitiesCurvedCarousel: React.FC<ActivitiesCurvedCarouselProps> =
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
 
                 {/* Top Wing Badge */}
-                <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-tvkRed-800/95 text-tvkYellow-300 text-[11px] font-bold shadow-md border border-tvkYellow-400/40 backdrop-blur-sm">
+                <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-xl bg-tvkRed-800/95 text-tvkYellow-300 text-[11px] font-semibold shadow-md shadow-subtle backdrop-blur-none">
                   {language === 'ta' ? act.wingTagTa : (act.wingTagEn || act.wingTagTa)}
                 </span>
 
@@ -129,7 +129,7 @@ export const ActivitiesCurvedCarousel: React.FC<ActivitiesCurvedCarouselProps> =
                       <span>{act.date}</span>
                     </span>
                     {act.participantsCount && (
-                      <span className="flex items-center gap-1 text-slate-600 font-sans font-bold text-[11px]">
+                      <span className="flex items-center gap-1 text-slate-600 font-sans font-semibold text-[11px]">
                         <Users size={12} className="text-tvkRed-700" />
                         <span>{act.participantsCount} {t('பங்கேற்பு', 'members')}</span>
                       </span>
@@ -137,7 +137,7 @@ export const ActivitiesCurvedCarousel: React.FC<ActivitiesCurvedCarouselProps> =
                   </div>
 
                   {/* Title */}
-                  <h3 className={`font-bold text-base sm:text-lg text-charcoal leading-snug line-clamp-2 group-hover:text-tvkRed-700 transition ${
+                  <h3 className={`font-semibold text-base sm:text-lg text-charcoal leading-snug line-clamp-2 group-hover:text-tvkRed-700 transition ${
                     language === 'ta' ? 'font-tamil' : 'font-english'
                   }`}>
                     {language === 'ta' ? act.titleTa : act.titleEn}
@@ -150,14 +150,14 @@ export const ActivitiesCurvedCarousel: React.FC<ActivitiesCurvedCarouselProps> =
                 </div>
 
                 {/* Card Footer */}
-                <div className="pt-3 border-t border-borderGrey flex items-center justify-between text-xs">
-                  <span className="font-bold text-tvkRed-700 text-[11px]">
+                <div className="pt-3  flex items-center justify-between text-xs">
+                  <span className="font-semibold text-tvkRed-700 text-[11px]">
                     {act.category || t('களப்பணி சேவை', 'Civic Action')}
                   </span>
 
                   <Link
                     href="/activities"
-                    className="inline-flex items-center gap-1 font-bold text-charcoal group-hover:text-tvkRed-700 transition"
+                    className="inline-flex items-center gap-1 font-semibold text-charcoal group-hover:text-tvkRed-700 transition"
                   >
                     <span>{t('விவரம் அறிய', 'Read More')}</span>
                     <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform text-tvkRed-700" />

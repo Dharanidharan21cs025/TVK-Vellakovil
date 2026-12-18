@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { ExternalLink, CheckCircle, ShieldCheck, Bookmark, ArrowRight, X } from 'lucide-react';
@@ -16,25 +16,25 @@ export const TvkGuidanceModal: React.FC<TvkGuidanceModalProps> = ({ isOpen, onCl
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-none animate-fadeIn">
       <div 
-        className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-borderGrey animate-scaleUp"
+        className="bg-white rounded-xl shadow-2xl max-w-lg w-full overflow-hidden shadow-subtle animate-scaleUp"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="bg-gradient-to-r from-primary-500 to-primary-600 p-6 text-white relative">
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 text-white/80 hover:text-white p-1 rounded-full hover:bg-white/10 transition"
+            className="absolute top-4 right-4 text-white/80 hover:text-white p-1 rounded-xl hover:bg-white/10 transition"
             aria-label="Close"
           >
             <X size={20} />
           </button>
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/20 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-white/20 text-xs font-semibold mb-2">
             <ShieldCheck size={14} />
             {t('முக்கிய வழிகாட்டுதல்', 'Mandatory Requirement')}
           </div>
-          <h3 className="text-xl font-bold font-tamil">
+          <h3 className="text-xl font-semibold font-tamil">
             {t('தவெக உறுப்பினர் அட்டை பெறுவது எப்படி?', 'How to obtain your TVK Membership Card?')}
           </h3>
           <p className="text-sm text-white/90 mt-1">
@@ -48,7 +48,7 @@ export const TvkGuidanceModal: React.FC<TvkGuidanceModalProps> = ({ isOpen, onCl
         {/* Steps */}
         <div className="p-6 space-y-4">
           <div className="flex items-start gap-3.5">
-            <div className="w-7 h-7 rounded-full bg-primary-100 text-primary-600 font-bold flex items-center justify-center shrink-0 text-sm">
+            <div className="w-7 h-7 rounded-xl bg-primary-100 text-primary-600 font-semibold flex items-center justify-center shrink-0 text-sm">
               1
             </div>
             <div>
@@ -65,7 +65,7 @@ export const TvkGuidanceModal: React.FC<TvkGuidanceModalProps> = ({ isOpen, onCl
           </div>
 
           <div className="flex items-start gap-3.5">
-            <div className="w-7 h-7 rounded-full bg-primary-100 text-primary-600 font-bold flex items-center justify-center shrink-0 text-sm">
+            <div className="w-7 h-7 rounded-xl bg-primary-100 text-primary-600 font-semibold flex items-center justify-center shrink-0 text-sm">
               2
             </div>
             <div>
@@ -82,7 +82,7 @@ export const TvkGuidanceModal: React.FC<TvkGuidanceModalProps> = ({ isOpen, onCl
           </div>
 
           <div className="flex items-start gap-3.5">
-            <div className="w-7 h-7 rounded-full bg-primary-100 text-primary-600 font-bold flex items-center justify-center shrink-0 text-sm">
+            <div className="w-7 h-7 rounded-xl bg-primary-100 text-primary-600 font-semibold flex items-center justify-center shrink-0 text-sm">
               3
             </div>
             <div>
@@ -99,7 +99,7 @@ export const TvkGuidanceModal: React.FC<TvkGuidanceModalProps> = ({ isOpen, onCl
           </div>
 
           {/* Draft Note */}
-          <div className="bg-primary-50/60 border border-primary-200/60 rounded-xl p-3.5 flex items-center gap-3">
+          <div className="bg-primary-50/60 shadow-subtle rounded-xl p-3.5 flex items-center gap-3">
             <Bookmark className="text-primary-600 shrink-0" size={18} />
             <p className="text-xs text-charcoal">
               <span className="font-semibold">
@@ -120,7 +120,7 @@ export const TvkGuidanceModal: React.FC<TvkGuidanceModalProps> = ({ isOpen, onCl
             target="_blank"
             rel="noopener noreferrer"
             onClick={onClose}
-            className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary-500 hover:bg-primary-600 text-white font-semibold text-sm shadow-md shadow-primary-500/20 transition-all hover:translate-y-[-1px]"
+            className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary-500 hover:bg-primary-600 text-white font-semibold text-sm shadow-md shadow-primary-500/20 transition-[color,background-color,opacity,transform] hover:translate-y-[-1px]"
           >
             <span>tvk.family {t('தளம் செல்ல', 'Visit tvk.family')}</span>
             <ExternalLink size={16} />
@@ -128,7 +128,7 @@ export const TvkGuidanceModal: React.FC<TvkGuidanceModalProps> = ({ isOpen, onCl
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-3 rounded-xl border border-borderGrey hover:bg-softBg text-charcoal font-medium text-sm transition"
+            className="px-5 py-3 rounded-xl shadow-subtle hover:bg-softBg text-charcoal font-medium text-sm transition"
           >
             {t('புரிந்தது, திரும்புக', 'I have it / Close')}
           </button>

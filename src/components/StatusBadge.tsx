@@ -9,46 +9,38 @@ interface StatusBadgeProps {
 
 export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'md', showTamil = true }) => {
   const sizeClasses = {
-    sm: 'px-2 py-0.5 text-xs',
-    md: 'px-2.5 py-1 text-xs font-semibold',
-    lg: 'px-3 py-1.5 text-sm font-semibold',
+    sm: 'px-2.5 py-0.5 text-xs',
+    md: 'px-3 py-1 text-xs font-medium',
+    lg: 'px-3.5 py-1.5 text-sm font-medium',
   };
 
   switch (status) {
     case 'approved':
       return (
-        <span
-          className={`inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 text-[#218653] font-medium ${sizeClasses[size]}`}
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#218653]"></span>
+        <span className={`inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 text-emerald-700 font-medium ${sizeClasses[size]}`}>
+          <span className="w-1.5 h-1.5 rounded-xl bg-emerald-600" />
           {showTamil ? 'ஒப்புதல் அளிக்கப்பட்டது (Approved)' : 'Approved'}
         </span>
       );
     case 'rejected':
       return (
-        <span
-          className={`inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 text-[#C0392B] font-medium ${sizeClasses[size]}`}
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#C0392B]"></span>
+        <span className={`inline-flex items-center gap-1.5 rounded-xl bg-tvkRed-50 text-tvkRed-700 font-medium ${sizeClasses[size]}`}>
+          <span className="w-1.5 h-1.5 rounded-xl bg-tvkRed-700" />
           {showTamil ? 'நிராகரிக்கப்பட்டது (Rejected)' : 'Rejected'}
         </span>
       );
     case 'under_review':
       return (
-        <span
-          className={`inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 text-blue-700 font-medium ${sizeClasses[size]}`}
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span>
+        <span className={`inline-flex items-center gap-1.5 rounded-xl bg-tvkYellow-100 text-tvkRed-800 font-medium ${sizeClasses[size]}`}>
+          <span className="w-1.5 h-1.5 rounded-xl bg-tvkRed-700 animate-pulse" />
           {showTamil ? 'பரிசீலனையில் உள்ளது (Under Review)' : 'Under Review'}
         </span>
       );
     case 'pending':
     default:
       return (
-        <span
-          className={`inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 text-[#B7791F] font-medium ${sizeClasses[size]}`}
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#B7791F]"></span>
+        <span className={`inline-flex items-center gap-1.5 rounded-xl bg-amber-50 text-amber-800 font-medium ${sizeClasses[size]}`}>
+          <span className="w-1.5 h-1.5 rounded-xl bg-amber-600" />
           {showTamil ? 'நிலுவையில் உள்ளது (Pending)' : 'Pending'}
         </span>
       );

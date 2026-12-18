@@ -5,13 +5,14 @@ import Link from 'next/link';
 import {
   ArrowRight,
   ArrowLeft,
-  ArrowUpRight,
   Play,
   Users,
   Layers,
   MapPin,
 } from 'lucide-react';
 import { useLanguage } from '@/components/LanguageContext';
+import { SiteLogo } from '@/components/ui/SiteLogo';
+import { getSiteMedia } from '@/services/mediaService';
 
 interface FeaturedSlide {
   id: string;
@@ -28,7 +29,7 @@ interface FeaturedSlide {
   href?: string;
 }
 
-const FEATURED_SLIDES: FeaturedSlide[] = [
+const DEFAULT_SLIDES: FeaturedSlide[] = [
   {
     id: 'community',
     tagTa: 'மக்கள் ஒற்றுமை',
@@ -95,16 +96,34 @@ export default function HeroEditorialShowcase({
   const { t, language } = useLanguage();
   const [slideIndex, setSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [slides, setSlides] = useState<FeaturedSlide[]>(DEFAULT_SLIDES);
 
-  const currentSlide = FEATURED_SLIDES[slideIndex];
-  const totalSlides = FEATURED_SLIDES.length;
-
-  // Auto-animate smoothly through all hero images every 4.5s (pauses on hover)
   useEffect(() => {
-    if (isPaused) return;
+    const media = getSiteMedia();
+    setSlides((prev) =>
+      prev.map((slide) => {
+        if (slide.id === 'temples' && media.bannerTemple) {
+          return { ...slide, image: media.bannerTemple, heroImage: media.bannerTemple };
+        }
+        if (slide.id === 'village' && media.bannerCulture) {
+          return { ...slide, image: media.bannerCulture, heroImage: media.bannerCulture };
+        }
+        return slide;
+      })
+    );
+  }, []);
+
+  const currentSlide = slides[slideIndex];
+  const totalSlides = slides.length;
+
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (isPaused || motion.matches) return;
     const timer = setInterval(() => {
-      setSlideIndex((prev) => (prev + 1) % totalSlides);
-    }, 4500);
+      if (!document.hidden && !motion.matches && document.querySelector('.editorial-hero')!.getBoundingClientRect().bottom > 0) {
+        setSlideIndex((prev) => (prev + 1) % totalSlides);
+      }
+    }, 7000);
     return () => clearInterval(timer);
   }, [isPaused, totalSlides]);
 
@@ -118,87 +137,84 @@ export default function HeroEditorialShowcase({
 
   return (
     <section
-      className="relative bg-[#F3F0EA] text-[#1D1916] overflow-hidden border-b border-stone-300/70"
+      className="editorial-hero immersive-hero relative bg-white text-zinc-900 overflow-hidden"
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setIsPaused(false); }}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Animated Crossfading Multi-Image Background Layer */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        {FEATURED_SLIDES.map((slide, idx) => {
+      {/* Crossfading Multi-Image Background */}
+      <div className="hero-art absolute z-0 pointer-events-none">
+        {slides.map((slide, idx) => {
           const isActive = idx === slideIndex;
           return (
             <img
               key={slide.id}
+              decoding="async"
+              fetchPriority={idx === 0 ? "high" : "low"}
               src={slide.heroImage}
               alt={language === 'ta' ? slide.titleTa : slide.titleEn}
               className={`absolute inset-0 w-full h-full object-cover ${
                 slide.objectPosition || 'object-center'
-              } transition-all duration-1000 ease-out ${
-                isActive ? 'opacity-100 scale-105' : 'opacity-0 scale-100'
+              } transition-opacity duration-700 ease-out ${
+                isActive ? 'opacity-100' : 'opacity-0'
               }`}
             />
           );
         })}
-        {/* Soft Architectural Warm-Cream Mist strictly on left for typography legibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#F3F0EA]/95 via-[#F3F0EA]/70 lg:via-[#F3F0EA]/45 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#F3F0EA]/65 via-transparent to-[#1C1815]/30" />
+        {/* Clean White Mist on Left for Crisp Typography Legibility */}
+        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 lg:via-white/55 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/75 via-transparent to-tvkRed-950/35" />
       </div>
 
       {/* Main Content Wrapper */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-8 sm:pb-10 relative z-10 flex flex-col justify-between min-h-[82vh] lg:min-h-[86vh] gap-10">
-        
-        {/* ===============================================================
-            TOP EDITORIAL ROW (Left Typography + Right Minimal Pillar List)
-           =============================================================== */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-10 sm:pb-12 relative z-10 flex flex-col justify-between min-h-[720px] lg:min-h-[740px] gap-10">
+        {/* TOP EDITORIAL ROW */}
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-8 pt-2">
-          
-          {/* Left Hero Editorial Copy & CTAs */}
-          <div className="max-w-xl space-y-5 text-left">
-            {/* Spaced Eyebrow Breadcrumb */}
-            <p className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.22em] text-stone-600 font-semibold">
+          <div className="max-w-xl space-y-5 text-left animate-heroBeacon">
+            <p className="text-xs sm:text-sm uppercase tracking-[0.04em] text-tvkRed-700 font-medium">
               {t(
-                'வெள்ளக்கோவில் கிழக்கு  —  காங்கேயம்  —  28 அணிகள்',
-                'VELLAKOVIL EAST  —  KANGEYAM  —  28 WINGS'
+                'வெள்ளக்கோவில் கிழக்கு  •  காங்கேயம்  •  28 அணிகள்',
+                'VELLAKOVIL EAST  •  KANGEYAM  •  28 WINGS'
               )}
             </p>
 
-            {/* Two-Tone Editorial Serif Headline */}
             <h1
-              className={`text-4xl sm:text-5xl lg:text-[4.25rem] font-serif font-normal tracking-tight leading-[1.08] text-[#1A1613] ${
-                language === 'ta' ? 'font-tamil' : ''
+              className={`font-medium tracking-tight text-zinc-900 ${
+                language === 'ta'
+                  ? 'font-tamil text-3xl sm:text-4xl lg:text-[2.8rem] leading-[1.5]'
+                  : 'font-english text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.2]'
               }`}
             >
               <span>{t('மக்களுக்கான', 'People Politics')}</span>
               <br />
-              <span>{t('நல்லரசியல்', 'That ')}</span>
-              <span className="text-[#8B1E1E] font-normal italic">
-                {t('மண்ணின் விடியல்', 'Inspire')}
+              <span>{t('நல்லரசியல் ', 'That ')}</span>
+              <span className={`text-tvkRed-700 font-semibold ${language === 'ta' ? 'block' : ''}`}>
+                {t('மண்ணின் விடியல்', 'Inspires')}
               </span>
             </h1>
 
-            {/* Clean Subtitle */}
-            <p className="text-xs sm:text-sm text-stone-700 max-w-md leading-relaxed font-normal">
+            <p className="text-sm sm:text-base text-zinc-600 max-w-md leading-relaxed tracking-normal font-normal">
               {t(
                 'வேலம்பாளையம் மற்றும் வேலப்பநாயக்கன்வலசு ஊராட்சிகளில் உழவர் நலன், சமூக நீதி மற்றும் 28 அணிகளின் நேரடி மக்கள் சேவை களம்.',
                 'Building meaningful grassroots service uniting farmers welfare, civic grievance resolution, and 28 wings across Vellakovil East.'
               )}
             </p>
 
-            {/* Primary & Secondary Action Buttons */}
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <Link
                 href="/register"
-                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#221E1B] hover:bg-[#8B1E1E] text-white font-bold text-xs shadow-md transition-colors duration-200"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-medium text-sm shadow-redGlow transition-[color,background-color,opacity,transform] duration-200 btn-tvk"
               >
                 <span>{t('உறுப்பினர் சேர்க்கை', 'Join TVK Union')}</span>
-                <ArrowRight size={14} />
+                <ArrowRight size={16} className="text-tvkYellow-400" />
               </Link>
 
               <Link
                 href="/activities"
-                className="inline-flex items-center gap-2.5 group text-xs font-bold text-[#1D1916] hover:text-[#8B1E1E] transition-colors"
+                className="inline-flex items-center gap-3 px-5 py-2.5 rounded-xl bg-white/85 backdrop-blur-none hover:bg-tvkYellow-400 text-sm font-medium text-zinc-900 hover:text-tvkRed-950 shadow-card transition-[color,background-color,opacity,transform] duration-200 btn-tvk"
               >
-                <span className="w-9 h-9 rounded-full border border-stone-500/70 bg-white/70 backdrop-blur-sm flex items-center justify-center group-hover:border-[#8B1E1E] group-hover:bg-white transition-colors shadow-xs">
+                <span className="w-7 h-7 rounded-xl bg-tvkRed-50 text-tvkRed-700 flex items-center justify-center">
                   <Play size={13} className="fill-current ml-0.5" />
                 </span>
                 <span>{t('களப்பணிகள் காண்க', 'Explore Activities')}</span>
@@ -208,7 +224,7 @@ export default function HeroEditorialShowcase({
 
           {/* Right Vertical Minimalist Pillars */}
           <div className="hidden lg:block pt-2">
-            <div className="border-l border-stone-500/40 pl-4 space-y-1.5 text-left text-[10px] font-mono uppercase tracking-[0.2em] text-stone-700 font-semibold">
+            <div className="glass-panel rounded-xl px-5 py-4 space-y-2 text-left text-xs uppercase tracking-[0.04em] text-tvkRed-800 font-medium">
               <div>{t('சமத்துவம்', 'EGALITARIAN')}</div>
               <div>{t('வேளாண்மை', 'AGRICULTURE')}</div>
               <div>{t('கல்வி நலன்', 'EDUCATION')}</div>
@@ -217,45 +233,37 @@ export default function HeroEditorialShowcase({
           </div>
         </div>
 
-        {/* ===============================================================
-            BOTTOM 3-CARD BENTO DOCK ROW
-           =============================================================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch pt-4">
-          
-          {/* CARD 1: FEATURED SPOTLIGHT CARD (Clean thumbnail without + avatar stack) */}
-          <div className="lg:col-span-5 bg-[#FAF8F4]/95 backdrop-blur-md border border-white/80 rounded-3xl p-4 sm:p-5 shadow-xl flex flex-col sm:flex-row gap-4 items-stretch justify-between text-left">
-            
-            {/* Left Clean Thumbnail */}
-            <div className="relative w-full sm:w-44 h-40 sm:h-auto min-h-[150px] rounded-2xl overflow-hidden bg-stone-200 shrink-0">
+        {/* BOTTOM 3-CARD GLASSY BENTO DOCK ROW */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch pt-4">
+          {/* CARD 1: FEATURED SPOTLIGHT CARD */}
+          <div className="lg:col-span-7 glass-panel rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4 items-stretch justify-between text-left">
+            <div className="relative w-full sm:w-44 h-40 sm:h-auto min-h-[150px] rounded-xl overflow-hidden bg-zinc-100 shrink-0">
               <img
                 src={currentSlide.image}
                 alt={language === 'ta' ? currentSlide.titleTa : currentSlide.titleEn}
                 className="w-full h-full object-cover transition-opacity duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/20" />
-
-              {/* Top-left Pill Badge */}
-              <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[#1D1916] font-mono font-bold text-[9px] uppercase tracking-wider shadow-xs">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/15" />
+              <span className="absolute top-2.5 left-2.5 px-3 py-1 rounded-xl bg-tvkYellow-400 text-tvkRed-950 font-medium text-[10px] uppercase tracking-wider shadow-subtle">
                 {language === 'ta' ? currentSlide.tagTa : currentSlide.tagEn}
               </span>
             </div>
 
-            {/* Right Text & Carousel Controls */}
             <div className="flex-1 flex flex-col justify-between space-y-3 py-0.5">
               <div className="space-y-1.5">
-                <div className="flex items-center justify-end text-[10px] font-mono text-stone-500 font-semibold">
+                <div className="flex items-center justify-end text-xs text-zinc-400 font-medium">
                   0{slideIndex + 1} / 0{totalSlides}
                 </div>
 
                 <h3
-                  className={`text-base font-serif font-bold text-[#1A1613] leading-snug ${
-                    language === 'ta' ? 'font-tamil' : ''
+                  className={`text-base sm:text-lg font-semibold text-zinc-900 leading-snug ${
+                    language === 'ta' ? 'font-tamil' : 'font-english'
                   }`}
                 >
                   {language === 'ta' ? currentSlide.titleTa : currentSlide.titleEn}
                 </h3>
 
-                <p className="text-[11px] text-stone-600 leading-relaxed line-clamp-2">
+                <p className="text-xs text-zinc-600 leading-relaxed line-clamp-2 font-normal">
                   {language === 'ta' ? currentSlide.descTa : currentSlide.descEn}
                 </p>
 
@@ -263,35 +271,34 @@ export default function HeroEditorialShowcase({
                   <button
                     type="button"
                     onClick={onOpenTempleModal}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#8B1E1E] hover:text-[#1A1613] transition-colors pt-1 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-tvkRed-700 hover:text-tvkRed-900 transition-colors pt-1 cursor-pointer"
                   >
                     <span>{t('கோயில் விவரம் காண்க', 'View Temple Details')}</span>
-                    <ArrowRight size={12} />
+                    <ArrowRight size={13} />
                   </button>
                 ) : (
                   <Link
                     href={currentSlide.href || '/activities'}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#8B1E1E] hover:text-[#1A1613] transition-colors pt-1"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-tvkRed-700 hover:text-tvkRed-900 transition-colors pt-1"
                   >
                     <span>{t('மேலும் அறிய', 'View Details')}</span>
-                    <ArrowRight size={12} />
+                    <ArrowRight size={13} />
                   </Link>
                 )}
               </div>
 
-              {/* Bottom Progress Dashes & Arrows */}
               <div className="flex items-center justify-between pt-2">
-                <div className="flex items-center gap-1">
-                  {FEATURED_SLIDES.map((s, idx) => (
+                <div className="flex items-center gap-1.5">
+                  {slides.map((s, idx) => (
                     <button
                       key={s.id}
                       type="button"
                       onClick={() => setSlideIndex(idx)}
                       aria-label={`Select ${s.titleEn}`}
-                      className={`h-1 rounded-full transition-all cursor-pointer ${
+                      className={`h-1.5 rounded-xl transition-[color,background-color,opacity,transform] cursor-pointer ${
                         idx === slideIndex
-                          ? 'w-5 bg-[#221E1B]'
-                          : 'w-2 bg-stone-300 hover:bg-stone-400'
+                          ? 'w-6 bg-tvkRed-700'
+                          : 'w-2 bg-zinc-300 hover:bg-zinc-400'
                       }`}
                     />
                   ))}
@@ -302,101 +309,58 @@ export default function HeroEditorialShowcase({
                     type="button"
                     onClick={handlePrev}
                     aria-label="Previous Featured Item"
-                    className="w-8 h-8 rounded-full border border-stone-300 hover:border-stone-500 text-stone-700 flex items-center justify-center transition-colors cursor-pointer bg-white"
+                    className="w-8 h-8 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 flex items-center justify-center transition-colors cursor-pointer"
                   >
-                    <ArrowLeft size={13} />
+                    <ArrowLeft size={14} />
                   </button>
                   <button
                     type="button"
                     onClick={handleNext}
                     aria-label="Next Featured Item"
-                    className="w-8 h-8 rounded-full bg-[#221E1B] hover:bg-[#8B1E1E] text-white flex items-center justify-center transition-colors cursor-pointer shadow-sm"
+                    className="w-8 h-8 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white flex items-center justify-center transition-colors cursor-pointer shadow-subtle"
                   >
-                    <ArrowRight size={13} />
+                    <ArrowRight size={14} />
                   </button>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* CARD 2: FROSTED STATS BAR (3 Columns with Dividers) */}
-          <div className="lg:col-span-4 bg-[#EAE6DF]/90 backdrop-blur-md border border-white/60 rounded-3xl px-5 py-6 shadow-xl flex items-center">
-            <div className="grid grid-cols-3 divide-x divide-stone-400/40 w-full text-left">
-              
-              {/* Stat 1 */}
-              <div className="pr-3 space-y-1.5">
-                <Layers size={16} className="text-stone-700" />
-                <div className="font-serif text-2xl sm:text-3xl font-bold text-[#1A1613] leading-none">
+          {/* CARD 2: GLASSY STATS BAR */}
+          <div className="hero-statistics lg:col-span-5 rounded-xl p-4 sm:p-5 flex items-center">
+            <div className="grid grid-cols-3 gap-3 w-full text-left">
+              <div className="hero-stat space-y-3">
+                <Layers size={18} className="text-tvkRed-700" />
+                <div className="text-2xl sm:text-3xl font-semibold text-zinc-900 leading-none">
                   28
                 </div>
-                <div className="text-[10px] text-stone-600 font-medium leading-tight">
+                <div className="text-xs text-zinc-500 font-medium leading-tight">
                   {t('சிறப்பு அணிகள்', 'Welfare Wings')}
                 </div>
               </div>
 
-              {/* Stat 2 */}
-              <div className="px-3 space-y-1.5">
-                <Users size={16} className="text-stone-700" />
-                <div className="font-serif text-2xl sm:text-3xl font-bold text-[#1A1613] leading-none">
+              <div className="hero-stat space-y-3">
+                <Users size={18} className="text-tvkRed-700" />
+                <div className="text-2xl sm:text-3xl font-semibold text-zinc-900 leading-none">
                   {registeredCount}
                 </div>
-                <div className="text-[10px] text-stone-600 font-medium leading-tight">
+                <div className="text-xs text-zinc-500 font-medium leading-tight">
                   {t('பதிவுசெய்த தோழர்கள்', 'Active Cadres')}
                 </div>
               </div>
 
-              {/* Stat 3 */}
-              <div className="pl-3 space-y-1.5">
-                <MapPin size={16} className="text-stone-700" />
-                <div className="font-serif text-2xl sm:text-3xl font-bold text-[#1A1613] leading-none">
+              <div className="hero-stat space-y-3">
+                <MapPin size={18} className="text-tvkRed-700" />
+                <div className="text-2xl sm:text-3xl font-semibold text-zinc-900 leading-none">
                   24
                 </div>
-                <div className="text-[10px] text-stone-600 font-medium leading-tight">
+                <div className="text-xs text-zinc-500 font-medium leading-tight">
                   {t('வார்டுகள் (2 ஊராட்சி)', 'Wards Covered')}
                 </div>
               </div>
-
             </div>
           </div>
 
-          {/* CARD 3: DARK ESPRESSO / CHARCOAL VISION CARD */}
-          <Link
-            href="/register"
-            className="lg:col-span-3 bg-[#1E1A17]/95 hover:bg-[#14110F] backdrop-blur-md border border-white/15 text-white rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col justify-between gap-5 text-left group transition-colors duration-200"
-          >
-            {/* Top Row: Circular Leader Photo + White Arrow Pill */}
-            <div className="flex items-start justify-between">
-              <div className="w-12 h-12 rounded-full overflow-hidden border border-tvkYellow-400/90 bg-tvkYellow-400 shrink-0 shadow-md">
-                <img
-                  src="/images/tvk-vijay-emblem.png"
-                  alt="TVK Thalapathy Vijay"
-                  className="w-full h-full object-cover scale-[1.08]"
-                />
-              </div>
-
-              <span className="w-9 h-9 rounded-full bg-white text-[#1E1A17] group-hover:bg-tvkYellow-400 group-hover:text-tvkRed-950 flex items-center justify-center transition-colors shadow-sm shrink-0">
-                <ArrowUpRight size={16} />
-              </span>
-            </div>
-
-            {/* Bottom Title & Tagline */}
-            <div className="space-y-1.5">
-              <h3
-                className={`text-base sm:text-lg font-serif font-bold text-white leading-snug ${
-                  language === 'ta' ? 'font-tamil' : ''
-                }`}
-              >
-                {t('தளபதியோடு கைகோர்க்க', 'Bring Change To Life')}
-              </h3>
-              <p className="text-[11px] text-stone-300 leading-relaxed">
-                {t(
-                  'வெள்ளக்கோவில் கிழக்கு ஒன்றியத்தில் இணைந்து மக்கள் பணியாற்ற வாருங்கள்.',
-                  'Join hands across Vellakovil East to serve our villages with integrity.'
-                )}
-              </p>
-              <div className="pt-1 w-10 h-[2px] bg-stone-600 group-hover:bg-tvkYellow-400 transition-colors rounded-full" />
-            </div>
-          </Link>
 
         </div>
       </div>

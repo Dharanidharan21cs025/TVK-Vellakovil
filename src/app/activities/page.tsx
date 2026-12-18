@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -79,46 +79,46 @@ export default function ActivitiesPage() {
   });
 
   return (
-    <div className="space-y-12 pb-24 overflow-x-hidden bg-[#FAF9F6] min-h-screen">
+    <div className="space-y-12 pb-24 overflow-x-hidden bg-zinc-50/70 min-h-screen">
       
       {/* =========================================================================
           FOSTER EDITORIAL HEADER: DEEP LUXURY VELVET BLOCK
          ========================================================================= */}
-      <section className="bg-[#180303] text-white pt-10 sm:pt-14 pb-14 sm:pb-20 border-b border-white/10 relative overflow-hidden shadow-2xl">
+      <section className="page-hero text-zinc-700 pt-10 sm:pt-14 pb-14 sm:pb-20  relative overflow-hidden shadow-none">
         
         {/* Ambient Glow */}
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-tvkRed-900/25 rounded-full blur-3xl pointer-events-none" />
+        <div className="hidden" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 relative z-10 text-left">
           
           {/* Breadcrumb Navigation */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-slate-300">
-            <Link href="/" className="hover:text-white transition flex items-center gap-1.5">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-zinc-500">
+            <Link href="/" className="hover:text-zinc-700 transition flex items-center gap-1.5">
               <span>{t('முகப்பு', 'Home')}</span>
             </Link>
-            <ChevronRight size={13} className="text-tvkYellow-400" />
-            <span className="text-tvkYellow-300 font-bold">{t('களப்பணிகள் & நற்பணிகள்', 'Ground Activities')}</span>
+            <ChevronRight size={13} className="text-tvkRed-700" />
+            <span className="text-tvkRed-700 font-medium">{t('களப்பணிகள் & நற்பணிகள்', 'Ground Activities')}</span>
           </nav>
 
           {/* Foster Section Number & Grand Editorial Headline */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end justify-between border-b border-white/15 pb-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center justify-between">
             
-            <div className="lg:col-span-8 space-y-3">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-mono font-bold text-tvkYellow-300">
-                <Sparkles size={13} className="text-tvkYellow-400" />
+            <div className="lg:col-span-7 space-y-3">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white shadow-subtle text-[11px] font-sans font-medium text-tvkRed-700">
+                <Sparkles size={13} className="text-tvkRed-700" />
                 <span>{t('வெள்ளக்கோவில் கிழக்கு ஒன்றியம் • 28 அணிகள் நேரடி களப்பணி', 'VELLAKOVIL EAST • 28 WINGS CIVIC ACTION')}</span>
               </div>
 
               <div className="flex items-baseline gap-3 sm:gap-4 pt-1">
-                <span className="font-serif text-xl sm:text-3xl text-tvkYellow-400 font-normal">
+                <span className="font-english text-xl sm:text-3xl text-tvkRed-700 font-normal">
                   01.
                 </span>
-                <h1 className={`text-3xl sm:text-5xl lg:text-6xl font-serif text-white tracking-tight ${language === 'ta' ? 'font-tamil' : ''}`}>
+                <h1 className={`text-3xl sm:text-5xl lg:text-6xl font-english text-zinc-700 tracking-tight ${language === 'ta' ? 'font-tamil' : ''}`}>
                   {t('களப்பணிகள் & மக்கள் சேவை', 'Ground Activities')}
                 </h1>
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-200 max-w-2xl leading-relaxed font-normal pt-1">
+              <p className="text-xs sm:text-sm text-zinc-600 max-w-2xl leading-relaxed font-normal pt-1">
                 {t(
                   'வேலம்பாளையம் மற்றும் வேலப்பநாயக்கன்வலசு ஊராட்சிகளில் உழவர் நலன், குடிநீர் ஏரி தூர்வாருதல், அரசுப் பள்ளி மாணவர் கல்வி உதவி, நெசவாளர் நலக் கலந்தாய்வு மற்றும் இளைஞர் விளையாட்டு வழிகாட்டல்.',
                   'Grassroots community actions, lake water desiltation, student educational kits aid, textile weavers advocacy, and rural youth sports tournaments across Kangeyam Constituency.'
@@ -127,30 +127,30 @@ export default function ActivitiesPage() {
             </div>
 
             {/* Live Stats Badges */}
-            <div className="lg:col-span-4 flex items-center lg:justify-end gap-3 sm:gap-4">
-              <div className="px-4 py-3 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md text-left">
-                <span className="block font-serif text-2xl font-bold text-tvkYellow-300">
+            <div className="hero-metrics lg:col-span-5 grid grid-cols-3 gap-3">
+              <div className="px-4 py-3 rounded-xl bg-white shadow-subtle backdrop-blur-none text-left">
+                <span className="block font-english text-2xl font-medium text-tvkRed-700">
                   {activities.length}
                 </span>
-                <span className="text-[10px] text-slate-300 font-mono">
+                <span className="text-[10px] text-zinc-500 font-sans">
                   {t('ஆவணப்படுத்தப்பட்ட பணிகள்', 'Documented Actions')}
                 </span>
               </div>
 
-              <div className="px-4 py-3 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md text-left">
-                <span className="block font-serif text-2xl font-bold text-tvkYellow-300">
+              <div className="px-4 py-3 rounded-xl bg-white shadow-subtle backdrop-blur-none text-left">
+                <span className="block font-english text-2xl font-medium text-tvkRed-700">
                   28
                 </span>
-                <span className="text-[10px] text-slate-300 font-mono">
+                <span className="text-[10px] text-zinc-500 font-sans">
                   {t('மக்கள் நல அணிகள்', 'Active Wings')}
                 </span>
               </div>
 
-              <div className="px-4 py-3 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md text-left">
-                <span className="block font-serif text-2xl font-bold text-emerald-400">
+              <div className="px-4 py-3 rounded-xl bg-white shadow-subtle backdrop-blur-none text-left">
+                <span className="block font-english text-2xl font-medium text-emerald-400">
                   +850
                 </span>
-                <span className="text-[10px] text-slate-300 font-mono">
+                <span className="text-[10px] text-zinc-500 font-sans">
                   {t('பயனடைந்த பொதுமக்கள்', 'Citizens Benefited')}
                 </span>
               </div>
@@ -166,7 +166,7 @@ export default function ActivitiesPage() {
           FILTER PILLS & SEARCH BAR
          ========================================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
-        <div className="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-xl space-y-4">
+        <div className="bg-white rounded-xl shadow-subtle p-4 sm:p-5 shadow-xl space-y-4">
           
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             
@@ -178,7 +178,7 @@ export default function ActivitiesPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t('களப்பணி, இடம் அல்லது அணியின் பெயரை தேடுக...', 'Search by activity, location or wing name...')}
-                className="w-full pl-11 pr-10 py-3 rounded-2xl border border-slate-200 text-xs sm:text-sm text-slate-900 bg-slate-50/70 outline-none focus:border-tvkRed-700 focus:bg-white focus:ring-2 focus:ring-tvkRed-700/10 transition shadow-xs"
+                className="w-full pl-11 pr-10 py-3 rounded-xl shadow-subtle text-xs sm:text-sm text-slate-900 bg-slate-50/70 outline-none focus:shadow-card focus:bg-white focus:ring-2 focus:ring-tvkRed-700/10 transition shadow-xs"
               />
               {searchQuery && (
                 <button
@@ -193,7 +193,7 @@ export default function ActivitiesPage() {
 
             {/* Result Counter */}
             <div className="flex items-center gap-2 text-xs font-mono text-slate-500 shrink-0">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-2 h-2 rounded-xl bg-emerald-500 animate-pulse" />
               <span>
                 {filtered.length} {t('நற்பணிகள் காட்டப்படுகின்றன', 'activities matching')}
               </span>
@@ -210,7 +210,7 @@ export default function ActivitiesPage() {
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer shrink-0 ${
+                  className={`px-4 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition cursor-pointer shrink-0 ${
                     isActive
                       ? 'bg-tvkRed-900 text-tvkYellow-300 shadow-md scale-102'
                       : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
@@ -231,11 +231,11 @@ export default function ActivitiesPage() {
          ========================================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {filtered.length === 0 ? (
-          <div className="text-center py-20 bg-white rounded-3xl border border-slate-200 p-8 space-y-4">
-            <div className="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center mx-auto text-slate-400">
+          <div className="text-center py-20 bg-white rounded-xl shadow-subtle p-8 space-y-4">
+            <div className="w-14 h-14 rounded-xl bg-slate-100 flex items-center justify-center mx-auto text-slate-400">
               <Search size={24} />
             </div>
-            <h3 className="font-serif text-lg font-bold text-slate-800">
+            <h3 className="font-serif text-lg font-medium text-slate-800">
               {t('பொருத்தமான களப்பணிகள் கிடைக்கவில்லை', 'No matching activities found')}
             </h3>
             <p className="text-xs text-slate-500 max-w-md mx-auto">
@@ -247,7 +247,7 @@ export default function ActivitiesPage() {
                 setSearchQuery('');
                 setSelectedCategory('all');
               }}
-              className="px-5 py-2.5 rounded-full bg-[#180303] text-white font-bold text-xs hover:bg-tvkRed-800 transition shadow-sm"
+              className="px-5 py-2.5 rounded-xl glass-maroon text-white font-medium text-xs hover:bg-tvkRed-800 transition shadow-sm"
             >
               {t('அனைத்து நற்பணிகளையும் பார்க்க', 'Reset Filters')}
             </button>
@@ -258,7 +258,7 @@ export default function ActivitiesPage() {
               <div
                 key={act.id}
                 onClick={() => setSelectedActivity(act)}
-                className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group text-left cursor-pointer"
+                className="bg-white rounded-xl shadow-subtle overflow-hidden shadow-xs hover:shadow-2xl hover:-translate-y-1.5 transition-[color,background-color,opacity,transform] duration-300 flex flex-col justify-between group text-left cursor-pointer"
               >
                 {/* Image Container with Badges */}
                 <div className="relative h-52 sm:h-56 overflow-hidden bg-slate-100">
@@ -274,13 +274,13 @@ export default function ActivitiesPage() {
 
                   {/* Top-Left Wing Tag */}
                   <div className="absolute top-3.5 left-3.5">
-                    <span className="px-3 py-1 rounded-full bg-tvkRed-800/95 backdrop-blur-md text-tvkYellow-300 text-[10px] font-mono font-bold shadow-md border border-tvkYellow-400/40">
+                    <span className="px-3 py-1 rounded-xl bg-tvkRed-800/95 backdrop-blur-none text-tvkYellow-300 text-[10px] font-mono font-medium shadow-md shadow-redGlow/40">
                       {language === 'ta' ? act.wingTagTa : (act.wingTagEn || act.wingTagTa)}
                     </span>
                   </div>
 
                   {/* Top-Right Number Tag */}
-                  <div className="absolute top-3.5 right-3.5 px-2.5 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-white/90 text-[10px] font-mono font-bold border border-white/20">
+                  <div className="absolute top-3.5 right-3.5 px-2.5 py-0.5 rounded-xl bg-black/60 backdrop-blur-none text-white/90 text-[10px] font-mono font-medium shadow-subtle">
                     #0{index + 1}
                   </div>
 
@@ -304,7 +304,7 @@ export default function ActivitiesPage() {
                       </span>
 
                       {act.participantsCount && (
-                        <span className="flex items-center gap-1 font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200/60">
+                        <span className="flex items-center gap-1 font-medium text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-xl shadow-subtle">
                           <Users size={11} />
                           <span>{act.participantsCount} {t('தோழர்கள்', 'Cadre')}</span>
                         </span>
@@ -312,7 +312,7 @@ export default function ActivitiesPage() {
                     </div>
 
                     {/* Title */}
-                    <h3 className={`font-serif font-bold text-base sm:text-lg text-slate-900 group-hover:text-tvkRed-700 transition leading-snug line-clamp-2 ${
+                    <h3 className={`font-serif font-medium text-base sm:text-lg text-slate-900 group-hover:text-tvkRed-700 transition leading-snug line-clamp-2 ${
                       language === 'ta' ? 'font-tamil' : ''
                     }`}>
                       {language === 'ta' ? act.titleTa : act.titleEn}
@@ -325,12 +325,12 @@ export default function ActivitiesPage() {
                   </div>
 
                   {/* Bottom Action Footer */}
-                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                  <div className="pt-3  flex items-center justify-between">
                     <span className="text-[11px] font-mono text-slate-400 truncate max-w-[140px]">
                       {act.category || t('களப்பணி சேவை', 'Civic Action')}
                     </span>
 
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-tvkRed-700 group-hover:text-tvkRed-900 group-hover:translate-x-1 transition duration-200">
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-tvkRed-700 group-hover:text-tvkRed-900 group-hover:translate-x-1 transition duration-200">
                       <span>{t('முழு விவரம்', 'Full Details')}</span>
                       <ArrowRight size={13} />
                     </span>
@@ -351,12 +351,12 @@ export default function ActivitiesPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
           {/* Backdrop */}
           <div 
-            className="fixed inset-0 bg-black/80 backdrop-blur-md"
+            className="fixed inset-0 bg-black/80 backdrop-blur-none"
             onClick={() => setSelectedActivity(null)}
           />
 
           {/* Modal Container */}
-          <div className="relative z-10 w-full max-w-2xl bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden my-auto text-left">
+          <div className="relative z-10 w-full max-w-2xl bg-white rounded-xl shadow-subtle shadow-2xl overflow-hidden my-auto text-left">
             
             {/* Modal Image Header */}
             <div className="relative h-64 sm:h-72 overflow-hidden bg-black">
@@ -374,7 +374,7 @@ export default function ActivitiesPage() {
               <button
                 type="button"
                 onClick={() => setSelectedActivity(null)}
-                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition border border-white/20 cursor-pointer"
+                className="absolute top-4 right-4 w-9 h-9 rounded-xl bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition shadow-subtle cursor-pointer"
                 aria-label="Close dialog"
               >
                 <X size={18} />
@@ -382,7 +382,7 @@ export default function ActivitiesPage() {
 
               {/* Badges on Image */}
               <div className="absolute top-4 left-4">
-                <span className="px-3 py-1 rounded-full bg-tvkRed-800 text-tvkYellow-300 text-xs font-bold border border-tvkYellow-400/50 shadow-md">
+                <span className="px-3 py-1 rounded-xl bg-tvkRed-800 text-tvkYellow-300 text-xs font-medium shadow-redGlow/50 shadow-md">
                   {language === 'ta' ? selectedActivity.wingTagTa : selectedActivity.wingTagEn}
                 </span>
               </div>
@@ -396,7 +396,7 @@ export default function ActivitiesPage() {
                   <MapPin size={12} />
                   <span>{language === 'ta' ? selectedActivity.locationTa : selectedActivity.locationEn}</span>
                 </div>
-                <h2 className={`text-lg sm:text-2xl font-serif font-bold text-white leading-tight ${language === 'ta' ? 'font-tamil' : ''}`}>
+                <h2 className={`text-lg sm:text-2xl font-serif font-medium text-white leading-tight ${language === 'ta' ? 'font-tamil' : ''}`}>
                   {language === 'ta' ? selectedActivity.titleTa : selectedActivity.titleEn}
                 </h2>
               </div>
@@ -406,23 +406,23 @@ export default function ActivitiesPage() {
             <div className="p-6 sm:p-8 space-y-6">
               
               {/* Cadre & Verification Badges */}
-              <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#FAF9F6] border border-slate-200">
+              <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-zinc-50/70 shadow-subtle">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-medium">
                     <CheckCircle2 size={16} />
                   </div>
                   <div>
                     <span className="text-[11px] font-mono text-slate-500 block">
                       {t('அங்கீகரிக்கப்பட்ட களப்பணி', 'VERIFIED FIELD ACTION')}
                     </span>
-                    <span className="text-xs font-bold text-slate-800">
+                    <span className="text-xs font-medium text-slate-800">
                       {t('வெள்ளக்கோவில் கிழக்கு ஒன்றியம்', 'Vellakovil East Union')}
                     </span>
                   </div>
                 </div>
 
                 {selectedActivity.participantsCount && (
-                  <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-tvkRed-50 text-tvkRed-900 border border-tvkRed-200 text-xs font-bold">
+                  <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-tvkRed-50 text-tvkRed-900 shadow-subtle text-xs font-medium">
                     <Users size={13} />
                     <span>{selectedActivity.participantsCount} {t('கழகத் தோழர்கள் பங்கேற்பு', 'Cadres Participated')}</span>
                   </div>
@@ -440,10 +440,10 @@ export default function ActivitiesPage() {
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-2 flex items-center justify-between gap-3 border-t border-slate-100">
+              <div className="pt-2 flex items-center justify-between gap-3 ">
                 <Link
                   href="/register"
-                  className="px-5 py-2.5 rounded-full bg-tvkYellow-400 hover:bg-tvkYellow-500 text-tvkRed-950 font-bold text-xs transition shadow-md flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-xl bg-tvkYellow-400 hover:bg-tvkYellow-500 text-tvkRed-950 font-medium text-xs transition shadow-md flex items-center gap-2"
                 >
                   <HeartHandshake size={14} />
                   <span>{t('அடுத்த களப்பணியில் இணைய', 'Join Next Field Work')}</span>
@@ -452,7 +452,7 @@ export default function ActivitiesPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedActivity(null)}
-                  className="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition"
+                  className="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs transition"
                 >
                   {t('மூடுக', 'Close')}
                 </button>

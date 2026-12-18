@@ -1,13 +1,13 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { 
-  AlertTriangle, 
-  CheckCircle2, 
-  ArrowLeft, 
-  RefreshCw, 
-  Check, 
+import {
+  AlertTriangle,
+  CheckCircle2,
+  ArrowLeft,
+  RefreshCw,
+  Check,
   Send,
   MapPin,
   Phone,
@@ -28,18 +28,19 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '@/components/LanguageContext';
 import { VELLAKOVIL_EAST_PANCHAYATS } from '@/data/panchayats';
-import { 
-  saveComplaint, 
+import {
+  saveComplaint,
   generateComplaintReferenceNumber,
   findComplaintByRefAndPhone,
   searchAllComplaintsByPhone,
   updateComplaint
 } from '@/data/storage';
 import { Complaint } from '@/types';
+import { CustomSelect } from '@/components/ui/CustomSelect';
 
 export default function RaiseComplaintPage() {
   const { t, language } = useLanguage();
-  
+
   // Tab: 'raise' or 'track'
   const [activeTab, setActiveTab] = useState<'raise' | 'track'>('raise');
 
@@ -149,40 +150,40 @@ export default function RaiseComplaintPage() {
   };
 
   const categoryOptions = [
-    { 
-      value: 'roads', 
-      labelTa: 'சாலை பழுது & போக்குவரத்து வசதி', 
-      labelEn: 'Road Repair & Transport Access' 
+    {
+      value: 'roads',
+      labelTa: 'சாலை பழுது & போக்குவரத்து வசதி',
+      labelEn: 'Road Repair & Transport Access'
     },
-    { 
-      value: 'water', 
-      labelTa: 'குடிநீர் தட்டுப்பாடு & பைப்லைன் கசிவு', 
-      labelEn: 'Drinking Water Shortage & Pipe Leakage' 
+    {
+      value: 'water',
+      labelTa: 'குடிநீர் தட்டுப்பாடு & பைப்லைன் கசிவு',
+      labelEn: 'Drinking Water Shortage & Pipe Leakage'
     },
-    { 
-      value: 'streetlights', 
-      labelTa: 'தெருவிளக்கு பழுது & மின்விநியோகம்', 
-      labelEn: 'Streetlight Repair & Power Supply' 
+    {
+      value: 'streetlights',
+      labelTa: 'தெருவிளக்கு பழுது & மின்விநியோகம்',
+      labelEn: 'Streetlight Repair & Power Supply'
     },
-    { 
-      value: 'sanitation', 
-      labelTa: 'சாக்கடை வடிகால் அடைப்பு & குப்பை மேலாண்மை', 
-      labelEn: 'Drainage Clogging & Waste Sanitation' 
+    {
+      value: 'sanitation',
+      labelTa: 'சாக்கடை வடிகால் அடைப்பு & குப்பை மேலாண்மை',
+      labelEn: 'Drainage Clogging & Waste Sanitation'
     },
-    { 
-      value: 'waterbodies', 
-      labelTa: 'ஏரி, குளம் & கால்வாய் நீர்நிலை தூய்மை', 
-      labelEn: 'Lake, Pond & Irrigation Channel Cleanliness' 
+    {
+      value: 'waterbodies',
+      labelTa: 'ஏரி, குளம் & கால்வாய் நீர்நிலை தூய்மை',
+      labelEn: 'Lake, Pond & Irrigation Channel Cleanliness'
     },
-    { 
-      value: 'farmer_weaver', 
-      labelTa: 'விவசாய & விசைத்தறி நெசவாளர் வசதிகள்', 
-      labelEn: 'Farmer & Powerloom Weaver Infrastructure' 
+    {
+      value: 'farmer_weaver',
+      labelTa: 'விவசாய & விசைத்தறி நெசவாளர் வசதிகள்',
+      labelEn: 'Farmer & Powerloom Weaver Infrastructure'
     },
-    { 
-      value: 'general', 
-      labelTa: 'இதர பொதுநல குறைபாடுகள்', 
-      labelEn: 'Other Public Civic Infrastructure' 
+    {
+      value: 'general',
+      labelTa: 'இதர பொதுநல குறைபாடுகள்',
+      labelEn: 'Other Public Civic Infrastructure'
     },
   ];
 
@@ -319,8 +320,8 @@ export default function RaiseComplaintPage() {
       const phoneMatches = searchAllComplaintsByPhone(cleanPhone);
       if (phoneMatches.length > 0) {
         if (cleanRef) {
-          const exact = phoneMatches.find(c => 
-            c.referenceNumber.toUpperCase() === cleanRef.toUpperCase() || 
+          const exact = phoneMatches.find(c =>
+            c.referenceNumber.toUpperCase() === cleanRef.toUpperCase() ||
             c.referenceNumber.toUpperCase().includes(cleanRef.toUpperCase())
           );
           if (exact) {
@@ -357,31 +358,31 @@ export default function RaiseComplaintPage() {
     switch (status) {
       case 'submitted':
         return (
-          <span className="px-3 py-1 rounded-full bg-blue-100 text-blue-800 font-bold text-xs inline-flex items-center gap-1">
+          <span className="px-3 py-1 rounded-xl bg-blue-100 text-blue-800 font-medium text-xs inline-flex items-center gap-1">
             <Clock size={12} /> {t('சமர்ப்பிக்கப்பட்டது', 'Submitted')}
           </span>
         );
       case 'under_review':
         return (
-          <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs inline-flex items-center gap-1">
+          <span className="px-3 py-1 rounded-xl bg-amber-100 text-amber-800 font-medium text-xs inline-flex items-center gap-1">
             <Clock size={12} /> {t('பரிசீலனையில்', 'Under Review')}
           </span>
         );
       case 'field_inspection':
         return (
-          <span className="px-3 py-1 rounded-full bg-purple-100 text-purple-800 font-bold text-xs inline-flex items-center gap-1">
+          <span className="px-3 py-1 rounded-xl bg-purple-100 text-purple-800 font-medium text-xs inline-flex items-center gap-1">
             <MapPin size={12} /> {t('கள ஆய்வு நடக்கிறது', 'Field Inspection')}
           </span>
         );
       case 'action_taken':
         return (
-          <span className="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 font-bold text-xs inline-flex items-center gap-1">
+          <span className="px-3 py-1 rounded-xl bg-indigo-100 text-indigo-800 font-medium text-xs inline-flex items-center gap-1">
             <Building2 size={12} /> {t('அரசுக்கு மனு அனுப்பப்பட்டது', 'Action Forwarded')}
           </span>
         );
       case 'resolved':
         return (
-          <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs inline-flex items-center gap-1">
+          <span className="px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-medium text-xs inline-flex items-center gap-1">
             <CheckCircle2 size={12} /> {t('தீர்வு காணப்பட்டது', 'Resolved')}
           </span>
         );
@@ -394,13 +395,13 @@ export default function RaiseComplaintPage() {
   if (submittedComplaint) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-12">
-        <div className="bg-white rounded-3xl border-2 border-tvkRed-600 shadow-2xl overflow-hidden p-6 sm:p-8 text-center space-y-6">
-          <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto border-2 border-emerald-300 shadow-sm">
+        <div className="bg-white rounded-xl shadow-card shadow-2xl overflow-hidden p-6 sm:p-8 text-center space-y-6">
+          <div className="w-16 h-16 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto shadow-card shadow-sm">
             <CheckCircle2 size={36} />
           </div>
 
           <div className="space-y-1">
-            <h1 className={`text-2xl sm:text-3xl font-extrabold text-charcoal ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
+            <h1 className={`text-2xl sm:text-3xl font-semibold text-charcoal ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
               {t('புகார் வெற்றிகரமாகப் பதிவு செய்யப்பட்டது!', 'Complaint Registered Successfully!')}
             </h1>
             <p className="text-xs text-slateText">
@@ -409,25 +410,25 @@ export default function RaiseComplaintPage() {
           </div>
 
           {/* CRITICAL TAKE NOTE CALLOUT - HIGHLIGHTED BANNER */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-tvkYellow-100 border-2 border-tvkYellow-400 text-tvkRed-950 space-y-3 shadow-md text-left">
-            <div className="flex items-center gap-2 text-tvkRed-900 font-extrabold text-xs sm:text-sm uppercase tracking-wider">
+          <div className="p-5 sm:p-6 rounded-xl bg-tvkYellow-100 shadow-redGlow text-tvkRed-950 space-y-3 shadow-md text-left">
+            <div className="flex items-center gap-2 text-tvkRed-900 font-semibold text-xs sm:text-sm uppercase tracking-wider">
               <AlertTriangle size={18} className="text-tvkRed-600 shrink-0" />
               <span>{t('முக்கிய அறிவிப்பு: புகார் குறிப்பு எண்ணை குறித்து வைத்துக் கொள்ளவும்!', 'PLEASE TAKE NOTE OF THIS COMPLAINT REFERENCE NUMBER!')}</span>
             </div>
 
-            <div className="bg-white py-3.5 px-4 sm:px-6 rounded-xl border-2 border-tvkRed-300 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="bg-white py-3.5 px-4 sm:px-6 rounded-xl shadow-card shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="space-y-0.5 text-center sm:text-left">
-                <span className="text-[10px] uppercase font-bold text-slateText tracking-wider">
+                <span className="text-[10px] uppercase font-medium text-slateText tracking-wider">
                   {t('தங்களின் புகார் எண்', 'Your Reference Code')}
                 </span>
-                <div className="text-2xl sm:text-3xl font-black font-mono text-tvkRed-900 tracking-wider">
+                <div className="text-2xl sm:text-3xl font-semibold font-mono text-tvkRed-900 tracking-wider">
                   {submittedComplaint.referenceNumber}
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => copyToClipboard(submittedComplaint.referenceNumber)}
-                className="px-4 py-2 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow transition shrink-0"
+                className="px-4 py-2 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white text-xs font-medium flex items-center gap-1.5 cursor-pointer shadow transition shrink-0"
               >
                 {copied ? <Check size={14} className="text-tvkYellow-300" /> : <Copy size={14} />}
                 <span>{copied ? t('நகலெடுக்கப்பட்டது!', 'Copied!') : t('எண்ணை நகலெடு', 'Copy Number')}</span>
@@ -451,7 +452,7 @@ export default function RaiseComplaintPage() {
                   setSubmittedComplaint(null);
                   setActiveTab('track');
                 }}
-                className="w-full py-2.5 rounded-xl bg-tvkRed-900 hover:bg-tvkRed-800 text-white font-bold text-xs flex items-center justify-center gap-2 border border-tvkYellow-400 cursor-pointer shadow-sm transition"
+                className="w-full py-2.5 rounded-xl bg-tvkRed-900 hover:bg-tvkRed-800 text-white font-medium text-xs flex items-center justify-center gap-2 shadow-redGlow cursor-pointer shadow-sm transition"
               >
                 <Search size={14} />
                 <span>{t('புகாரின் தற்போதைய நிலையை உடனே காண்க', 'Track Status of this Complaint Now')}</span>
@@ -459,12 +460,12 @@ export default function RaiseComplaintPage() {
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-tvkYellow-50 border border-tvkYellow-300 text-left space-y-2">
-            <div className="flex justify-between items-center border-b border-tvkYellow-200/80 pb-2">
-              <span className="text-xs font-bold text-tvkRed-900 uppercase">
+          <div className="p-5 rounded-xl bg-tvkYellow-50 shadow-subtle text-left space-y-2">
+            <div className="flex justify-between items-center  pb-2">
+              <span className="text-xs font-medium text-tvkRed-900 uppercase">
                 {t('புகார் விவரச் சுருக்கம்', 'Complaint Summary')}
               </span>
-              <span className="text-xs font-mono font-bold text-tvkRed-900">
+              <span className="text-xs font-mono font-medium text-tvkRed-900">
                 {submittedComplaint.referenceNumber}
               </span>
             </div>
@@ -478,8 +479,8 @@ export default function RaiseComplaintPage() {
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 text-left">
-            <p className="font-bold mb-1">
+          <div className="p-4 rounded-xl bg-blue-50 shadow-subtle text-xs text-blue-900 text-left">
+            <p className="font-medium mb-1">
               {t('அடுத்த கட்ட நடவடிக்கை:', 'Next Steps & Follow-Up:')}
             </p>
             <p className="text-[11px] leading-relaxed text-blue-800">
@@ -493,7 +494,7 @@ export default function RaiseComplaintPage() {
           <div className="flex gap-3">
             <button
               onClick={() => window.print()}
-              className="flex-1 py-3 rounded-xl bg-softBg hover:bg-borderGrey text-charcoal font-bold text-xs transition border border-borderGrey flex items-center justify-center gap-1.5 cursor-pointer"
+              className="flex-1 py-3 rounded-xl bg-softBg hover:bg-borderGrey text-charcoal font-medium text-xs transition shadow-subtle flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Printer size={14} />
               <span>{t('அச்சிடுக', 'Print Receipt')}</span>
@@ -515,7 +516,7 @@ export default function RaiseComplaintPage() {
                   declarationAgreed: false,
                 });
               }}
-              className="flex-1 py-3 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-bold text-xs transition cursor-pointer"
+              className="flex-1 py-3 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-medium text-xs transition cursor-pointer"
             >
               {t('புதிய புகார் பதிவு', 'File Another Complaint')}
             </button>
@@ -526,37 +527,31 @@ export default function RaiseComplaintPage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      
-      {/* Top Breadcrumb */}
+    <div className="bg-zinc-50/70 min-h-screen pb-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+      {/* Top Back Button */}
       <div className="flex items-center justify-between">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slateText hover:text-charcoal"
-        >
-          <ArrowLeft size={15} />
-          <span>{t('முகப்பு', 'Back to Home')}</span>
-        </Link>
-        <span className="text-xs font-bold text-tvkRed-700 font-mono">
+
+        <span className="text-xs font-medium text-tvkRed-700">
           TVK PUBLIC GRIEVANCE PORTAL
         </span>
       </div>
 
       {/* Hero Header */}
-      <div className="bg-gradient-to-r from-[#180303] via-tvkRed-900 to-[#1A0303] rounded-3xl p-5 sm:p-7 text-white border-b-4 border-tvkYellow-400 space-y-3 shadow-xl relative overflow-hidden">
-        <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-tvkYellow-400 text-tvkRed-950 font-black text-[10px] uppercase tracking-wider font-mono shadow-xs">
+      <div className="page-hero rounded-xl p-6 sm:p-8 text-zinc-700 space-y-3 shadow-none relative overflow-hidden">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="px-3.5 py-1 rounded-xl bg-tvkYellow-400 text-tvkRed-950 font-semibold text-xs uppercase tracking-wider">
             {t('குறைதீர்ப்பு தளம்', 'CIVIC GRIEVANCES')}
           </span>
-          <span className="text-xs text-slate-300 font-medium">
+          <span className="text-xs text-zinc-700 font-medium">
             {t('வெள்ளக்கோவில் கிழக்கு ஒன்றியம்', 'Vellakovil East Union')}
           </span>
         </div>
 
-        <h1 className={`text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
+        <h1 className={`text-2xl sm:text-3xl lg:text-4xl font-semibold text-zinc-700 tracking-tight ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
           {t('பொதுமக்கள் குறைதீர்ப்பு மையம்', 'Public Grievance Redressal')}
         </h1>
-        <p className={`text-xs sm:text-sm text-slate-200 max-w-2xl leading-relaxed ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
+        <p className={`text-xs sm:text-sm text-zinc-700 max-w-2xl leading-relaxed ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
           {t(
             'வெள்ளக்கோவில் கிழக்கு ஒன்றியம் • சாலை பழுது, குடிநீர் தட்டுப்பாடு, தெருவிளக்கு, சாக்கடை மற்றும் நீர்நிலை பிரச்சனைகளை இங்கு பதிவு செய்து துரித தீர்வு காணலாம்.',
             'Residents of Vellakovil East Union can report local civic grievances including damaged roads, water supply shortages, streetlights, drainage, and waterbody maintenance for direct community advocacy.'
@@ -564,14 +559,14 @@ export default function RaiseComplaintPage() {
         </p>
 
         {/* Tab Switcher */}
-        <div className="pt-2 flex items-center gap-2.5">
+        <div className="pt-2 flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={() => setActiveTab('raise')}
-            className={`px-5 py-2.5 rounded-xl text-xs font-bold transition shadow-xs cursor-pointer ${
+            className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer ${
               activeTab === 'raise'
-                ? 'bg-tvkYellow-400 text-slate-950 font-black'
-                : 'bg-white/10 hover:bg-white/20 text-white border border-white/20'
+                ? 'bg-tvkYellow-400 text-tvkRed-950 font-semibold shadow-yellowGlow'
+                : 'bg-white hover:bg-white/25 text-zinc-700'
             }`}
           >
             {t('புதிய புகார் பதிவு', 'File a Civic Complaint')}
@@ -579,10 +574,10 @@ export default function RaiseComplaintPage() {
           <button
             type="button"
             onClick={() => setActiveTab('track')}
-            className={`px-5 py-2.5 rounded-xl text-xs font-bold transition shadow-xs cursor-pointer ${
+            className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer ${
               activeTab === 'track'
-                ? 'bg-tvkYellow-400 text-slate-950 font-black'
-                : 'bg-white/10 hover:bg-white/20 text-white border border-white/20'
+                ? 'bg-tvkYellow-400 text-tvkRed-950 font-semibold shadow-yellowGlow'
+                : 'bg-white hover:bg-white/25 text-zinc-700'
             }`}
           >
             {t('புகார் நிலை அறிய', 'Track Complaint Status')}
@@ -590,39 +585,67 @@ export default function RaiseComplaintPage() {
         </div>
       </div>
 
-      {/* SENSITIVE ISSUES DISCLAIMER / CAUTION BOX */}
-      <div className="p-5 rounded-2xl bg-amber-50 border-2 border-amber-400 text-amber-950 space-y-2 shadow-subtle">
-        <div className="flex items-center gap-2 text-amber-800 font-extrabold text-sm">
-          <ShieldAlert size={20} className="text-amber-700 shrink-0" />
-          <span>
-            {t(
-              'முக்கிய வழிகாட்டுதல்: பொதுநலப் பிரச்சனைகளுக்கு மட்டுமே!',
-              'Strict Guideline: For Public Civic Infrastructure Only!'
-            )}
-          </span>
+      {/* Left Content + Right Form Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Left Content Column */}
+        <div className="lg:col-span-4 space-y-5">
+          <div className="p-6 rounded-xl bg-tvkYellow-50/90 text-zinc-900 space-y-3 shadow-card">
+            <div className="flex items-center gap-2.5 text-tvkRed-800 font-semibold text-sm">
+              <ShieldAlert size={20} className="text-tvkRed-700 shrink-0" />
+              <span>
+                {t(
+                  'முக்கிய வழிகாட்டுதல்: பொதுநலப் பிரச்சனைகளுக்கு மட்டுமே!',
+                  'Strict Guideline: For Public Civic Infrastructure Only!'
+                )}
+              </span>
+            </div>
+            <p className="text-xs leading-relaxed text-zinc-700 font-normal">
+              {t(
+                'இந்த தளம் சாலை, குடிநீர், தெருவிளக்கு, சாக்கடை வடிகால், குப்பை மேலாண்மை மற்றும் நீர்நிலை பாதுகாப்பு போன்ற பொதுநலக் கட்டமைப்பு பிரச்சனைகளுக்கானது மட்டுமே. தனிநபர் பிரச்சினைகள், குடும்ப அல்லது சொத்து தகராறுகள், சட்டம்-ஒழுங்கு புகார்கள் மற்றும் உணர்வுப்பூர்வமான (Sensitive) விவகாரங்களை இங்கு பதிவு செய்யக் கூடாது.',
+                'This portal is strictly dedicated to public civic issues (damaged roads, drinking water, streetlights, drainage, sanitation, lake conservation). Sensitive personal disputes, family/property disagreements, and legal matters must NOT be submitted here.'
+              )}
+            </p>
+          </div>
+
+          <div className="glass-card rounded-xl p-6 space-y-4">
+            <h3 className="text-sm font-semibold text-zinc-900 flex items-center gap-2">
+              <FileCheck size={16} className="text-tvkRed-700" />
+              <span>{t('குறைதீர்ப்பு செயல்முறை', 'How It Works')}</span>
+            </h3>
+            <ul className="space-y-3 text-xs text-zinc-600">
+              <li className="flex items-start gap-2.5">
+                <span className="w-5 h-5 rounded-xl bg-tvkRed-50 text-tvkRed-700 font-semibold flex items-center justify-center shrink-0">1</span>
+                <span>{t('ஊராட்சி, வார்டு மற்றும் பிரச்சினை வகையைத் தேர்வு செய்யவும்.', 'Select your Panchayat, Ward, and issue category.')}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="w-5 h-5 rounded-xl bg-tvkRed-50 text-tvkRed-700 font-semibold flex items-center justify-center shrink-0">2</span>
+                <span>{t('உங்கள் 10 இலக்க மொபைல் எண்ணுடன் புகாரைச் சமர்ப்பிக்கவும்.', 'Submit with your 10-digit mobile number.')}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="w-5 h-5 rounded-xl bg-tvkRed-50 text-tvkRed-700 font-semibold flex items-center justify-center shrink-0">3</span>
+                <span>{t('குறிப்பு எண் மூலம் நிலையை உடனுக்குடன் கண்காணிக்கலாம்.', 'Track resolution status live using your reference code.')}</span>
+              </li>
+            </ul>
+          </div>
         </div>
-        <p className="text-xs leading-relaxed text-amber-900 font-medium">
-          {t(
-            'இந்த தளம் சாலை, குடிநீர், தெருவிளக்கு, சாக்கடை வடிகால், குப்பை மேலாண்மை மற்றும் நீர்நிலை பாதுகாப்பு போன்ற பொதுநலக் கட்டமைப்பு பிரச்சனைகளுக்கானது மட்டுமே. தனிநபர் பிரச்சினைகள், குடும்ப அல்லது சொத்து தகராறுகள், சட்டம்-ஒழுங்கு புகார்கள் மற்றும் உணர்வுப்பூர்வமான (Sensitive) விவகாரங்களை இங்கு பதிவு செய்யக் கூடாது. அத்தகைய விவகாரங்களுக்கு உரிய காவல் துறை அல்லது அரசு அமைப்புகளை நேரடியாக அணுகவும்.',
-            'This portal is strictly dedicated to public civic issues (damaged roads, drinking water, streetlights, drainage, sanitation, lake conservation). Sensitive personal disputes, family/property disagreements, criminal matters, and sensitive legal issues must NOT be submitted here. Please contact law enforcement or statutory government departments for sensitive personal matters.'
-          )}
-        </p>
-      </div>
+
+        {/* Right Form Column */}
+        <div className="lg:col-span-8">
 
       {activeTab === 'raise' ? (
         /* COMPLAINT SUBMISSION FORM */
-        <form onSubmit={handleSubmit} className="bg-white rounded-3xl border border-borderGrey p-6 sm:p-8 space-y-6 shadow-subtle">
-          
+        <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-subtle p-6 sm:p-8 space-y-6 shadow-subtle">
+
           {/* REFERENCE NUMBER NOTICE BANNER - CLEARLY VISIBLE WHILE FILING COMPLAINT */}
-          <div className="bg-tvkYellow-100 border-2 border-tvkYellow-400 rounded-2xl p-4 sm:p-5 text-tvkRed-950 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+          <div className="bg-tvkYellow-100 shadow-redGlow rounded-xl p-4 sm:p-5 text-tvkRed-950 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-tvkRed-600 animate-pulse"></span>
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-tvkRed-900">
+                <span className="w-2.5 h-2.5 rounded-xl bg-tvkRed-600 animate-pulse"></span>
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-tvkRed-900">
                   {t('தங்களின் உத்தேச புகார் எண் (Complaint Reference Number):', 'Your Assigned Complaint Reference Code:')}
                 </span>
               </div>
-              <div className="text-xl sm:text-2xl font-black font-mono tracking-wider text-tvkRed-900">
+              <div className="text-xl sm:text-2xl font-semibold font-mono tracking-wider text-tvkRed-900">
                 {pendingRefNumber || 'TVK-CMP-2026-....'}
               </div>
               <p className="text-xs font-semibold text-tvkRed-800">
@@ -632,12 +655,12 @@ export default function RaiseComplaintPage() {
                 )}
               </p>
             </div>
-            
+
             {pendingRefNumber && (
               <button
                 type="button"
                 onClick={() => copyToClipboard(pendingRefNumber)}
-                className="px-4 py-2.5 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow transition cursor-pointer shrink-0"
+                className="px-4 py-2.5 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-medium text-xs flex items-center justify-center gap-1.5 shadow transition cursor-pointer shrink-0"
               >
                 {copied ? <Check size={14} className="text-tvkYellow-300" /> : <Copy size={14} />}
                 <span>{copied ? t('நகலெடுக்கப்பட்டது!', 'Copied!') : t('எண்ணை நகலெடு', 'Copy Number')}</span>
@@ -645,8 +668,8 @@ export default function RaiseComplaintPage() {
             )}
           </div>
 
-          <div className="border-b border-borderGrey pb-3">
-            <h2 className={`text-lg font-bold text-charcoal ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
+          <div className=" pb-3">
+            <h2 className={`text-lg font-medium text-charcoal ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
               {t('பிரச்சினை விவரப் படிவம்', 'Civic Grievance Particulars')}
             </h2>
             <p className="text-xs text-slateText">
@@ -655,77 +678,90 @@ export default function RaiseComplaintPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            
+
             {/* Complainant Name */}
             <div>
-              <label className="block text-xs font-bold text-charcoal mb-1">
+              <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                 {t('தங்களின் முழுப் பெயர் (Name)', 'Your Full Name')} *
               </label>
               <div className="relative">
-                <User size={15} className="absolute left-3 top-3 text-slateText" />
+                <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" />
                 <input
                   type="text"
                   name="name"
                   value={formData.name}
                   onChange={handleInputChange}
-                  placeholder={t('எ.கா. க. வடிவேல்', 'e.g. K. Vadivel')}
-                  className={`w-full pl-9 pr-3.5 py-2.5 rounded-xl border text-xs text-charcoal outline-none ${
-                    errors.name ? 'border-red-500' : 'border-borderGrey focus:border-tvkRed-700'
+                  placeholder="abc"
+                  className={`w-full pl-11 pr-4 py-3.5 rounded-xl bg-zinc-50 focus:bg-white text-sm text-zinc-900 placeholder:text-zinc-400 outline-none shadow-subtle transition ${
+                    errors.name ? 'bg-tvkRed-50/90 shadow-subtle' : 'focus:shadow-card'
                   }`}
                 />
               </div>
-              {errors.name && <p className="text-[11px] text-red-600 mt-1">{errors.name}</p>}
+              {errors.name && <p className="text-xs text-tvkRed-700 mt-1">{errors.name}</p>}
             </div>
 
             {/* Mobile Number */}
             <div>
-              <label className="block text-xs font-bold text-charcoal mb-1">
-                {t('மொபைல் எண் (Mobile Number)', 'Mobile Number')} *
+              <label className="block text-xs font-medium text-zinc-700 mb-1.5">
+                {t('மொபைல் எண் (10 இலக்கம்)', 'Mobile Number (10 digits)')} *
               </label>
               <div className="relative">
-                <Phone size={15} className="absolute left-3 top-3 text-slateText" />
+                <Phone size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" />
                 <input
                   type="tel"
                   name="phone"
                   maxLength={10}
                   value={formData.phone}
-                  onChange={handleInputChange}
-                  placeholder="9842100000"
-                  className={`w-full pl-9 pr-3.5 py-2.5 rounded-xl border text-xs text-charcoal outline-none ${
-                    errors.phone ? 'border-red-500' : 'border-borderGrey focus:border-tvkRed-700'
+                  onChange={(e) => {
+                    const digits = e.target.value.replace(/\D/g, '').slice(0, 10);
+                    setFormData((prev) => ({ ...prev, phone: digits }));
+                    if (digits.length === 10 && errors.phone) {
+                      setErrors((prev) => {
+                        const next = { ...prev };
+                        delete next.phone;
+                        return next;
+                      });
+                    }
+                  }}
+                  placeholder="1234567890"
+                  className={`w-full pl-11 pr-4 py-3.5 rounded-xl bg-zinc-50 focus:bg-white text-sm text-zinc-900 placeholder:text-zinc-400 outline-none shadow-subtle transition ${
+                    errors.phone ? 'bg-tvkRed-50/90 shadow-subtle' : 'focus:shadow-card'
                   }`}
                 />
               </div>
-              {errors.phone && <p className="text-[11px] text-red-600 mt-1">{errors.phone}</p>}
+              {errors.phone && <p className="text-xs text-tvkRed-700 mt-1">{errors.phone}</p>}
             </div>
 
             {/* Category of Issue */}
-            <div>
-              <label className="block text-xs font-bold text-charcoal mb-1">
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                 {t('பிரச்சினை வகை (Category)', 'Issue Category')} *
               </label>
-              <select
-                name="category"
+              <CustomSelect
                 value={formData.category}
-                onChange={handleInputChange}
-                className={`w-full px-3.5 py-2.5 rounded-xl border text-xs font-semibold bg-white outline-none shadow-sm ${
-                  errors.category ? 'border-red-500' : 'border-borderGrey focus:border-tvkRed-700'
-                } ${!formData.category ? 'text-slate-400' : 'text-charcoal'}`}
-              >
-                <option value="" disabled hidden>
-                  {t('தேர்வு செய்க (Select)', 'Select')}
-                </option>
-                {categoryOptions.map((c) => (
-                  <option key={c.value} value={c.value} className="text-charcoal">
-                    {language === 'ta' ? c.labelTa : c.labelEn}
-                  </option>
-                ))}
-              </select>
-              {errors.category && <p className="text-[11px] text-red-600 mt-1">{errors.category}</p>}
+                onChange={(val) => {
+                  setFormData((prev) => ({ ...prev, category: val as Complaint['category'] }));
+                  if (errors.category) {
+                    setErrors((prev) => {
+                      const next = { ...prev };
+                      delete next.category;
+                      return next;
+                    });
+                  }
+                }}
+                options={categoryOptions.map((c) => ({
+                  value: c.value,
+                  label: language === 'ta' ? c.labelTa : c.labelEn,
+                }))}
+                placeholder={t('பிரச்சினை வகையைத் தேர்ந்தெடுக்கவும்', 'Select Issue Category')}
+                icon={<FileText size={16} />}
+                error={!!errors.category}
+              />
+              {errors.category && <p className="text-xs text-tvkRed-700 mt-1">{errors.category}</p>}
 
               {formData.category === 'general' && (
-                <div className="mt-2.5">
-                  <label className="block text-[11px] font-bold text-tvkRed-800 mb-1">
+                <div className="mt-3">
+                  <label className="block text-xs font-medium text-tvkRed-800 mb-1.5">
                     {t('மற்ற பிரச்சினை வகையை தட்டச்சு செய்க *', 'Specify Your Issue Category *')}
                   </label>
                   <input
@@ -733,26 +769,24 @@ export default function RaiseComplaintPage() {
                     name="customCategory"
                     value={formData.customCategory}
                     onChange={handleInputChange}
-                    placeholder={t('எ.கா. சமுதாய நலக்கூடம் / தெரு நாய் தொல்லை', 'e.g. Community hall repair / Public sanitation')}
-                    className={`w-full px-3.5 py-2.5 rounded-xl border text-xs text-charcoal bg-white outline-none shadow-sm ${
-                      errors.customCategory ? 'border-red-500' : 'border-tvkRed-300 focus:border-tvkRed-700'
-                    }`}
+                    placeholder="abc"
+                    className="w-full px-4 py-3.5 rounded-xl bg-zinc-50 focus:bg-white text-sm text-zinc-900 placeholder:text-zinc-400 outline-none shadow-subtle focus:shadow-card transition"
                   />
                   {errors.customCategory && (
-                    <p className="text-[11px] text-red-600 mt-1">{errors.customCategory}</p>
+                    <p className="text-xs text-tvkRed-700 mt-1">{errors.customCategory}</p>
                   )}
                 </div>
               )}
             </div>
 
             {/* Cascading Panchayat, Ward, and Hamlet Selection */}
-            <div className="sm:col-span-2 pt-2 border-t border-borderGrey space-y-3">
+            <div className="sm:col-span-2 pt-3 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-charcoal uppercase tracking-wider flex items-center gap-1.5">
-                  <Building2 size={14} className="text-tvkRed-700" />
+                <span className="text-xs font-semibold text-zinc-800 uppercase tracking-wider flex items-center gap-1.5">
+                  <Building2 size={15} className="text-tvkRed-700" />
                   {t('ஊராட்சி & வார்டு பகுதி தேர்வு', 'Panchayat & Ward Selection')} *
                 </span>
-                <span className="text-[11px] font-bold text-tvkRed-700 bg-tvkRed-50 px-2 py-0.5 rounded-full border border-tvkRed-200">
+                <span className="text-xs font-medium text-tvkRed-700 bg-tvkRed-50 px-3 py-1 rounded-xl">
                   {t('2 ஊராட்சிகள் மட்டும்', '2 Panchayats Only')}
                 </span>
               </div>
@@ -760,64 +794,54 @@ export default function RaiseComplaintPage() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {/* Panchayat */}
                 <div>
-                  <label className="block text-[11px] font-bold text-charcoal mb-1">
-                    {t('ஊராட்சி:', 'Panchayat:')} *
+                  <label className="block text-xs font-medium text-zinc-700 mb-1.5">
+                    {t('ஊராட்சி', 'Panchayat')} *
                   </label>
-                  <select
+                  <CustomSelect
                     value={selectedPanchayatId}
-                    onChange={(e) => handlePanchayatChange(e.target.value)}
-                    className={`w-full px-3 py-2.5 rounded-xl border bg-white text-xs font-semibold outline-none shadow-sm ${
-                      errors.panchayat ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
-                    } ${!selectedPanchayatId ? 'text-slate-400' : 'text-charcoal'}`}
-                  >
-                    <option value="" disabled hidden>
-                      {t('தேர்வு செய்க (Select)', 'Select')}
-                    </option>
-                    {VELLAKOVIL_EAST_PANCHAYATS.map((p) => (
-                      <option key={p.id} value={p.id} className="text-charcoal">
-                        {language === 'ta' ? p.nameTa : p.nameEn} ({p.code})
-                      </option>
-                    ))}
-                  </select>
-                  {errors.panchayat && <p className="text-[11px] text-red-600 mt-1">{errors.panchayat}</p>}
+                    onChange={handlePanchayatChange}
+                    options={VELLAKOVIL_EAST_PANCHAYATS.map((p) => ({
+                      value: p.id,
+                      label: `${language === 'ta' ? p.nameTa : p.nameEn} (${p.code})`,
+                    }))}
+                    placeholder={t('ஊராட்சியைத் தேர்ந்தெடுக்கவும்', 'Select Panchayat')}
+                    icon={<Building2 size={15} />}
+                    error={!!errors.panchayat}
+                  />
+                  {errors.panchayat && <p className="text-xs text-tvkRed-700 mt-1">{errors.panchayat}</p>}
                 </div>
 
                 {/* Ward */}
                 <div>
-                  <label className="block text-[11px] font-bold text-charcoal mb-1">
-                    {t('வார்டு எண்:', 'Ward Number:')} *
+                  <label className="block text-xs font-medium text-zinc-700 mb-1.5">
+                    {t('வார்டு எண்', 'Ward Number')} *
                   </label>
-                  <select
-                    value={selectedWardNumber || ''}
-                    onChange={(e) => handleWardChange(Number(e.target.value))}
+                  <CustomSelect
+                    value={selectedWardNumber ? String(selectedWardNumber) : ''}
+                    onChange={(val) => handleWardChange(Number(val))}
                     disabled={!currentPanchayat}
-                    className={`w-full px-3 py-2.5 rounded-xl border bg-white text-xs font-semibold outline-none shadow-sm disabled:bg-slate-50 disabled:cursor-not-allowed ${
-                      errors.ward ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
-                    } ${!selectedWardNumber ? 'text-slate-400' : 'text-charcoal'}`}
-                  >
-                    <option value="" disabled hidden>
-                      {t('தேர்வு செய்க (Select)', 'Select')}
-                    </option>
-                    {(currentPanchayat?.wards || []).map((w) => (
-                      <option key={w.wardNumber} value={w.wardNumber} className="text-charcoal">
-                        {language === 'ta' ? `வார்டு ${w.wardNumber}` : `Ward ${w.wardNumber}`}
-                      </option>
-                    ))}
-                  </select>
-                  {errors.ward && <p className="text-[11px] text-red-600 mt-1">{errors.ward}</p>}
+                    options={(currentPanchayat?.wards || []).map((w) => ({
+                      value: String(w.wardNumber),
+                      label: language === 'ta' ? `வார்டு ${w.wardNumber}` : `Ward ${w.wardNumber}`,
+                    }))}
+                    placeholder={t('வார்டு தேர்ந்தெடுக்கவும்', 'Select Ward')}
+                    icon={<MapPin size={15} />}
+                    error={!!errors.ward}
+                  />
+                  {errors.ward && <p className="text-xs text-tvkRed-700 mt-1">{errors.ward}</p>}
                 </div>
 
                 {/* Village / Hamlet */}
                 <div>
-                  <label className="block text-[11px] font-bold text-charcoal mb-1">
-                    {t('குக்கிராமம் / பகுதி:', 'Hamlet / Village:')} *
+                  <label className="block text-xs font-medium text-zinc-700 mb-1.5">
+                    {t('குக்கிராமம் / பகுதி', 'Hamlet / Village')} *
                   </label>
-                  <select
+                  <CustomSelect
                     value={selectedVillage}
-                    onChange={(e) => {
-                      setSelectedVillage(e.target.value);
+                    onChange={(val) => {
+                      setSelectedVillage(val);
                       if (errors.village) {
-                        setErrors(prev => {
+                        setErrors((prev) => {
                           const next = { ...prev };
                           delete next.village;
                           return next;
@@ -825,30 +849,22 @@ export default function RaiseComplaintPage() {
                       }
                     }}
                     disabled={!currentWard}
-                    className={`w-full px-3 py-2.5 rounded-xl border bg-white text-xs font-semibold outline-none shadow-sm disabled:bg-slate-50 disabled:cursor-not-allowed ${
-                      errors.village ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
-                    } ${!selectedVillage ? 'text-slate-400' : 'text-charcoal'}`}
-                  >
-                    <option value="" disabled hidden>
-                      {t('தேர்வு செய்க (Select)', 'Select')}
-                    </option>
-                    {(currentWard?.villagesTa || []).map((vTa, idx) => {
-                      const displayLabel = language === 'ta' ? vTa : (currentWard?.villagesEn[idx] || vTa);
-                      return (
-                        <option key={vTa} value={displayLabel} className="text-charcoal">
-                          {displayLabel}
-                        </option>
-                      );
+                    options={(currentWard?.villagesTa || []).map((vTa, idx) => {
+                      const displayLabel = language === 'ta' ? vTa : currentWard?.villagesEn[idx] || vTa;
+                      return { value: displayLabel, label: displayLabel };
                     })}
-                  </select>
-                  {errors.village && <p className="text-[11px] text-red-600 mt-1">{errors.village}</p>}
+                    placeholder={t('கிராமம் தேர்ந்தெடுக்கவும்', 'Select Village')}
+                    icon={<MapPin size={15} />}
+                    error={!!errors.village}
+                  />
+                  {errors.village && <p className="text-xs text-tvkRed-700 mt-1">{errors.village}</p>}
                 </div>
               </div>
             </div>
 
             {/* Specific Location / Street / Landmark */}
             <div className="sm:col-span-2">
-              <label className="block text-xs font-bold text-charcoal mb-1">
+              <label className="block text-xs font-medium text-charcoal mb-1">
                 {t('குறிப்பிட்ட தெரு / பகுதி / அடையாளம் (Exact Location / Landmark)', 'Exact Location / Street / Landmark')} *
               </label>
               <div className="relative">
@@ -860,7 +876,7 @@ export default function RaiseComplaintPage() {
                   onChange={handleInputChange}
                   placeholder={t('எ.கா. கோவில் அருகில், தெற்கு தெரு, வேலம்பாளையம்', 'e.g. Near Temple, South Street, Velampalayam')}
                   className={`w-full pl-9 pr-3.5 py-2.5 rounded-xl border text-xs text-charcoal outline-none ${
-                    errors.location ? 'border-red-500' : 'border-borderGrey focus:border-tvkRed-700'
+                    errors.location ? 'bg-tvkRed-50/90' : ' focus:shadow-card'
                   }`}
                 />
               </div>
@@ -869,7 +885,7 @@ export default function RaiseComplaintPage() {
 
             {/* Clear Description */}
             <div className="sm:col-span-2">
-              <label className="block text-xs font-bold text-charcoal mb-1">
+              <label className="block text-xs font-medium text-charcoal mb-1">
                 {t('பிரச்சினையின் தெளிவான விவரம் (Clear Description of the Issue)', 'Clear Description of the Issue')} *
               </label>
               <textarea
@@ -882,7 +898,7 @@ export default function RaiseComplaintPage() {
                   'Provide clear details regarding the road condition, water leakage, non-functional streetlights, or drainage overflow. Mention how long this issue has persisted.'
                 )}
                 className={`w-full px-3.5 py-2.5 rounded-xl border text-xs text-charcoal outline-none leading-relaxed ${
-                  errors.description ? 'border-red-500' : 'border-borderGrey focus:border-tvkRed-700'
+                  errors.description ? 'bg-tvkRed-50/90' : ' focus:shadow-card'
                 }`}
               ></textarea>
               {errors.description && <p className="text-[11px] text-red-600 mt-1">{errors.description}</p>}
@@ -891,7 +907,7 @@ export default function RaiseComplaintPage() {
           </div>
 
           {/* Declaration Checkbox */}
-          <div className="p-4 rounded-xl bg-softBg border border-borderGrey space-y-1">
+          <div className="p-4 rounded-xl bg-softBg shadow-subtle space-y-1">
             <label className="flex items-start gap-2.5 cursor-pointer">
               <input
                 type="checkbox"
@@ -914,7 +930,7 @@ export default function RaiseComplaintPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-3.5 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 border border-tvkYellow-400 cursor-pointer"
+            className="w-full py-3.5 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-medium text-sm shadow-md transition flex items-center justify-center gap-2 shadow-redGlow cursor-pointer"
           >
             {isSubmitting ? (
               <RefreshCw size={16} className="animate-spin" />
@@ -929,9 +945,9 @@ export default function RaiseComplaintPage() {
         </form>
       ) : (
         /* TRACK COMPLAINT TAB */
-        <div className="bg-white rounded-3xl border border-borderGrey p-6 sm:p-8 space-y-6 shadow-subtle max-w-2xl mx-auto">
+        <div className="bg-white rounded-xl shadow-subtle p-6 sm:p-8 space-y-6 shadow-subtle max-w-2xl mx-auto">
           <div>
-            <h2 className={`text-xl font-bold text-charcoal ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
+            <h2 className={`text-xl font-medium text-charcoal ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
               {t('புகார் நிலை சரிபார்க்க (Track Complaint Status)', 'Track Your Complaint Status')}
             </h2>
             <p className="text-xs text-slateText mt-1">
@@ -944,7 +960,7 @@ export default function RaiseComplaintPage() {
 
           {/* QUICK-FILL PILL IF USER HAS A RECENT COMPLAINT */}
           {lastSavedRef && (
-            <div className="p-3 rounded-xl bg-tvkYellow-50 border border-tvkYellow-300 flex items-center justify-between gap-2 text-xs">
+            <div className="p-3 rounded-xl bg-tvkYellow-50 shadow-subtle flex items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-1.5 text-tvkRed-900 font-semibold truncate">
                 <Info size={14} className="shrink-0 text-tvkRed-700" />
                 <span className="truncate">
@@ -958,7 +974,7 @@ export default function RaiseComplaintPage() {
                   setTrackRef(lastSavedRef);
                   if (lastSavedPhone) setTrackPhone(lastSavedPhone);
                 }}
-                className="px-2.5 py-1 rounded-lg bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-bold text-[11px] shrink-0 cursor-pointer shadow-sm"
+                className="px-2.5 py-1 rounded-lg bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-medium text-[11px] shrink-0 cursor-pointer shadow-sm"
               >
                 {t('தானாக நிரப்பு', 'Auto Fill')}
               </button>
@@ -968,7 +984,7 @@ export default function RaiseComplaintPage() {
           <form onSubmit={handleTrackSubmit} className="space-y-4">
             <div>
               <div className="flex justify-between items-center mb-1">
-                <label className="text-xs font-bold text-charcoal">
+                <label className="text-xs font-medium text-charcoal">
                   {t('புகார் குறிப்பு எண் (Reference Number)', 'Complaint Reference Number')}
                 </label>
                 <span className="text-[10px] text-slateText font-medium">
@@ -980,21 +996,21 @@ export default function RaiseComplaintPage() {
                 value={trackRef}
                 onChange={(e) => setTrackRef(e.target.value)}
                 placeholder="எ.கா. TVK-CMP-2026-0001"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-borderGrey focus:border-tvkRed-700 text-xs font-mono uppercase outline-none shadow-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl shadow-subtle focus:shadow-card text-xs font-mono uppercase outline-none shadow-sm"
               />
             </div>
 
             <div className="relative flex py-1 items-center">
-              <div className="flex-grow border-t border-borderGrey"></div>
-              <span className="flex-shrink mx-4 text-slateText text-[11px] font-bold uppercase tracking-wider">
+              <div className="flex-grow "></div>
+              <span className="flex-shrink mx-4 text-slateText text-[11px] font-medium uppercase tracking-wider">
                 {t('அல்லது', 'OR')}
               </span>
-              <div className="flex-grow border-t border-borderGrey"></div>
+              <div className="flex-grow "></div>
             </div>
 
             <div>
               <div className="flex justify-between items-center mb-1">
-                <label className="text-xs font-bold text-charcoal">
+                <label className="text-xs font-medium text-charcoal">
                   {t('பதிவு செய்த மொபைல் எண் (Mobile Number)', 'Registered Mobile Number')}
                 </label>
                 <span className="text-[10px] text-slateText font-medium">
@@ -1009,13 +1025,13 @@ export default function RaiseComplaintPage() {
                   value={trackPhone}
                   onChange={(e) => setTrackPhone(e.target.value)}
                   placeholder="எ.கா. 9360375656"
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-borderGrey focus:border-tvkRed-700 text-xs outline-none shadow-sm"
+                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl shadow-subtle focus:shadow-card text-xs outline-none shadow-sm"
                 />
               </div>
             </div>
 
             {trackError && (
-              <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-red-50 shadow-subtle text-xs text-red-700 font-medium flex items-center gap-2">
                 <AlertTriangle size={15} className="shrink-0" />
                 <span>{trackError}</span>
               </div>
@@ -1023,7 +1039,7 @@ export default function RaiseComplaintPage() {
 
             <button
               type="submit"
-              className="w-full py-3 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-md"
+              className="w-full py-3 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-medium text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-md"
             >
               <Search size={15} />
               <span>{t('புகாரின் நிலையை அறிய', 'Check Complaint Status')}</span>
@@ -1032,14 +1048,14 @@ export default function RaiseComplaintPage() {
 
           {/* SINGLE TRACK RESULT CARD */}
           {trackedResult && (
-            <div className="pt-4 border-t border-borderGrey space-y-4">
-              <div className="p-5 rounded-2xl bg-tvkYellow-50 border-2 border-tvkYellow-400 space-y-3 text-xs shadow-sm">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-tvkYellow-300 gap-2">
+            <div className="pt-4  space-y-4">
+              <div className="p-5 rounded-xl bg-tvkYellow-50 shadow-redGlow space-y-3 text-xs shadow-sm">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2  gap-2">
                   <div>
-                    <span className="text-[10px] text-slateText uppercase font-bold tracking-wider">
+                    <span className="text-[10px] text-slateText uppercase font-medium tracking-wider">
                       {t('புகார் எண்:', 'Reference No:')}
                     </span>
-                    <div className="font-mono text-base font-extrabold text-tvkRed-900">
+                    <div className="font-mono text-base font-semibold text-tvkRed-900">
                       {trackedResult.referenceNumber}
                     </div>
                   </div>
@@ -1054,15 +1070,15 @@ export default function RaiseComplaintPage() {
                   <p><strong>{t('பகுதி:', 'Panchayat/Ward:')}</strong> {trackedResult.panchayat}</p>
                   <p><strong>{t('இடம்:', 'Location:')}</strong> {trackedResult.location}</p>
                   <p><strong>{t('வகை:', 'Category:')}</strong> {language === 'ta' ? trackedResult.categoryLabelTa : trackedResult.categoryLabelEn}</p>
-                  <div className="p-2.5 rounded-xl bg-white border border-tvkYellow-200 text-slate-700 mt-2">
+                  <div className="p-2.5 rounded-xl bg-white shadow-subtle text-slate-700 mt-2">
                     <strong className="block text-slate-900 mb-0.5">{t('புகாரின் விவரம்:', 'Complaint Description:')}</strong>
                     <p className="leading-relaxed text-[11px]">{trackedResult.description}</p>
                   </div>
                 </div>
 
                 {trackedResult.adminNotes && (
-                  <div className="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 space-y-1">
-                    <div className="font-bold flex items-center gap-1.5 text-[11px]">
+                  <div className="p-3 rounded-xl bg-blue-50 shadow-subtle text-blue-900 space-y-1">
+                    <div className="font-medium flex items-center gap-1.5 text-[11px]">
                       <Building2 size={13} />
                       <span>{t('ஒன்றிய செயலகத்தின் கள அறிக்கை & தீர்வு:', 'Union Secretariat Field Action Note:')}</span>
                     </div>
@@ -1081,18 +1097,18 @@ export default function RaiseComplaintPage() {
 
                   if (trackedResult.isReappeal) {
                     return (
-                      <div className="p-3.5 rounded-xl bg-purple-50 border border-purple-300 space-y-1.5 animate-fadeIn">
+                      <div className="p-3.5 rounded-xl bg-purple-50 shadow-subtle space-y-1.5 animate-fadeIn">
                         <div className="flex items-center justify-between">
-                          <span className="font-extrabold text-purple-950 flex items-center gap-1.5 text-xs">
+                          <span className="font-semibold text-purple-950 flex items-center gap-1.5 text-xs">
                             <RefreshCw size={14} className="text-purple-700 animate-spin" />
                             {t('🔄 மறுமுறையீடு பதிவு செய்யப்பட்டுள்ளது (Re-Appeal Active)', 'Re-Appeal Active & Under Review')}
                           </span>
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-200 text-purple-900 font-mono">
+                          <span className="text-[10px] font-medium px-2 py-0.5 rounded-xl bg-purple-200 text-purple-900 font-mono">
                             {trackedResult.reappealDate ? new Date(trackedResult.reappealDate).toLocaleDateString() : ''}
                           </span>
                         </div>
                         {trackedResult.reappealReason && (
-                          <div className="text-[11px] text-purple-900 bg-white p-2 rounded-lg border border-purple-200">
+                          <div className="text-[11px] text-purple-900 bg-white p-2 rounded-lg shadow-subtle">
                             <strong>{t('மறுமுறையீடு காரணம்:', 'Re-Appeal Reason:')}</strong> {trackedResult.reappealReason}
                           </div>
                         )}
@@ -1105,13 +1121,13 @@ export default function RaiseComplaintPage() {
 
                   if (isEligible) {
                     return (
-                      <div className="p-4 rounded-xl bg-amber-50 border-2 border-amber-300 space-y-2.5 animate-scaleUp">
+                      <div className="p-4 rounded-xl bg-amber-50 shadow-card space-y-2.5 animate-scaleUp">
                         <div className="flex items-center justify-between">
-                          <span className="font-bold text-amber-950 flex items-center gap-1.5 text-xs">
+                          <span className="font-medium text-amber-950 flex items-center gap-1.5 text-xs">
                             <AlertTriangle size={15} className="text-amber-700" />
                             {t('மறுமுறையீடு செய்யும் வசதி (Re-Appeal Option Available)', 'Re-Appeal Available (30+ Days Since Submission)')}
                           </span>
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-200 text-amber-900 font-mono">
+                          <span className="text-[10px] font-medium px-2 py-0.5 rounded-xl bg-amber-200 text-amber-900 font-mono">
                             {daysSince} {t('நாட்கள் ஆகியுள்ளது', 'days passed')}
                           </span>
                         </div>
@@ -1124,7 +1140,7 @@ export default function RaiseComplaintPage() {
                         <button
                           type="button"
                           onClick={() => setShowReappealModal(true)}
-                          className="px-4 py-2 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-bold text-xs flex items-center gap-1.5 shadow transition cursor-pointer"
+                          className="px-4 py-2 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-medium text-xs flex items-center gap-1.5 shadow transition cursor-pointer"
                         >
                           <RefreshCw size={13} />
                           <span>{t('மறுமுறையீடு பதிவு செய்க (File Re-Appeal)', 'File Official Re-Appeal')}</span>
@@ -1134,13 +1150,13 @@ export default function RaiseComplaintPage() {
                   }
 
                   return (
-                    <div className="p-3.5 rounded-xl bg-slate-50 border border-borderGrey space-y-1.5">
+                    <div className="p-3.5 rounded-xl bg-slate-50 shadow-subtle space-y-1.5">
                       <div className="flex items-center justify-between text-xs text-slate-700 font-semibold">
                         <span className="flex items-center gap-1.5">
                           <Clock size={13} className="text-slate-500" />
                           {t('மறுமுறையீடு விதிமுறை (Re-Appeal Policy):', 'Re-Appeal Policy:')}
                         </span>
-                        <span className="text-[10px] bg-slate-200 px-2 py-0.5 rounded-full font-mono">
+                        <span className="text-[10px] bg-slate-200 px-2 py-0.5 rounded-xl font-mono">
                           {30 - daysSince} {t('நாட்கள் மீதம்', 'days remaining')}
                         </span>
                       </div>
@@ -1153,7 +1169,7 @@ export default function RaiseComplaintPage() {
                       <button
                         type="button"
                         onClick={() => setShowReappealModal(true)}
-                        className="text-[10px] text-tvkRed-700 hover:underline font-bold inline-flex items-center gap-1 pt-0.5 cursor-pointer"
+                        className="text-[10px] text-tvkRed-700 hover:underline font-medium inline-flex items-center gap-1 pt-0.5 cursor-pointer"
                       >
                         <span>[ 🧪 {t('சோதனைக்காக உடனே மறுமுறையீடு செய்ய', 'Click to Test Re-Appeal Now')} ]</span>
                       </button>
@@ -1166,20 +1182,20 @@ export default function RaiseComplaintPage() {
 
           {/* MULTIPLE MATCHES FOR A MOBILE NUMBER */}
           {trackedList.length > 0 && (
-            <div className="pt-4 border-t border-borderGrey space-y-3">
+            <div className="pt-4  space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold text-charcoal">
+                <h3 className="text-xs font-medium text-charcoal">
                   {t('தங்களின் மொபைல் எண்ணில் உள்ள புகார்கள்', 'Complaints linked to this mobile number')} ({trackedList.length}):
                 </h3>
               </div>
               <div className="space-y-3">
                 {trackedList.map((item) => (
-                  <div 
+                  <div
                     key={item.id}
-                    className="p-4 rounded-xl border border-borderGrey hover:border-tvkRed-600 bg-white transition space-y-2 text-xs"
+                    className="p-4 rounded-xl shadow-subtle hover:shadow-cardHover bg-white transition space-y-2 text-xs"
                   >
                     <div className="flex justify-between items-center">
-                      <span className="font-mono font-bold text-tvkRed-800">{item.referenceNumber}</span>
+                      <span className="font-mono font-medium text-tvkRed-800">{item.referenceNumber}</span>
                       {renderStatusBadge(item.status)}
                     </div>
                     <div className="text-slate-700 text-[11px] space-y-0.5">
@@ -1189,7 +1205,7 @@ export default function RaiseComplaintPage() {
                     <button
                       type="button"
                       onClick={() => setTrackedResult(item)}
-                      className="text-xs font-bold text-tvkRed-700 hover:text-tvkRed-900 inline-flex items-center gap-1 pt-1 cursor-pointer"
+                      className="text-xs font-medium text-tvkRed-700 hover:text-tvkRed-900 inline-flex items-center gap-1 pt-1 cursor-pointer"
                     >
                       <Eye size={13} />
                       <span>{t('முழு விவரத்தைக் காண்க', 'View Full Details')}</span>
@@ -1202,27 +1218,29 @@ export default function RaiseComplaintPage() {
 
         </div>
       )}
+        </div>
+      </div>
 
       {/* RE-APPEAL SUBMISSION MODAL */}
       {showReappealModal && trackedResult && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn"
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-none animate-fadeIn"
           onClick={() => setShowReappealModal(false)}
         >
-          <div 
-            className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 border border-borderGrey shadow-2xl animate-scaleUp"
+          <div
+            className="bg-white rounded-xl max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-subtle shadow-2xl animate-scaleUp"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between border-b border-borderGrey pb-4">
+            <div className="flex items-start justify-between  pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-tvkRed-700 text-white flex items-center justify-center shadow-sm">
+                <div className="w-10 h-10 rounded-xl bg-tvkRed-700 text-white flex items-center justify-center shadow-sm">
                   <RefreshCw size={20} className="text-tvkYellow-300" />
                 </div>
                 <div>
-                  <h3 className={`text-lg font-bold text-charcoal ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
+                  <h3 className={`text-lg font-medium text-charcoal ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
                     {t('புகார் மறுமுறையீடு பதிவு', 'Submit Complaint Re-Appeal')}
                   </h3>
-                  <span className="text-xs font-mono font-bold text-tvkRed-700">
+                  <span className="text-xs font-mono font-medium text-tvkRed-700">
                     {trackedResult.referenceNumber}
                   </span>
                 </div>
@@ -1236,8 +1254,8 @@ export default function RaiseComplaintPage() {
               </button>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-tvkYellow-50 border border-tvkYellow-300 text-xs text-tvkRed-950 space-y-1">
-              <p className="font-bold">
+            <div className="p-3.5 rounded-xl bg-tvkYellow-50 shadow-subtle text-xs text-tvkRed-950 space-y-1">
+              <p className="font-medium">
                 {t('மறுமுறையீடு வழிகாட்டுதல் (30 நாட்களுக்குப் பிறகு):', 'Re-Appeal Guideline (After 30 Days):')}
               </p>
               <p className="text-[11px] leading-relaxed">
@@ -1250,7 +1268,7 @@ export default function RaiseComplaintPage() {
 
             <form onSubmit={handleReappealSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-charcoal mb-1">
+                <label className="block text-xs font-medium text-charcoal mb-1">
                   {t('மறுமுறையீடு செய்வதற்கான தற்போதைய நிலை / காரணம் *', 'Current Issue Status & Reason for Re-Appeal *')}
                 </label>
                 <textarea
@@ -1262,7 +1280,7 @@ export default function RaiseComplaintPage() {
                     'எ.கா. புகார் அளித்து 30 நாட்களுக்கு மேலாகியும் இன்னும் சாலை சீரமைக்கப்படவில்லை / குடிநீர் விநியோகம் சீராகவில்லை...',
                     'e.g. Even after 30 days, the road has not been repaired / water pipeline is still leaking...'
                   )}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-borderGrey focus:border-tvkRed-700 text-xs outline-none leading-relaxed"
+                  className="w-full px-3.5 py-2.5 rounded-xl shadow-subtle focus:shadow-card text-xs outline-none leading-relaxed"
                 ></textarea>
               </div>
 
@@ -1270,14 +1288,14 @@ export default function RaiseComplaintPage() {
                 <button
                   type="button"
                   onClick={() => setShowReappealModal(false)}
-                  className="flex-1 py-3 rounded-xl bg-softBg hover:bg-borderGrey text-charcoal font-bold text-xs transition cursor-pointer"
+                  className="flex-1 py-3 rounded-xl bg-softBg hover:bg-borderGrey text-charcoal font-medium text-xs transition cursor-pointer"
                 >
                   {t('ரத்து செய்க', 'Cancel')}
                 </button>
                 <button
                   type="submit"
                   disabled={reappealSubmitting || !reappealReason.trim()}
-                  className="flex-1 py-3 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-bold text-xs flex items-center justify-center gap-2 border border-tvkYellow-400 shadow-md transition cursor-pointer disabled:opacity-50"
+                  className="flex-1 py-3 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-medium text-xs flex items-center justify-center gap-2 shadow-redGlow shadow-md transition cursor-pointer disabled:opacity-50"
                 >
                   {reappealSubmitting ? (
                     <RefreshCw size={15} className="animate-spin" />
@@ -1296,15 +1314,16 @@ export default function RaiseComplaintPage() {
 
       {/* TOAST ON SUCCESSFUL RE-APPEAL */}
       {reappealToast && (
-        <div className="fixed bottom-6 right-6 z-50 bg-emerald-700 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 animate-slideIn">
+        <div className="fixed bottom-6 right-6 z-50 bg-emerald-700 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 animate-slideIn">
           <FileCheck size={20} className="text-tvkYellow-300" />
           <div className="text-xs">
-            <p className="font-bold">{t('மறுமுறையீடு வெற்றிகரமாகப் பெறப்பட்டது!', 'Re-Appeal Submitted Successfully!')}</p>
+            <p className="font-medium">{t('மறுமுறையீடு வெற்றிகரமாகப் பெறப்பட்டது!', 'Re-Appeal Submitted Successfully!')}</p>
             <p className="text-[11px] opacity-90">{t('ஒன்றிய தலைமையின் துரித ஆய்வுக்கு அனுப்பப்பட்டுள்ளது.', 'Forwarded for priority review.')}</p>
           </div>
         </div>
       )}
 
+      </div>
     </div>
   );
 }

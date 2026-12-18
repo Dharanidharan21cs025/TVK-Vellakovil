@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { ShieldCheck, Lock, FileText, Mail, Trash2 } from 'lucide-react';
@@ -11,12 +11,12 @@ export default function PrivacyPage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
       
       {/* Header */}
-      <div className="space-y-3">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-100 text-primary-700 font-bold text-xs">
+      <div className="page-hero page-hero-contained space-y-3">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-tvkRed-50 text-tvkRed-700 font-medium text-xs">
           <ShieldCheck size={14} />
           {t('தனியுரிமைக் கொள்கை & பாதுகாப்பு', 'Privacy & Data Protection')}
         </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-charcoal font-tamil">
+        <h1 className="text-3xl sm:text-4xl font-semibold text-charcoal font-tamil">
           {t('தனியுரிமை கொள்கை & தரவு பாதுகாப்பு விதிமுறைகள்', 'Privacy Policy & Terms of Data Use')}
         </h1>
         <p className="text-xs text-slateText">
@@ -25,11 +25,11 @@ export default function PrivacyPage() {
       </div>
 
       {/* Main Points as required by Specification Section 8 */}
-      <div className="bg-white rounded-3xl border border-borderGrey p-8 sm:p-10 shadow-subtle space-y-8 text-xs sm:text-sm text-slateText leading-relaxed">
+      <div className="bg-white rounded-xl shadow-subtle p-8 sm:p-10 shadow-subtle space-y-8 text-xs sm:text-sm text-slateText leading-relaxed">
         
         <section className="space-y-2">
-          <h2 className="text-base sm:text-lg font-bold text-charcoal font-tamil flex items-center gap-2">
-            <Lock size={18} className="text-primary-600" />
+          <h2 className="text-base sm:text-lg font-medium text-charcoal font-tamil flex items-center gap-2">
+            <Lock size={18} className="text-tvkRed-700" />
             1. {t('தகவல் சேகரிப்பின் நோக்கம் (Purpose of Data Collection)', 'Purpose of Data Collection')}
           </h2>
           <p>
@@ -41,8 +41,8 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base sm:text-lg font-bold text-charcoal font-tamil flex items-center gap-2">
-            <ShieldCheck size={18} className="text-primary-600" />
+          <h2 className="text-base sm:text-lg font-medium text-charcoal font-tamil flex items-center gap-2">
+            <ShieldCheck size={18} className="text-tvkRed-700" />
             2. {t('ஆவணப் பாதுகாப்பு & அணுகல் கட்டுப்பாடு (Document Security & Access Control)', 'Document Security & Access Control')}
           </h2>
           <p>
@@ -54,8 +54,8 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base sm:text-lg font-bold text-charcoal font-tamil flex items-center gap-2">
-            <FileText size={18} className="text-primary-600" />
+          <h2 className="text-base sm:text-lg font-medium text-charcoal font-tamil flex items-center gap-2">
+            <FileText size={18} className="text-tvkRed-700" />
             3. {t('தரவு பகிர்வு & மூன்றாம் தரப்பு (No Third-Party Sharing)', 'No Third-Party Sharing')}
           </h2>
           <p>
@@ -67,8 +67,8 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base sm:text-lg font-bold text-charcoal font-tamil flex items-center gap-2">
-            <Trash2 size={18} className="text-primary-600" />
+          <h2 className="text-base sm:text-lg font-medium text-charcoal font-tamil flex items-center gap-2">
+            <Trash2 size={18} className="text-tvkRed-700" />
             4. {t('தரவு நீக்கம் மற்றும் திருத்தம் கோரும் உரிமை (Data Correction & Deletion Requests)', 'Data Correction & Deletion Requests')}
           </h2>
           <p>
@@ -78,7 +78,7 @@ export default function PrivacyPage() {
             )}
           </p>
           <div className="p-4 rounded-xl bg-softBg flex items-center gap-3">
-            <Mail size={16} className="text-primary-600 shrink-0" />
+            <Mail size={16} className="text-tvkRed-700 shrink-0" />
             <span className="font-semibold text-charcoal">
               {t('தரவு நீக்க தொடர்பு:', 'Data Request Contact:')} vellakovil.east.union@gmail.com
             </span>

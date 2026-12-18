@@ -1,4 +1,6 @@
-'use client';
+﻿'use client';
+
+import { BackButton } from '@/components/ui/BackButton';
 
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
@@ -38,6 +40,7 @@ import {
 import { Application } from '@/types';
 import { compressUploadedFile } from '@/utils/compressor';
 import { MemberIdCard } from '@/components/MemberIdCard';
+import { CustomSelect } from '@/components/ui/CustomSelect';
 
 export default function RegisterMemberPage() {
   const { t, language } = useLanguage();
@@ -391,16 +394,16 @@ export default function RegisterMemberPage() {
   if (submittedApp) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-12 animate-fadeIn">
-        <div className="bg-white rounded-3xl border-2 border-tvkRed-600 shadow-2xl overflow-hidden p-6 sm:p-8 text-center space-y-6">
-          <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto border-2 border-emerald-300 animate-scaleUp">
+        <div className="bg-white rounded-xl shadow-card shadow-2xl overflow-hidden p-6 sm:p-8 text-center space-y-6">
+          <div className="w-16 h-16 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto shadow-card animate-scaleUp">
             <CheckCircle2 size={36} />
           </div>
 
           <div className="space-y-1">
-            <span className="text-xs font-bold px-3 py-1 rounded-full bg-tvkYellow-100 text-tvkRed-900 border border-tvkYellow-300">
+            <span className="text-xs font-medium px-3 py-1 rounded-xl bg-tvkYellow-100 text-tvkRed-900 shadow-subtle">
               {language === 'ta' ? submittedApp.selectedWingNameTa : submittedApp.selectedWingNameEn}
             </span>
-            <h1 className={`text-2xl font-extrabold text-charcoal ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
+            <h1 className={`text-2xl font-semibold text-charcoal ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
               {t('உறுப்பினர் சேர்க்கை வெற்றிகரமாக முடிந்தது!', 'Enrollment Successful!')}
             </h1>
             <p className="text-xs text-slateText">
@@ -408,11 +411,11 @@ export default function RegisterMemberPage() {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-tvkYellow-50 border border-tvkYellow-300 space-y-1.5 text-center">
-            <span className="text-[11px] font-bold text-tvkRed-900 uppercase tracking-wider">
+          <div className="p-5 rounded-xl bg-tvkYellow-50 shadow-subtle space-y-1.5 text-center">
+            <span className="text-[11px] font-medium text-tvkRed-900 uppercase tracking-wider">
               {t('ஒன்றிய பதிவு எண் (Union Reference)', 'Union Reference Number')}
             </span>
-            <p className="text-2xl font-mono font-extrabold text-tvkRed-800">
+            <p className="text-2xl font-mono font-semibold text-tvkRed-800">
               {submittedApp.referenceNumber}
             </p>
           </div>
@@ -424,11 +427,11 @@ export default function RegisterMemberPage() {
 
           {/* Uploaded Card Preview */}
           {submittedApp.tvkCardFileUrl && (
-            <div className="p-4 rounded-2xl bg-softBg border border-borderGrey space-y-2 text-left">
-              <span className="text-xs font-bold text-charcoal block">
+            <div className="p-4 rounded-xl bg-softBg shadow-subtle space-y-2 text-left">
+              <span className="text-xs font-medium text-charcoal block">
                 {t('பதிவேற்றப்பட்ட தவெக அட்டை (Uploaded Card):', 'Uploaded TVK Card:')}
               </span>
-              <div className="rounded-xl overflow-hidden border border-borderGrey max-h-48 flex items-center justify-center bg-white shadow-sm">
+              <div className="rounded-xl overflow-hidden shadow-subtle max-h-48 flex items-center justify-center bg-white shadow-sm">
                 <img
                   src={submittedApp.tvkCardFileUrl}
                   alt="TVK Membership Card"
@@ -438,38 +441,38 @@ export default function RegisterMemberPage() {
             </div>
           )}
 
-          <div className="text-left text-xs space-y-2 border border-borderGrey rounded-2xl p-5 bg-softBg/60">
-            <div className="flex justify-between border-b border-borderGrey pb-1.5">
+          <div className="text-left text-xs space-y-2 shadow-subtle rounded-xl p-5 bg-softBg/60">
+            <div className="flex justify-between  pb-1.5">
               <span className="text-slateText">{t('பெயர் (தமிழ் / ஆங்கிலம்):', 'Name (Tamil / English):')}</span>
-              <span className="font-bold text-charcoal text-right">
+              <span className="font-medium text-charcoal text-right">
                 {submittedApp.fullNameTa ? `${submittedApp.fullNameTa} (${submittedApp.fullName})` : submittedApp.fullName}
               </span>
             </div>
-            <div className="flex justify-between border-b border-borderGrey pb-1.5">
+            <div className="flex justify-between  pb-1.5">
               <span className="text-slateText">{t('வயது & பிறந்த தேதி:', 'Age & DOB:')}</span>
-              <span className="font-bold text-charcoal">{submittedApp.age} yrs • {submittedApp.dob}</span>
+              <span className="font-medium text-charcoal">{submittedApp.age} yrs • {submittedApp.dob}</span>
             </div>
-            <div className="flex justify-between border-b border-borderGrey pb-1.5">
+            <div className="flex justify-between  pb-1.5">
               <span className="text-slateText">{t('பாலினம்:', 'Gender:')}</span>
               <span className="font-semibold text-charcoal">
                 {submittedApp.gender === 'male' ? t('ஆண்', 'Male') : submittedApp.gender === 'female' ? t('பெண்', 'Female') : t('மூன்றாம் பாலினத்தவர்', 'Transgender')}
               </span>
             </div>
-            <div className="flex justify-between border-b border-borderGrey pb-1.5">
+            <div className="flex justify-between  pb-1.5">
               <span className="text-slateText">{t('தந்தை/கணவர்/பாதுகாவலர்:', 'Father/Husband/Guardian:')}</span>
               <span className="font-medium text-charcoal">{submittedApp.guardianName}</span>
             </div>
-            <div className="flex justify-between border-b border-borderGrey pb-1.5">
+            <div className="flex justify-between  pb-1.5">
               <span className="text-slateText">{t('தொழில் & ஊர்:', 'Occupation & Place:')}</span>
               <span className="font-medium text-charcoal">{submittedApp.occupation} • {submittedApp.place}</span>
             </div>
-            <div className="flex justify-between border-b border-borderGrey pb-1.5">
+            <div className="flex justify-between  pb-1.5">
               <span className="text-slateText">{t('அணி (28 அணிகள்):', 'Wing (28 Wings):')}</span>
-              <span className="font-bold text-tvkRed-700">
+              <span className="font-medium text-tvkRed-700">
                 {language === 'ta' ? submittedApp.selectedWingNameTa : submittedApp.selectedWingNameEn}
               </span>
             </div>
-            <div className="flex justify-between border-b border-borderGrey pb-1.5">
+            <div className="flex justify-between  pb-1.5">
               <span className="text-slateText">{t('பகுதி / குக்கிராமம்:', 'Panchayat & Hamlet:')}</span>
               <span className="font-semibold text-charcoal text-right max-w-[260px]">{submittedApp.panchayatOrWard}</span>
             </div>
@@ -482,13 +485,13 @@ export default function RegisterMemberPage() {
           <div className="flex gap-3">
             <button
               onClick={() => window.print()}
-              className="flex-1 py-3.5 rounded-xl bg-softBg hover:bg-borderGrey text-charcoal font-bold text-xs transition border border-borderGrey btn-tvk cursor-pointer"
+              className="flex-1 py-3.5 rounded-xl bg-softBg hover:bg-borderGrey text-charcoal font-medium text-xs transition shadow-subtle btn-tvk cursor-pointer"
             >
               {t('அச்சிடுக', 'Print Receipt')}
             </button>
             <Link
               href="/"
-              className="flex-1 py-3.5 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-bold text-xs transition btn-tvk text-center flex items-center justify-center border border-tvkYellow-400"
+              className="flex-1 py-3.5 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-medium text-xs transition btn-tvk text-center flex items-center justify-center shadow-redGlow"
             >
               {t('முகப்பு', 'Go to Home')}
             </Link>
@@ -499,30 +502,24 @@ export default function RegisterMemberPage() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-10 space-y-6 animate-fadeIn">
-      
+    <div className="bg-zinc-50/70 min-h-screen pb-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8 animate-fadeIn">
       {/* Navigation & Header */}
       <div className="flex items-center justify-between">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slateText hover:text-charcoal transition"
-        >
-          <ArrowLeft size={15} />
-          <span>{t('முகப்பு', 'Back to Home')}</span>
-        </Link>
-        <span className="text-xs font-bold text-tvkRed-700 font-mono">
+        <BackButton />
+        <span className="text-xs font-medium text-tvkRed-700">
           TVK VELLAKOVIL EAST • 28 WINGS
         </span>
       </div>
 
-      <div className="bg-gradient-to-r from-[#180303] via-tvkRed-900 to-[#1A0303] rounded-3xl p-5 sm:p-7 text-white border-b-4 border-tvkYellow-400 shadow-xl space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tvkYellow-400 text-tvkRed-950 font-black text-[10px] uppercase tracking-wider font-mono shadow-xs">
+      <div className="page-hero rounded-xl p-6 sm:p-8 text-zinc-700 shadow-none space-y-2">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-xl bg-tvkYellow-400 text-tvkRed-950 font-semibold text-xs uppercase tracking-wider">
           {t('அதிகாரப்பூர்வ சேர்க்கை', 'OFFICIAL MEMBERSHIP')}
         </div>
-        <h1 className={`text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
+        <h1 className={`text-2xl sm:text-3xl lg:text-4xl font-semibold text-zinc-700 tracking-tight ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
           {t('உறுப்பினர் சேர்க்கை படிவம்', 'Join as TVK Member')}
         </h1>
-        <p className="text-xs sm:text-sm text-slate-200">
+        <p className="text-xs sm:text-sm text-zinc-700">
           {t(
             'வெள்ளக்கோவில் கிழக்கு ஒன்றியம் (வேலம்பாளையம் & வேலப்பநாயக்கன் வலசு ஊராட்சிகள்) • 28 அணிகள் நேரடி சேர்க்கை',
             'Vellakovil East Union (Velampalayam & Velappanayakkanvalasu Panchayats) • 28 Specialized Wings Direct Enrollment'
@@ -530,19 +527,58 @@ export default function RegisterMemberPage() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-3xl border border-borderGrey p-6 sm:p-8 space-y-6 shadow-subtle card-tvk">
+      {/* Left Content + Right Form */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="lg:col-span-4 space-y-5">
+          <div className="glass-card rounded-xl p-6 space-y-4">
+            <h3 className="text-base font-semibold text-zinc-900 flex items-center gap-2">
+              <Sparkles size={17} className="text-tvkRed-700" />
+              <span>{t('உறுப்பினர் சேர்க்கை வழிகாட்டி', 'Enrollment Guide')}</span>
+            </h3>
+            <ul className="space-y-3 text-xs sm:text-sm text-zinc-600">
+              <li className="flex items-start gap-2.5">
+                <span className="w-5 h-5 rounded-xl bg-tvkRed-50 text-tvkRed-700 font-semibold flex items-center justify-center shrink-0 text-xs">1</span>
+                <span>{t('உங்கள் தனிப்பட்ட விவரங்களை சரியாகப் பூர்த்தி செய்யவும்.', 'Fill in your personal and ward particulars accurately.')}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="w-5 h-5 rounded-xl bg-tvkRed-50 text-tvkRed-700 font-semibold flex items-center justify-center shrink-0 text-xs">2</span>
+                <span>{t('28 அணிகளில் உங்களுக்கு விருப்பமான அணியைத் தேர்வு செய்யவும்.', 'Select your preferred wing out of the 28 specialized wings.')}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="w-5 h-5 rounded-xl bg-tvkRed-50 text-tvkRed-700 font-semibold flex items-center justify-center shrink-0 text-xs">3</span>
+                <span>{t('பாஸ்போர்ட் புகைப்படம் மற்றும் tvk.family அட்டையை பதிவேற்றவும்.', 'Upload your passport photo and official tvk.family card.')}</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="p-5 rounded-xl bg-tvkYellow-50 text-zinc-800 space-y-2 shadow-subtle text-xs">
+            <p className="font-semibold text-tvkRed-800 flex items-center gap-1.5">
+              <CreditCard size={15} className="text-tvkRed-700" />
+              <span>{t('உடனடி டிஜிட்டல் அடையாள அட்டை', 'Instant Digital ID Card')}</span>
+            </p>
+            <p className="text-zinc-600 leading-relaxed">
+              {t(
+                'பதிவு முடிந்தவுடன் QR குறியீட்டுடன் கூடிய ஒன்றிய அடையாள அட்டையை உடனடியாகப் பதிவிறக்கம் செய்யலாம்.',
+                'Download your Union Member ID card with QR verification immediately after submission.'
+              )}
+            </p>
+          </div>
+        </div>
+
+        <div className="lg:col-span-8">
+      <form onSubmit={handleSubmit} className="glass-card rounded-xl p-6 sm:p-8 space-y-6">
         
         {/* TVK Membership Confirmation Header Pill */}
-        <div className="p-3.5 rounded-2xl bg-tvkRed-50 border border-tvkRed-200 flex items-center justify-between">
+        <div className="p-3.5 rounded-xl bg-tvkRed-50 shadow-subtle flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-5 h-5 rounded-full bg-tvkRed-700 text-white flex items-center justify-center text-xs">
+            <div className="w-5 h-5 rounded-xl bg-tvkRed-700 text-white flex items-center justify-center text-xs">
               <Check size={12} />
             </div>
-            <span className={`text-xs font-bold text-tvkRed-950 ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
+            <span className={`text-xs font-medium text-tvkRed-950 ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
               {t('ஆம், தவெக உறுப்பினராக இணைய விரும்புகிறேன்', 'Yes, I want to join as TVK Member')}
             </span>
           </div>
-          <span className="text-[10px] font-bold px-2.5 py-0.5 rounded bg-tvkYellow-400 text-charcoal font-mono border border-tvkYellow-500">
+          <span className="text-[10px] font-medium px-2.5 py-0.5 rounded bg-tvkYellow-400 text-charcoal font-mono shadow-subtle">
             TVK OFFICIAL
           </span>
         </div>
@@ -563,9 +599,9 @@ export default function RegisterMemberPage() {
         */}
 
         <div className="space-y-5">
-          <div className="border-b border-borderGrey pb-2 flex items-center gap-2">
+          <div className=" pb-2 flex items-center gap-2">
             <User size={16} className="text-tvkRed-700" />
-            <h2 className={`text-sm font-bold text-charcoal uppercase tracking-wider ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
+            <h2 className={`text-sm font-medium text-charcoal uppercase tracking-wider ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
               {t('உறுப்பினர் தகவல்கள் (முறையான வரிசைப்படி)', 'Member Particulars (In Correct Sequence)')}
             </h2>
           </div>
@@ -574,48 +610,48 @@ export default function RegisterMemberPage() {
             
             {/* 1. NAME (BOTH ENGLISH & TAMIL) */}
             <div>
-              <label className="block text-xs font-bold text-charcoal mb-1">
+              <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                 {t('1A. முழுப் பெயர் - ஆங்கிலத்தில் (Name in English)', '1A. Full Name (in English)')} *
               </label>
               <div className="relative">
-                <User size={15} className="absolute left-3 top-3 text-slateText" />
+                <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" />
                 <input
                   type="text"
                   name="fullName"
                   value={formData.fullName}
                   onChange={handleInputChange}
-                  placeholder={t('e.g. Dharanidharan S', 'e.g. Dharanidharan S')}
-                  className={`w-full pl-9 pr-3.5 py-2.5 rounded-xl border text-xs text-charcoal outline-none transition ${
-                    errors.fullName ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
+                  placeholder="abc"
+                  className={`w-full pl-11 pr-4 py-3.5 rounded-xl bg-zinc-50 focus:bg-white text-sm text-zinc-900 placeholder:text-zinc-400 outline-none shadow-subtle transition ${
+                    errors.fullName ? 'bg-tvkRed-50/90 shadow-subtle' : 'focus:shadow-card'
                   }`}
                 />
               </div>
-              {errors.fullName && <p className="text-[11px] text-red-600 mt-1">{errors.fullName}</p>}
+              {errors.fullName && <p className="text-xs text-tvkRed-700 mt-1">{errors.fullName}</p>}
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-charcoal mb-1">
+              <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                 {t('1B. முழுப் பெயர் - தமிழில் (ID அட்டைக்காக)', '1B. Full Name (in Tamil - for ID Card)')} *
               </label>
               <div className="relative">
-                <User size={15} className="absolute left-3 top-3 text-tvkRed-700" />
+                <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-tvkRed-700 pointer-events-none" />
                 <input
                   type="text"
                   name="fullNameTa"
                   value={formData.fullNameTa}
                   onChange={handleInputChange}
-                  placeholder={t('எ.கா. தரணிதரன் S', 'e.g. தரணிதரன் S')}
-                  className={`w-full pl-9 pr-3.5 py-2.5 rounded-xl border text-xs text-charcoal font-tamil outline-none transition ${
-                    errors.fullNameTa ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
+                  placeholder="abc"
+                  className={`w-full pl-11 pr-4 py-3.5 rounded-xl bg-zinc-50 focus:bg-white text-sm text-zinc-900 placeholder:text-zinc-400 font-tamil outline-none shadow-subtle transition ${
+                    errors.fullNameTa ? 'bg-tvkRed-50/90 shadow-subtle' : 'focus:shadow-card'
                   }`}
                 />
               </div>
-              {errors.fullNameTa && <p className="text-[11px] text-red-600 mt-1">{errors.fullNameTa}</p>}
+              {errors.fullNameTa && <p className="text-xs text-tvkRed-700 mt-1">{errors.fullNameTa}</p>}
             </div>
 
             {/* 2. AGE */}
             <div>
-              <label className="block text-xs font-bold text-charcoal mb-1">
+              <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                 {t('2. வயது (Age)', '2. Age')} *
               </label>
               <input
@@ -625,154 +661,163 @@ export default function RegisterMemberPage() {
                 max={105}
                 value={formData.age}
                 onChange={handleInputChange}
-                placeholder="எ.கா. 28"
-                className={`w-full px-3.5 py-2.5 rounded-xl border text-xs text-charcoal outline-none transition ${
-                  errors.age ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
+                placeholder="123"
+                className={`w-full px-4 py-3.5 rounded-xl bg-zinc-50 focus:bg-white text-sm text-zinc-900 placeholder:text-zinc-400 outline-none shadow-subtle transition ${
+                  errors.age ? 'bg-tvkRed-50/90 shadow-subtle' : 'focus:shadow-card'
                 }`}
               />
-              {errors.age && <p className="text-[11px] text-red-600 mt-1">{errors.age}</p>}
+              {errors.age && <p className="text-xs text-tvkRed-700 mt-1">{errors.age}</p>}
             </div>
 
             {/* 3. DOB */}
             <div>
-              <label className="block text-xs font-bold text-charcoal mb-1">
+              <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                 {t('3. பிறந்த தேதி (Date of Birth)', '3. Date of Birth')} *
               </label>
               <div className="relative">
+                <Calendar size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" />
                 <input
                   type="date"
                   name="dob"
                   value={formData.dob}
                   onChange={handleInputChange}
-                  className={`w-full px-3.5 py-2.5 rounded-xl border text-xs text-charcoal outline-none transition ${
-                    errors.dob ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
+                  className={`w-full pl-11 pr-4 py-3.5 rounded-xl bg-zinc-50 focus:bg-white text-sm text-zinc-900 outline-none shadow-subtle transition ${
+                    errors.dob ? 'bg-tvkRed-50/90 shadow-subtle' : 'focus:shadow-card'
                   }`}
                 />
               </div>
-              {errors.dob && <p className="text-[11px] text-red-600 mt-1">{errors.dob}</p>}
+              {errors.dob && <p className="text-xs text-tvkRed-700 mt-1">{errors.dob}</p>}
             </div>
 
-            {/* 4. GENDER (DROPDOWN: MALE, FEMALE, TRANSGENDER) */}
+            {/* 4. GENDER */}
             <div>
-              <label className="block text-xs font-bold text-charcoal mb-1">
-                {t('4. பாலினம் (Gender)', '4. Gender (Dropdown)')} *
+              <label className="block text-xs font-medium text-zinc-700 mb-1.5">
+                {t('4. பாலினம் (Gender)', '4. Gender')} *
               </label>
-              <select
-                name="gender"
+              <CustomSelect
                 value={formData.gender}
-                onChange={handleInputChange}
-                className={`w-full px-3.5 py-2.5 rounded-xl border text-xs font-semibold bg-white outline-none shadow-sm ${
-                  errors.gender ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
-                } ${!formData.gender ? 'text-slate-400' : 'text-charcoal'}`}
-              >
-                <option value="" disabled hidden>
-                  {t('தேர்வு செய்க (Select)', 'Select')}
-                </option>
-                <option value="male" className="text-charcoal">{t('ஆண் (Male)', 'Male')}</option>
-                <option value="female" className="text-charcoal">{t('பெண் (Female)', 'Female')}</option>
-                <option value="transgender" className="text-charcoal">{t('மூன்றாம் பாலினத்தவர் (Transgender)', 'Transgender')}</option>
-              </select>
-              {errors.gender && <p className="text-[11px] text-red-600 mt-1">{errors.gender}</p>}
+                onChange={(val) => {
+                  setFormData((prev) => ({ ...prev, gender: val as 'male' | 'female' | 'transgender' }));
+                  if (errors.gender) {
+                    setErrors((prev) => {
+                      const next = { ...prev };
+                      delete next.gender;
+                      return next;
+                    });
+                  }
+                }}
+                options={[
+                  { value: 'male', label: t('ஆண் (Male)', 'Male') },
+                  { value: 'female', label: t('பெண் (Female)', 'Female') },
+                  { value: 'transgender', label: t('மூன்றாம் பாலினத்தவர் (Transgender)', 'Transgender') },
+                ]}
+                placeholder={t('பாலினத்தைத் தேர்ந்தெடுக்கவும்', 'Select Gender')}
+                icon={<Users size={16} />}
+                error={!!errors.gender}
+              />
+              {errors.gender && <p className="text-xs text-tvkRed-700 mt-1">{errors.gender}</p>}
             </div>
 
-            {/* BLOOD GROUP (For ID Card) */}
+            {/* BLOOD GROUP */}
             <div>
-              <label className="block text-xs font-bold text-charcoal mb-1">
+              <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                 {t('இரத்த வகை (Blood Group)', 'Blood Group')} *
               </label>
-              <select
-                name="bloodGroup"
+              <CustomSelect
                 value={formData.bloodGroup}
-                onChange={handleInputChange}
-                className={`w-full px-3.5 py-2.5 rounded-xl border text-xs font-semibold bg-white outline-none shadow-sm ${
-                  errors.bloodGroup ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
-                } ${!formData.bloodGroup ? 'text-slate-400' : 'text-charcoal'}`}
-              >
-                <option value="" disabled hidden>
-                  {t('தேர்வு செய்க (Select)', 'Select')}
-                </option>
-                {['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'].map((bg) => (
-                  <option key={bg} value={bg} className="text-charcoal">
-                    {bg}
-                  </option>
-                ))}
-              </select>
-              {errors.bloodGroup && <p className="text-[11px] text-red-600 mt-1">{errors.bloodGroup}</p>}
+                onChange={(val) => {
+                  setFormData((prev) => ({ ...prev, bloodGroup: val }));
+                  if (errors.bloodGroup) {
+                    setErrors((prev) => {
+                      const next = { ...prev };
+                      delete next.bloodGroup;
+                      return next;
+                    });
+                  }
+                }}
+                options={['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'].map((bg) => ({
+                  value: bg,
+                  label: bg,
+                }))}
+                placeholder={t('இரத்த வகையைத் தேர்ந்தெடுக்கவும்', 'Select Blood Group')}
+                error={!!errors.bloodGroup}
+              />
+              {errors.bloodGroup && <p className="text-xs text-tvkRed-700 mt-1">{errors.bloodGroup}</p>}
             </div>
 
             {/* 5. PLACE */}
             <div>
-              <label className="block text-xs font-bold text-charcoal mb-1">
+              <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                 {t('5. ஊர் / குடியிருப்புப் பகுதி (Place)', '5. Place / Area')} *
               </label>
               <div className="relative">
-                <MapPin size={15} className="absolute left-3 top-3 text-slateText" />
+                <MapPin size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" />
                 <input
                   type="text"
                   name="place"
                   value={formData.place}
                   onChange={handleInputChange}
-                  placeholder={t('எ.கா. வேலம்பாளையம், மூலனூர் சாலை', 'e.g. Velampalayam, Mulanur Road')}
-                  className={`w-full pl-9 pr-3.5 py-2.5 rounded-xl border text-xs text-charcoal outline-none transition ${
-                    errors.place ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
+                  placeholder="abc"
+                  className={`w-full pl-11 pr-4 py-3.5 rounded-xl bg-zinc-50 focus:bg-white text-sm text-zinc-900 placeholder:text-zinc-400 outline-none shadow-subtle transition ${
+                    errors.place ? 'bg-tvkRed-50/90 shadow-subtle' : 'focus:shadow-card'
                   }`}
                 />
               </div>
-              {errors.place && <p className="text-[11px] text-red-600 mt-1">{errors.place}</p>}
+              {errors.place && <p className="text-xs text-tvkRed-700 mt-1">{errors.place}</p>}
             </div>
 
             {/* 6. OCCUPATION */}
             <div>
-              <label className="block text-xs font-bold text-charcoal mb-1">
+              <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                 {t('6. தொழில் / பணி (Occupation)', '6. Occupation')} *
               </label>
               <div className="relative">
-                <Briefcase size={15} className="absolute left-3 top-3 text-slateText" />
+                <Briefcase size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" />
                 <input
                   type="text"
                   name="occupation"
                   value={formData.occupation}
                   onChange={handleInputChange}
-                  placeholder={t('எ.கா. விவசாயம் / விசைத்தறி நெசவு / வணிகம்', 'e.g. Agriculture / Weaving / Business')}
-                  className={`w-full pl-9 pr-3.5 py-2.5 rounded-xl border text-xs text-charcoal outline-none transition ${
-                    errors.occupation ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
+                  placeholder="abc"
+                  className={`w-full pl-11 pr-4 py-3.5 rounded-xl bg-zinc-50 focus:bg-white text-sm text-zinc-900 placeholder:text-zinc-400 outline-none shadow-subtle transition ${
+                    errors.occupation ? 'bg-tvkRed-50/90 shadow-subtle' : 'focus:shadow-card'
                   }`}
                 />
               </div>
-              {errors.occupation && <p className="text-[11px] text-red-600 mt-1">{errors.occupation}</p>}
+              {errors.occupation && <p className="text-xs text-tvkRed-700 mt-1">{errors.occupation}</p>}
             </div>
 
             {/* 7. FATHER'S / HUSBAND / GUARDIAN NAME */}
-            <div>
-              <label className="block text-xs font-bold text-charcoal mb-1">
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                 {t('7. தந்தை / கணவர் / பாதுகாவலர் பெயர்', "7. Father's / Husband / Guardian Name")} *
               </label>
               <div className="relative">
-                <Users size={15} className="absolute left-3 top-3 text-slateText" />
+                <Users size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" />
                 <input
                   type="text"
                   name="guardianName"
                   value={formData.guardianName}
                   onChange={handleInputChange}
-                  placeholder={t('எ.கா. செ. முருகேசன்', 'e.g. S. Murugesan')}
-                  className={`w-full pl-9 pr-3.5 py-2.5 rounded-xl border text-xs text-charcoal outline-none transition ${
-                    errors.guardianName ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
+                  placeholder="abc"
+                  className={`w-full pl-11 pr-4 py-3.5 rounded-xl bg-zinc-50 focus:bg-white text-sm text-zinc-900 placeholder:text-zinc-400 outline-none shadow-subtle transition ${
+                    errors.guardianName ? 'bg-tvkRed-50/90 shadow-subtle' : 'focus:shadow-card'
                   }`}
                 />
               </div>
-              {errors.guardianName && <p className="text-[11px] text-red-600 mt-1">{errors.guardianName}</p>}
+              {errors.guardianName && <p className="text-xs text-tvkRed-700 mt-1">{errors.guardianName}</p>}
             </div>
 
           </div>
 
           {/* 8. PANCHAYAT, 9. WARD, 10. VILLAGE (CASCADE) */}
-          <div className="pt-3 border-t border-borderGrey space-y-3">
+          <div className="pt-3 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-charcoal uppercase tracking-wider flex items-center gap-1.5">
-                <Building2 size={14} className="text-tvkRed-700" />
+              <span className="text-xs font-semibold text-zinc-800 uppercase tracking-wider flex items-center gap-1.5">
+                <Building2 size={15} className="text-tvkRed-700" />
                 {t('8, 9, 10. ஊராட்சி, வார்டு & குக்கிராமம் தேர்வு', '8, 9, 10. Panchayat, Ward & Village Selection')} *
               </span>
-              <span className="text-[11px] font-bold text-tvkRed-700 bg-tvkRed-50 px-2 py-0.5 rounded-full border border-tvkRed-200">
+              <span className="text-xs font-medium text-tvkRed-700 bg-tvkRed-50 px-3 py-1 rounded-xl">
                 {t('2 ஊராட்சிகள் மட்டும்', '2 Panchayats Only')}
               </span>
             </div>
@@ -780,64 +825,54 @@ export default function RegisterMemberPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {/* 8. Panchayat Dropdown */}
               <div>
-                <label className="block text-[11px] font-bold text-charcoal mb-1">
-                  {t('8. ஊராட்சி (Panchayat):', '8. Panchayat:')} *
+                <label className="block text-xs font-medium text-zinc-700 mb-1.5">
+                  {t('8. ஊராட்சி (Panchayat)', '8. Panchayat')} *
                 </label>
-                <select
+                <CustomSelect
                   value={selectedPanchayatId}
-                  onChange={(e) => handlePanchayatChange(e.target.value)}
-                  className={`w-full px-3 py-2.5 rounded-xl border bg-white text-xs font-semibold outline-none shadow-sm ${
-                    errors.panchayat ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
-                  } ${!selectedPanchayatId ? 'text-slate-400' : 'text-charcoal'}`}
-                >
-                  <option value="" disabled hidden>
-                    {t('தேர்வு செய்க (Select)', 'Select')}
-                  </option>
-                  {VELLAKOVIL_EAST_PANCHAYATS.map((p) => (
-                    <option key={p.id} value={p.id} className="text-charcoal">
-                      {language === 'ta' ? p.nameTa : p.nameEn} ({p.code})
-                    </option>
-                  ))}
-                </select>
-                {errors.panchayat && <p className="text-[11px] text-red-600 mt-1">{errors.panchayat}</p>}
+                  onChange={handlePanchayatChange}
+                  options={VELLAKOVIL_EAST_PANCHAYATS.map((p) => ({
+                    value: p.id,
+                    label: `${language === 'ta' ? p.nameTa : p.nameEn} (${p.code})`,
+                  }))}
+                  placeholder={t('ஊராட்சியைத் தேர்ந்தெடுக்கவும்', 'Select Panchayat')}
+                  icon={<Building2 size={15} />}
+                  error={!!errors.panchayat}
+                />
+                {errors.panchayat && <p className="text-xs text-tvkRed-700 mt-1">{errors.panchayat}</p>}
               </div>
 
-              {/* 9. Ward Dropdown (1 to 12) */}
+              {/* 9. Ward Dropdown */}
               <div>
-                <label className="block text-[11px] font-bold text-charcoal mb-1">
-                  {t('9. வார்டு எண் (Ward):', '9. Ward Number:')} *
+                <label className="block text-xs font-medium text-zinc-700 mb-1.5">
+                  {t('9. வார்டு எண் (Ward)', '9. Ward Number')} *
                 </label>
-                <select
-                  value={selectedWardNumber || ''}
-                  onChange={(e) => handleWardChange(Number(e.target.value))}
+                <CustomSelect
+                  value={selectedWardNumber ? String(selectedWardNumber) : ''}
+                  onChange={(val) => handleWardChange(Number(val))}
                   disabled={!currentPanchayat}
-                  className={`w-full px-3 py-2.5 rounded-xl border bg-white text-xs font-semibold outline-none shadow-sm disabled:bg-slate-50 disabled:cursor-not-allowed ${
-                    errors.ward ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
-                  } ${!selectedWardNumber ? 'text-slate-400' : 'text-charcoal'}`}
-                >
-                  <option value="" disabled hidden>
-                    {t('தேர்வு செய்க (Select)', 'Select')}
-                  </option>
-                  {(currentPanchayat?.wards || []).map((w) => (
-                    <option key={w.wardNumber} value={w.wardNumber} className="text-charcoal">
-                      {language === 'ta' ? `வார்டு ${w.wardNumber}` : `Ward ${w.wardNumber}`}
-                    </option>
-                  ))}
-                </select>
-                {errors.ward && <p className="text-[11px] text-red-600 mt-1">{errors.ward}</p>}
+                  options={(currentPanchayat?.wards || []).map((w) => ({
+                    value: String(w.wardNumber),
+                    label: language === 'ta' ? `வார்டு ${w.wardNumber}` : `Ward ${w.wardNumber}`,
+                  }))}
+                  placeholder={t('வார்டு தேர்ந்தெடுக்கவும்', 'Select Ward')}
+                  icon={<MapPin size={15} />}
+                  error={!!errors.ward}
+                />
+                {errors.ward && <p className="text-xs text-tvkRed-700 mt-1">{errors.ward}</p>}
               </div>
 
               {/* 10. Village / Hamlet */}
               <div>
-                <label className="block text-[11px] font-bold text-charcoal mb-1">
-                  {t('10. குக்கிராமம் (Village / Hamlet):', '10. Village / Hamlet:')} *
+                <label className="block text-xs font-medium text-zinc-700 mb-1.5">
+                  {t('10. குக்கிராமம் (Village)', '10. Village / Hamlet')} *
                 </label>
-                <select
+                <CustomSelect
                   value={selectedVillage}
-                  onChange={(e) => {
-                    setSelectedVillage(e.target.value);
+                  onChange={(val) => {
+                    setSelectedVillage(val);
                     if (errors.village) {
-                      setErrors(prev => {
+                      setErrors((prev) => {
                         const next = { ...prev };
                         delete next.village;
                         return next;
@@ -845,63 +880,51 @@ export default function RegisterMemberPage() {
                     }
                   }}
                   disabled={!currentWard}
-                  className={`w-full px-3 py-2.5 rounded-xl border bg-white text-xs font-semibold outline-none shadow-sm disabled:bg-slate-50 disabled:cursor-not-allowed ${
-                    errors.village ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
-                  } ${!selectedVillage ? 'text-slate-400' : 'text-charcoal'}`}
-                >
-                  <option value="" disabled hidden>
-                    {t('தேர்வு செய்க (Select)', 'Select')}
-                  </option>
-                  {(currentWard?.villagesTa || []).map((vTa, idx) => {
-                    const displayLabel = language === 'ta' ? vTa : (currentWard?.villagesEn[idx] || vTa);
-                    return (
-                      <option key={vTa} value={displayLabel} className="text-charcoal">
-                        {displayLabel}
-                      </option>
-                    );
+                  options={(currentWard?.villagesTa || []).map((vTa, idx) => {
+                    const displayLabel = language === 'ta' ? vTa : currentWard?.villagesEn[idx] || vTa;
+                    return { value: displayLabel, label: displayLabel };
                   })}
-                </select>
-                {errors.village && <p className="text-[11px] text-red-600 mt-1">{errors.village}</p>}
+                  placeholder={t('கிராமம் தேர்ந்தெடுக்கவும்', 'Select Village')}
+                  icon={<MapPin size={15} />}
+                  error={!!errors.village}
+                />
+                {errors.village && <p className="text-xs text-tvkRed-700 mt-1">{errors.village}</p>}
               </div>
             </div>
           </div>
 
           {/* 11. SELECT YOUR WING (28 Wings) */}
-          <div className="pt-3 border-t border-borderGrey space-y-2.5">
-            <label className="block text-xs font-bold text-charcoal">
-              {t('11. அணியைத் தேர்வு செய்க (Select Your Wing - 28 Wings):', '11. Select Your Wing (28 Wings):')} *
+          <div className="pt-3 space-y-2.5">
+            <label className="block text-xs font-medium text-zinc-700">
+              {t('11. அணியைத் தேர்வு செய்க (28 Wings)', '11. Select Your Wing (28 Wings)')} *
             </label>
 
-            <select
+            <CustomSelect
               value={selectedWingId}
-              onChange={(e) => {
-                setSelectedWingId(e.target.value);
+              onChange={(val) => {
+                setSelectedWingId(val);
                 if (errors.wing) {
-                  setErrors(prev => {
+                  setErrors((prev) => {
                     const next = { ...prev };
                     delete next.wing;
                     return next;
                   });
                 }
               }}
-              className={`w-full px-4 py-3 rounded-xl border text-sm font-semibold bg-white outline-none shadow-sm transition ${
-                errors.wing ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
-              } ${!selectedWingId ? 'text-slate-400' : 'text-charcoal'}`}
-            >
-              <option value="" disabled hidden>
-                {t('தேர்வு செய்க (Select)', 'Select')}
-              </option>
-              {TVK_WINGS_LIST.map((w) => (
-                <option key={w.id} value={w.id} className="text-charcoal">
-                  #{w.number} {language === 'ta' ? w.nameTa : w.nameEn}
-                </option>
-              ))}
-            </select>
-            {errors.wing && <p className="text-[11px] text-red-600 mt-1">{errors.wing}</p>}
+              searchable
+              searchPlaceholder={t('அணியைத் தேடு...', 'Search wing...')}
+              options={TVK_WINGS_LIST.map((w) => ({
+                value: w.id,
+                label: `#${w.number} ${language === 'ta' ? w.nameTa : w.nameEn}`,
+              }))}
+              placeholder={t('அணியைத் தேர்ந்தெடுக்கவும்', 'Select Wing')}
+              error={!!errors.wing}
+            />
+            {errors.wing && <p className="text-xs text-tvkRed-700 mt-1">{errors.wing}</p>}
 
             {currentSelectedWing && (
-              <div className="p-3.5 rounded-xl bg-softBg border border-borderGrey text-xs">
-                <span className="font-bold text-tvkRed-700 mr-1.5">
+              <div className="p-3.5 rounded-xl bg-softBg shadow-subtle text-xs">
+                <span className="font-medium text-tvkRed-700 mr-1.5">
                   #{currentSelectedWing.number} {language === 'ta' ? currentSelectedWing.nameTa : currentSelectedWing.nameEn}:
                 </span>
                 <span className="text-slate-600">
@@ -912,58 +935,71 @@ export default function RegisterMemberPage() {
           </div>
 
           {/* ADDITIONAL CONTACT & ADDRESS DETAILS */}
-          <div className="pt-3 border-t border-borderGrey grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-charcoal mb-1">
-                {t('மொபைல் எண் (WhatsApp Mobile Number)', 'Mobile Number (WhatsApp)')} *
+              <label className="block text-xs font-medium text-zinc-700 mb-1.5">
+                {t('மொபைல் எண் (10 இலக்கம்)', 'Mobile Number (10 digits)')} *
               </label>
               <div className="relative">
-                <Phone size={15} className="absolute left-3 top-3 text-slateText" />
+                <Phone size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" />
                 <input
                   type="tel"
                   name="mobile"
                   maxLength={10}
                   value={formData.mobile}
-                  onChange={handleInputChange}
-                  placeholder="9842100000"
-                  className={`w-full pl-9 pr-3.5 py-2.5 rounded-xl border text-xs text-charcoal outline-none transition ${
-                    errors.mobile ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
+                  onChange={(e) => {
+                    const digits = e.target.value.replace(/\D/g, '').slice(0, 10);
+                    setFormData((prev) => ({ ...prev, mobile: digits }));
+                    if (digits.length === 10 && errors.mobile) {
+                      setErrors((prev) => {
+                        const next = { ...prev };
+                        delete next.mobile;
+                        return next;
+                      });
+                    }
+                  }}
+                  placeholder="1234567890"
+                  className={`w-full pl-11 pr-4 py-3.5 rounded-xl bg-zinc-50 focus:bg-white text-sm text-zinc-900 placeholder:text-zinc-400 outline-none shadow-subtle transition ${
+                    errors.mobile ? 'bg-tvkRed-50/90 shadow-subtle' : 'focus:shadow-card'
                   }`}
                 />
               </div>
-              {errors.mobile && <p className="text-[11px] text-red-600 mt-1">{errors.mobile}</p>}
+              {errors.mobile && <p className="text-xs text-tvkRed-700 mt-1">{errors.mobile}</p>}
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-charcoal mb-1">
+              <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                 {t('தெரு / கதவு எண் முகவரி', 'Street / Door No Address')} *
               </label>
-              <input
-                type="text"
-                name="address"
-                value={formData.address}
-                onChange={handleInputChange}
-                placeholder={t('கதவு எண், தெரு பெயர், பகுதி அடையாளம்...', 'Door no, street name, landmark in Vellakovil East...')}
-                className={`w-full px-3.5 py-2.5 rounded-xl border text-xs text-charcoal outline-none transition ${
-                  errors.address ? 'border-status-error' : 'border-borderGrey focus:border-tvkRed-700'
-                }`}
-              />
-              {errors.address && <p className="text-[11px] text-red-600 mt-1">{errors.address}</p>}
+              <div className="relative">
+                <MapPin size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" />
+                <input
+                  type="text"
+                  name="address"
+                  value={formData.address}
+                  onChange={handleInputChange}
+                  placeholder="abc"
+                  className={`w-full pl-11 pr-4 py-3.5 rounded-xl bg-zinc-50 focus:bg-white text-sm text-zinc-900 placeholder:text-zinc-400 outline-none shadow-subtle transition ${
+                    errors.address ? 'bg-tvkRed-50/90 shadow-subtle' : 'focus:shadow-card'
+                  }`}
+                />
+              </div>
+              {errors.address && <p className="text-xs text-tvkRed-700 mt-1">{errors.address}</p>}
             </div>
           </div>
 
         </div>
 
         {/* MANDATORY PASSPORT-SIZE PHOTO UPLOAD (FOR UNION ID CARD) */}
-        <div className="space-y-4 pt-4 border-t border-borderGrey bg-softBg/70 p-5 sm:p-6 rounded-3xl border border-borderGrey">
+        <div className="space-y-4 pt-4  bg-softBg/70 p-5 sm:p-6 rounded-xl shadow-subtle">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2">
               <User size={18} className="text-tvkRed-700" />
-              <label className="text-xs sm:text-sm font-extrabold text-charcoal uppercase tracking-wide">
+              <label className="text-xs sm:text-sm font-semibold text-charcoal uppercase tracking-wide">
                 {t('பாஸ்போர்ட் அளவு புகைப்படம் (அடையாள அட்டைக்கு கட்டாயம்) *', 'Passport Size Photo (Mandatory for ID Card) *')}
               </label>
             </div>
-            <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-tvkRed-50 text-tvkRed-700 border border-tvkRed-200">
+            <span className="text-[10px] font-medium px-2.5 py-0.5 rounded-xl bg-tvkRed-50 text-tvkRed-700 shadow-subtle">
               {t('ID அட்டை புகைப்படம்', 'ID Card Photo')}
             </span>
           </div>
@@ -986,24 +1022,24 @@ export default function RegisterMemberPage() {
           {!photoFileUrl ? (
             <div
               onClick={() => photoInputRef.current?.click()}
-              className={`border-2 border-dashed rounded-2xl p-5 text-center cursor-pointer transition-all bg-white hover:bg-tvkYellow-50/40 ${
-                errors.photoFile ? 'border-red-500 bg-red-50/30' : 'border-borderGrey hover:border-tvkRed-600'
+              className={`shadow-card rounded-xl p-5 text-center cursor-pointer transition-[color,background-color,opacity,transform] bg-white hover:bg-tvkYellow-50/40 ${
+                errors.photoFile ? 'bg-tvkRed-50/90 bg-red-50/30' : ' hover:shadow-cardHover'
               }`}
             >
               {isCompressingPhoto ? (
                 <div className="flex flex-col items-center gap-2 py-3">
                   <RefreshCw size={24} className="animate-spin text-tvkRed-700" />
-                  <span className="text-xs font-bold text-charcoal">
+                  <span className="text-xs font-medium text-charcoal">
                     {t('புகைப்படம் தயாராகிறது...', 'Optimizing photo...')}
                   </span>
                 </div>
               ) : (
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                  <div className="w-16 h-20 rounded-xl bg-tvkRed-50 border-2 border-dashed border-tvkRed-300 flex items-center justify-center text-tvkRed-700 shrink-0">
+                  <div className="w-16 h-20 rounded-xl bg-tvkRed-50 shadow-subtle flex items-center justify-center text-tvkRed-700 shrink-0">
                     <User size={28} />
                   </div>
                   <div className="text-center sm:text-left space-y-1.5">
-                    <p className="text-xs sm:text-sm font-extrabold text-charcoal">
+                    <p className="text-xs sm:text-sm font-semibold text-charcoal">
                       {t('பாஸ்போர்ட் அளவு புகைப்படத்தைப் பதிவேற்ற கிளிக் செய்க', 'Click to Upload Passport Size Photo')}
                     </p>
                     <p className="text-[11px] text-slateText">
@@ -1011,7 +1047,7 @@ export default function RegisterMemberPage() {
                     </p>
                     <button
                       type="button"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-tvkRed-700 text-white font-bold text-xs shadow-sm hover:bg-tvkRed-800 transition"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-tvkRed-700 text-white font-medium text-xs shadow-sm hover:bg-tvkRed-800 transition"
                     >
                       <UploadCloud size={14} />
                       <span>{t('புகைப்படத்தைத் தேர்வு செய்க', 'Choose Photo')}</span>
@@ -1021,15 +1057,15 @@ export default function RegisterMemberPage() {
               )}
             </div>
           ) : (
-            <div className="bg-white rounded-2xl border-2 border-emerald-500 p-4 flex items-center justify-between gap-3 animate-scaleUp">
+            <div className="bg-white rounded-xl shadow-card p-4 flex items-center justify-between gap-3 animate-scaleUp">
               <div className="flex items-center gap-3 min-w-0">
                 <img
                   src={photoFileUrl}
                   alt="Passport Photo Preview"
-                  className="w-16 h-16 rounded-xl object-cover border-2 border-tvkYellow-400 shrink-0 shadow-sm"
+                  className="w-16 h-16 rounded-xl object-cover shadow-redGlow shrink-0 shadow-sm"
                 />
                 <div className="text-xs min-w-0">
-                  <p className="font-bold text-emerald-700 flex items-center gap-1">
+                  <p className="font-medium text-emerald-700 flex items-center gap-1">
                     <FileCheck size={14} />
                     <span>{t('புகைப்படம் பதிவேற்றப்பட்டது', 'Passport Photo Ready')}</span>
                   </p>
@@ -1049,17 +1085,17 @@ export default function RegisterMemberPage() {
           )}
 
           {errors.photoFile && (
-            <p className="text-[11px] text-red-600 font-bold">{errors.photoFile}</p>
+            <p className="text-[11px] text-red-600 font-medium">{errors.photoFile}</p>
           )}
         </div>
 
         {/* MANDATORY TVK MEMBERSHIP CARD UPLOAD */}
-        <div className="space-y-4 pt-4 border-t border-borderGrey bg-tvkYellow-50/50 p-5 sm:p-6 rounded-3xl border border-tvkYellow-300">
+        <div className="space-y-4 pt-4  bg-tvkYellow-50/50 p-5 sm:p-6 rounded-xl shadow-subtle">
           
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2">
               <CreditCard size={18} className="text-tvkRed-700" />
-              <label className="text-xs sm:text-sm font-extrabold text-tvkRed-950 uppercase tracking-wide">
+              <label className="text-xs sm:text-sm font-semibold text-tvkRed-950 uppercase tracking-wide">
                 {t('தவெக உறுப்பினர் அட்டை பதிவேற்றம் (கட்டாயம்) *', 'TVK Membership Card Upload (Mandatory) *')}
               </label>
             </div>
@@ -1068,7 +1104,7 @@ export default function RegisterMemberPage() {
             <button
               type="button"
               onClick={() => setShowHelpModal(true)}
-              className="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-white hover:bg-tvkYellow-100 text-tvkRed-900 font-bold text-xs border border-tvkYellow-400 shadow-sm transition btn-tvk cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-white hover:bg-tvkYellow-100 text-tvkRed-900 font-medium text-xs shadow-redGlow shadow-sm transition btn-tvk cursor-pointer"
             >
               <HelpCircle size={14} className="text-tvkRed-700" />
               <span>{t('வழிகாட்டி / உதவி (Help Guide)', 'Help Guide')}</span>
@@ -1095,28 +1131,28 @@ export default function RegisterMemberPage() {
           {!cardFileUrl ? (
             <div
               onClick={() => fileInputRef.current?.click()}
-              className={`border-2 border-dashed rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition-all bg-white hover:bg-tvkYellow-50/60 ${
-                errors.cardFile ? 'border-red-500 bg-red-50/30' : 'border-tvkRed-300 hover:border-tvkRed-600'
+              className={`shadow-card rounded-xl p-6 sm:p-8 text-center cursor-pointer transition-[color,background-color,opacity,transform] bg-white hover:bg-tvkYellow-50/60 ${
+                errors.cardFile ? 'bg-tvkRed-50/90 bg-red-50/30' : 'border-tvkRed-300 hover:shadow-cardHover'
               }`}
             >
               {isCompressing ? (
                 <div className="flex flex-col items-center gap-2 py-4">
                   <Zap size={28} className="animate-bounce text-tvkRed-700" />
-                  <span className="text-xs font-bold text-charcoal">{t('⚡ ஆட்டோ கம்ப்ரஸர் மூலம் கோப்பு சுருக்கப்படுகிறது...', '⚡ Auto-Compressing image...')}</span>
+                  <span className="text-xs font-medium text-charcoal">{t('⚡ ஆட்டோ கம்ப்ரஸர் மூலம் கோப்பு சுருக்கப்படுகிறது...', '⚡ Auto-Compressing image...')}</span>
                   <span className="text-[10px] text-slateText">{t('தரம் குறையாமல் கோப்பு அளவு குறைக்கப்படுகிறது', 'Optimizing quality & size for instant upload')}</span>
                 </div>
               ) : isVerifyingCard ? (
                 <div className="flex flex-col items-center gap-2 py-4">
                   <RefreshCw size={28} className="animate-spin text-tvkRed-700" />
-                  <span className="text-xs font-bold text-charcoal">{t('அட்டை சரிபார்க்கப்படுகிறது...', 'Verifying TVK Card...')}</span>
+                  <span className="text-xs font-medium text-charcoal">{t('அட்டை சரிபார்க்கப்படுகிறது...', 'Verifying TVK Card...')}</span>
                 </div>
               ) : (
                 <div className="space-y-3">
-                  <div className="w-14 h-14 rounded-2xl bg-tvkRed-100 text-tvkRed-700 flex items-center justify-center mx-auto shadow-sm">
+                  <div className="w-14 h-14 rounded-xl bg-tvkRed-100 text-tvkRed-700 flex items-center justify-center mx-auto shadow-sm">
                     <UploadCloud size={28} />
                   </div>
                   <div>
-                    <p className="text-sm font-extrabold text-charcoal">
+                    <p className="text-sm font-semibold text-charcoal">
                       {t('டிஜிட்டல் உறுப்பினர் அட்டையைப் பதிவேற்ற இங்கே கிளிக் செய்க', 'Click to Upload TVK Membership Card')}
                     </p>
                     <p className="text-[11px] text-slateText mt-1">
@@ -1125,7 +1161,7 @@ export default function RegisterMemberPage() {
                   </div>
                   <button
                     type="button"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-tvkRed-700 text-white font-bold text-xs shadow-sm hover:bg-tvkRed-800 transition"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-tvkRed-700 text-white font-medium text-xs shadow-sm hover:bg-tvkRed-800 transition"
                   >
                     <ImageIcon size={14} />
                     <span>{t('கோப்பைத் தேர்வு செய்க', 'Browse Card Image')}</span>
@@ -1135,9 +1171,9 @@ export default function RegisterMemberPage() {
             </div>
           ) : (
             /* Uploaded Card Preview Card */
-            <div className="bg-white rounded-2xl border-2 border-emerald-500 p-4 space-y-3 animate-scaleUp shadow-sm">
+            <div className="bg-white rounded-xl shadow-card p-4 space-y-3 animate-scaleUp shadow-sm">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-emerald-700 font-bold text-xs">
+                <div className="flex items-center gap-2 text-emerald-700 font-medium text-xs">
                   <FileCheck size={18} />
                   <span>{t('தவெக அட்டை வெற்றிகரமாக பதிவேற்றப்பட்டது!', 'TVK Card Uploaded & Verified!')}</span>
                 </div>
@@ -1152,21 +1188,21 @@ export default function RegisterMemberPage() {
               </div>
 
               {/* Thumbnail Preview */}
-              <div className="rounded-xl overflow-hidden border border-borderGrey bg-slate-50 p-2 flex items-center gap-3">
+              <div className="rounded-xl overflow-hidden shadow-subtle bg-slate-50 p-2 flex items-center gap-3">
                 <img
                   src={cardFileUrl}
                   alt="TVK Card Preview"
-                  className="w-24 h-16 object-cover rounded-lg border border-borderGrey shrink-0 shadow-sm"
+                  className="w-24 h-16 object-cover rounded-lg shadow-subtle shrink-0 shadow-sm"
                 />
                 <div className="text-xs truncate">
-                  <p className="font-bold text-charcoal truncate">{cardFileName}</p>
+                  <p className="font-medium text-charcoal truncate">{cardFileName}</p>
                   <p className="text-[11px] text-slateText font-mono">{cardFileSize}</p>
                   <div className="flex items-center gap-1.5 flex-wrap mt-1">
-                    <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-full inline-block border border-emerald-200">
+                    <span className="text-[10px] text-emerald-700 font-medium bg-emerald-50 px-2 py-0.5 rounded-xl inline-block shadow-subtle">
                       ✓ Verified TVK Card
                     </span>
                     {compressionStats && compressionStats.savedPercent > 0 && (
-                      <span className="text-[10px] text-tvkYellow-900 font-bold bg-tvkYellow-100 px-2 py-0.5 rounded-full inline-flex items-center gap-1 border border-tvkYellow-300">
+                      <span className="text-[10px] text-tvkYellow-900 font-medium bg-tvkYellow-100 px-2 py-0.5 rounded-xl inline-flex items-center gap-1 shadow-subtle">
                         <Zap size={10} className="text-tvkRed-700" />
                         <span>{compressionStats.originalSize} ➔ {compressionStats.compressedSize} ({compressionStats.savedPercent}% {t('சுருக்கப்பட்டது', 'compressed')})</span>
                       </span>
@@ -1178,13 +1214,13 @@ export default function RegisterMemberPage() {
           )}
 
           {errors.cardFile && (
-            <p className="text-[11px] text-red-600 font-bold">{errors.cardFile}</p>
+            <p className="text-[11px] text-red-600 font-medium">{errors.cardFile}</p>
           )}
 
           {/* DEDICATED LINK FOR USERS WITHOUT CARD -> GO TO OFFICIAL WEBSITE */}
-          <div className="p-4 rounded-2xl bg-white border border-tvkYellow-400 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
+          <div className="p-4 rounded-xl bg-white shadow-redGlow flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
             <div className="text-left text-xs space-y-0.5">
-              <span className="font-bold text-tvkRed-900 block">
+              <span className="font-medium text-tvkRed-900 block">
                 {t('உங்களிடம் தவெக உறுப்பினர் அட்டை இல்லையா?', 'Do not have an official TVK card yet?')}
               </span>
               <span className="text-[11px] text-slate-600">
@@ -1196,7 +1232,7 @@ export default function RegisterMemberPage() {
               href="https://tvk.family"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-tvkYellow-400 hover:bg-tvkYellow-500 text-charcoal font-extrabold text-xs inline-flex items-center justify-center gap-1.5 shadow-sm transition btn-tvk shrink-0"
+              className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-tvkYellow-400 hover:bg-tvkYellow-500 text-charcoal font-semibold text-xs inline-flex items-center justify-center gap-1.5 shadow-sm transition btn-tvk shrink-0"
             >
               <span>{t('tvk.family தளத்திற்குச் செல்லவும்', 'Go to tvk.family Now')}</span>
               <ExternalLink size={13} />
@@ -1207,10 +1243,10 @@ export default function RegisterMemberPage() {
 
         {/* CONDITIONAL SUBMIT BUTTON - ONLY SHOWS IF TVK MEMBERSHIP CARD IS UPLOADED */}
         {!cardFileUrl ? (
-          <div className="p-4 rounded-2xl bg-amber-50 border-2 border-dashed border-amber-300 text-amber-900 flex items-start gap-3 animate-fadeIn">
+          <div className="p-4 rounded-xl bg-amber-50 shadow-subtle text-amber-900 flex items-start gap-3 animate-fadeIn">
             <AlertTriangle size={20} className="text-amber-600 shrink-0 mt-0.5" />
             <div className="text-xs space-y-1">
-              <p className="font-bold text-amber-950">
+              <p className="font-medium text-amber-950">
                 {t('தவெக உறுப்பினர் அட்டை பதிவேற்றுவது கட்டாயமாகும்', 'TVK Membership Card Upload is Mandatory')}
               </p>
               <p className="text-amber-800 leading-relaxed text-[11px]">
@@ -1226,7 +1262,7 @@ export default function RegisterMemberPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-4 rounded-2xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-extrabold text-sm shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2 border-2 border-tvkYellow-400 cursor-pointer btn-tvk"
+              className="w-full py-4 rounded-xl bg-tvkRed-700 hover:bg-tvkRed-800 text-white font-semibold text-sm shadow-lg hover:shadow-xl transition-[color,background-color,opacity,transform] duration-200 flex items-center justify-center gap-2 shadow-redGlow cursor-pointer btn-tvk"
             >
               {isSubmitting ? (
                 <RefreshCw size={18} className="animate-spin" />
@@ -1247,25 +1283,27 @@ export default function RegisterMemberPage() {
         )}
 
       </form>
+        </div>
+      </div>
 
       {/* HELP OPTION MODAL */}
       {showHelpModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-none animate-fadeIn"
           onClick={() => setShowHelpModal(false)}
         >
           <div
-            className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-6 border border-borderGrey shadow-2xl animate-scaleUp"
+            className="bg-white rounded-xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-subtle shadow-2xl animate-scaleUp"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-start justify-between border-b border-borderGrey pb-4">
+            <div className="flex items-start justify-between  pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-tvkRed-700 text-white flex items-center justify-center shadow-sm">
+                <div className="w-10 h-10 rounded-xl bg-tvkRed-700 text-white flex items-center justify-center shadow-sm">
                   <CreditCard size={20} className="text-tvkYellow-300" />
                 </div>
                 <div>
-                  <h3 className={`text-lg font-bold text-charcoal ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
+                  <h3 className={`text-lg font-medium text-charcoal ${language === 'ta' ? 'font-tamil' : 'font-english'}`}>
                     {t('தவெக அட்டை உதவி & வழிகாட்டி', 'TVK Card Help & Guide')}
                   </h3>
                   <span className="text-xs text-tvkRed-700 font-semibold">
@@ -1284,8 +1322,8 @@ export default function RegisterMemberPage() {
 
             {/* Help Content */}
             <div className="space-y-4 text-xs text-slate-700">
-              <div className="p-4 rounded-2xl bg-tvkYellow-50 border border-tvkYellow-300 space-y-2">
-                <p className="font-bold text-tvkRed-900">
+              <div className="p-4 rounded-xl bg-tvkYellow-50 shadow-subtle space-y-2">
+                <p className="font-medium text-tvkRed-900">
                   {t('1. தவெக அட்டையில் எண் எங்கு இருக்கும்?', '1. Where is the number on TVK Card?')}
                 </p>
                 <p className="leading-relaxed">
@@ -1296,8 +1334,8 @@ export default function RegisterMemberPage() {
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-softBg border border-borderGrey space-y-2">
-                <p className="font-bold text-charcoal">
+              <div className="p-4 rounded-xl bg-softBg shadow-subtle space-y-2">
+                <p className="font-medium text-charcoal">
                   {t('2. அட்டை இல்லையெனில் எவ்வாறு பெறுவது?', '2. How to get a new TVK card?')}
                 </p>
                 <p className="leading-relaxed">
@@ -1308,8 +1346,8 @@ export default function RegisterMemberPage() {
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-blue-950 space-y-2">
-                <p className="font-bold text-blue-900">
+              <div className="p-4 rounded-xl bg-blue-50 shadow-subtle text-blue-950 space-y-2">
+                <p className="font-medium text-blue-900">
                   {t('3. ஒன்றிய செயலக உதவி எண்:', '3. Union Secretariat Helpline:')}
                 </p>
                 <p className="leading-relaxed">
@@ -1327,7 +1365,7 @@ export default function RegisterMemberPage() {
                 href="https://tvk.family"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 py-3 rounded-xl bg-tvkYellow-400 hover:bg-tvkYellow-500 text-charcoal font-bold text-xs flex items-center justify-center gap-1.5 transition btn-tvk shadow-sm"
+                className="flex-1 py-3 rounded-xl bg-tvkYellow-400 hover:bg-tvkYellow-500 text-charcoal font-medium text-xs flex items-center justify-center gap-1.5 transition btn-tvk shadow-sm"
               >
                 <span>{t('tvk.family திறக்கவும்', 'Open tvk.family')}</span>
                 <ExternalLink size={13} />
@@ -1335,7 +1373,7 @@ export default function RegisterMemberPage() {
               <button
                 type="button"
                 onClick={() => setShowHelpModal(false)}
-                className="px-5 py-3 rounded-xl bg-softBg hover:bg-borderGrey text-charcoal font-bold text-xs transition cursor-pointer"
+                className="px-5 py-3 rounded-xl bg-softBg hover:bg-borderGrey text-charcoal font-medium text-xs transition cursor-pointer"
               >
                 {t('மூடுக', 'Close')}
               </button>
@@ -1344,6 +1382,7 @@ export default function RegisterMemberPage() {
         </div>
       )}
 
+      </div>
     </div>
   );
 }
